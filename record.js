@@ -1,7 +1,7 @@
 /* 自分の動画: アプリ内で撮影 → 端末の中で体の33点を読み取る → 骨と筋肉の動きにして保存する。
    動画も結果も IndexedDB(端末の中)に置き、外へは送らない(index.html の CSP でも通信先を絞ってある) */
 (()=>{
-const $=id=>document.getElementById(id),MAX=30;
+const $=id=>document.getElementById(id),MAX=30,VER=2; // VER: 読み取り方の版。古い版で保存した動画には「読み直す」をすすめる
 document.head.insertAdjacentHTML('beforeend',`<style>
 #tabs{grid-template-columns:auto auto auto auto}#tabs button{padding-inline:4px;white-space:nowrap}
 #p-my .go{display:grid;grid-template-columns:1fr 1fr;gap:8px}#p-my .go button,#rec .main{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
@@ -28,7 +28,7 @@ $('p-mus').insertAdjacentHTML('afterend',`<div class="pane" id="p-my" role="tabp
 <div class="go"><button id="r-cam">撮影する</button><button id="r-pick">動画を選ぶ</button></div><input type="file" id="r-file" accept="video/*" hidden>
 <p class="fine">撮った動きを、骨と筋肉の動きに変えます。動画はこの端末の中だけに保存し、外へは送りません。</p>
 <p class="err" id="myerr" role="alert" hidden></p><ul id="mine"></ul>
-<section><h2>うまく読み取るコツ</h2><ul id="howto"><li>頭から足先まで、全身を入れる</li><li>背中側から、腰の高さで撮る</li><li>スマホは三脚や台に固定する</li><li>体の線がわかる服を着て、明るい場所で撮る</li><li>ほかの人が映らないようにする</li></ul></section></div>`);
+<section><h2>うまく読み取るコツ</h2><ul id="howto"><li>2〜3m離れ、頭から足先まで全身を入れる</li><li>動かしたときに、ひじと手が画面からはみ出さないようにする</li><li>背中側から、腰の高さで撮る。腕が体に隠れる動きは、斜め後ろから撮る</li><li>スマホは三脚や台に固定する</li><li>体の線がわかる服を着て、明るい場所で撮る</li><li>ほかの人が映らないようにする</li></ul></section></div>`);
 $('stage').insertAdjacentHTML('beforeend','<video id="orig" muted playsinline hidden aria-label="元の動画"></video>');
 document.body.insertAdjacentHTML('beforeend',`<dialog id="rec" aria-label="動画の撮影"><div class="see"><video id="rv" muted playsinline></video><div id="rcnt" aria-live="assertive"></div><div id="rtime" hidden></div><button class="turn" id="rturn">カメラを切り替え</button><button class="x" id="rx">閉じる</button></div>
 <div class="ctl" id="r1"><div class="two"><label>押してから始まるまで<select id="rwait"><option value="0">すぐ</option><option value="5" selected>5秒</option><option value="10">10秒</option></select></label><label>撮る長さ<select id="rlen"><option value="5">5秒</option><option value="10" selected>10秒</option><option value="20">20秒</option><option value="30">30秒</option></select></label></div><button id="shot" aria-label="撮影を始める"><i></i></button></div>
@@ -53,8 +53,8 @@ const seek=(v,t)=>new Promise(ok=>{let z;const f=()=>{clearTimeout(z);v.removeEv
 let halt=false;
 async function read(v,a,b,on){ // 秒 a〜b を読む。戻り値は tools/video_to_landmarks.py と同じ形
   const lm=await detector(k=>on('読み取りの準備をしています。初回だけ約19MBを読み込みます',k));if(halt){lm.close();throw 0}
-  const st=Math.min(1/12,Math.max(1/20,(b-a)/300)),k=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const g=c.getContext('2d',{willReadFrequently:true}),fr=[];let n=0;
-  try{for(let i=0;a+i*st<=b+1e-6;i++){if(halt)throw 0;await seek(v,Math.min(a+i*st,v.duration-.01));g.drawImage(v,0,0,c.width,c.height);const r=lm.detectForVideo(c,Math.round(i*st*1000)+1);n++;
+  const st=Math.min(1/12,Math.max(1/20,(b-a)/300)),N=Math.floor((b-a)/st+1e-6)+1,warm=Math.min(8,N-1),k=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const g=c.getContext('2d',{willReadFrequently:true}),fr=[];let n=0;
+  try{for(let j=-warm;j<N;j++){if(halt)throw 0;const i=Math.abs(j);await seek(v,Math.min(a+i*st,v.duration-.01));g.drawImage(v,0,0,c.width,c.height);const r=lm.detectForVideo(c,Math.round((j+warm)*st*1000)+1);if(j<0)continue;n++; // 最初は読み取りが安定しないので、数コマ先から逆向きに助走する
     if(r.landmarks[0])fr.push({t:+(i*st).toFixed(4),p:r.worldLandmarks[0].map(q=>[q.x,-q.y,-q.z]),v:r.landmarks[0].map(q=>q.visibility??1),s:r.landmarks[0].map(q=>[q.x,q.y])});
     on('体の動きを読み取っています',i*st/(b-a));await new Promise(r=>setTimeout(r))}}finally{lm.close()}
   return{aspect:c.width/c.height,frames:fr,rate:fr.length/n}}
@@ -85,39 +85,42 @@ D.addEventListener('close',()=>{if(mr){mr.drop=1;halt1()}halt=true;idle();off();
 D.addEventListener('cancel',e=>{if(!$('r3').hidden)e.preventDefault()});$('rx').onclick=()=>D.close();
 
 // ---- 使う範囲と向きを決める ----
-async function edit(b,from){blob=b;edit.from=from;fail('rerr');step(2);v.className='';v.srcObject=null;if(cur)URL.revokeObjectURL(cur);v.src=cur=URL.createObjectURL(b);v.preload='auto';$('rgo').disabled=true;
+async function edit(b,from,redo){blob=b;edit.from=from;edit.redo=redo;$('rback').textContent=redo?'やめる':'やり直す';fail('rerr');step(2);v.className='';v.srcObject=null;if(cur)URL.revokeObjectURL(cur);v.src=cur=URL.createObjectURL(b);v.preload='auto';$('rgo').disabled=true;
   try{await new Promise((ok,ng)=>{v.onloadeddata=ok;v.onerror=()=>ng(Error('この動画は開けませんでした。別の動画でお試しください'));setTimeout(()=>ng(Error('動画を開くのに時間がかかりすぎています。別の動画でお試しください')),20000);v.load()});
     if(!isFinite(v.duration)){await new Promise(ok=>{const f=()=>{if(isFinite(v.duration)){v.removeEventListener('durationchange',f);ok()}};v.addEventListener('durationchange',f);setTimeout(ok,5000);v.currentTime=1e7});await seek(v,0)}
     if(!isFinite(v.duration)||v.duration<.8)throw Error('動画が短すぎます。1秒以上の動画を使ってください');
   }catch(e){v.onerror=null;fail('rerr',e.message);return}
-  v.onerror=null;const T=v.duration;for(const k of['ra','rb'])$(k).max=T.toFixed(1);$('ra').value=0;$('rb').value=Math.min(T,MAX);const d=new Date;$('rname').value=`${d.getMonth()+1}月${d.getDate()}日の動画${mine.length?' '+(mine.length+1):''}`;$('rgo').disabled=false;lab();loop()}
+  v.onerror=null;const T=v.duration;for(const k of['ra','rb'])$(k).max=T.toFixed(1);$('ra').value=0;$('rb').value=Math.min(T,MAX);const d=new Date;$('rname').value=`${d.getMonth()+1}月${d.getDate()}日の動画${mine.length?' '+(mine.length+1):''}`;if(redo){$('ra').value=redo.a;$('rb').value=redo.a+redo.keys.at(-1)[0];$('rname').value=redo.ja;$('rface').value=redo.facing||'';$('rkind').value=redo.hang?'hang':redo.bar?'bar':''}$('rgo').disabled=false;lab();loop()}
 const lab=()=>$('rlab').textContent=`使う範囲 ${(+$('ra').value).toFixed(1)}〜${(+$('rb').value).toFixed(1)}秒。歩いて入る所や止めに行く所は外します`;
 const loop=()=>{v.currentTime=+$('ra').value;v.play().catch(()=>{})};v.addEventListener('timeupdate',()=>{if(!$('r2').hidden&&v.src&&!v.paused&&v.currentTime>=+$('rb').value)loop()});v.addEventListener('ended',()=>{if(!$('r2').hidden)loop()});
 $('ra').oninput=()=>{const a=$('ra'),b=$('rb');if(+a.value>b.max-.8)a.value=b.max-.8;if(b.value-a.value<.8)b.value=+a.value+.8;if(b.value-a.value>MAX)b.value=+a.value+MAX;lab();v.pause();v.currentTime=+a.value};
 $('rb').oninput=()=>{const a=$('ra'),b=$('rb');if(+b.value<.8)b.value=.8;if(b.value-a.value<.8)a.value=b.value-.8;if(b.value-a.value>MAX)a.value=b.value-MAX;lab();v.pause();v.currentTime=+b.value};$('ra').onchange=$('rb').onchange=loop;
-$('rback').onclick=()=>{if(edit.from)$('r-file').click();else camera()};$('rstop').onclick=()=>{halt=true};
-$('rgo').onclick=async()=>{const a=+$('ra').value,b=+$('rb').value,kind=$('rkind').value,ja=$('rname').value.trim()||'自分の動画',facing=$('rface').value;halt=false;fail('rerr');step(3);v.pause();
+$('rback').onclick=()=>{if(edit.redo)D.close();else if(edit.from)$('r-file').click();else camera()};$('rstop').onclick=()=>{halt=true};
+$('rgo').onclick=async()=>{const a=+$('ra').value,b=+$('rb').value,kind=$('rkind').value,ja=$('rname').value.trim()||'自分の動画',facing=$('rface').value,redo=edit.redo;halt=false;fail('rerr');step(3);v.pause();
   const say=(m,k)=>{$('rmsg').textContent=m;$('rpg').value=Math.min(1,k)};let lock;try{lock=await navigator.wakeLock?.request('screen')}catch{}
   try{say('準備しています',0);const d=await read(v,a,b,say);if(d.frames.length<8||d.rate<.3)throw Error('体を見つけられませんでした。全身が映っているか、明るさは足りているかを確かめて、撮り直してください。');
     say('骨と筋肉の動きに変えています',1);await new Promise(r=>setTimeout(r,60));
-    const c=CAPTURE(RIG,viewer.meta).toClip(d,{ja,facing}),id='my'+Date.now(),t0=c.keys[0][0],warn=[];
-    if(d.rate<.85)warn.push(`体を見失ったコマが${Math.round((1-d.rate)*100)}%ありました`);if(c.unseen?.includes('femur'))warn.push('脚が映っていないので、脚は立った形の仮の表示です');if(c.unseen?.includes('hand'))warn.push('手首から先が映っていないので、前腕と手は仮の表示です');if(c.fixed>.25)warn.push('前後の見分けがつきにくい動画でした。「映っている向き」が合っているか確かめてください');
-    c.keys.forEach(k=>{k[0]=+(k[0]-t0).toFixed(3);if(kind==='hang')k[1].anchor='hands'});
-    const rec={...c,id,my:1,view:c.dir,cam:kind==='hang'?[4.1,1.5]:[4,.98],date:Date.now(),a:a+t0,warn,...(kind?{bar:1}:{}),...(kind==='hang'?{hang:1}:{}),note:['自分の動画から読み取った動きです。背骨の細かい曲がりと肩甲骨の動きは推定です。',...warn.map(w=>w+'。')].join('')};
+    const c=CAPTURE(RIG,viewer.meta).toClip(d,{ja,facing,kind}),id=redo?redo.id:'my'+Date.now(),t0=c.keys[0][0],warn=[];
+    if(d.rate<.85)warn.push(`体を見失ったコマが${Math.round((1-d.rate)*100)}%ありました`);if(c.legs)warn.push('脚が体や器具の陰に隠れているので、脚の形は推定です');else if(c.unseen?.includes('femur'))warn.push('脚が映っていないので、脚は立った形の仮の表示です');if(c.unseen?.includes('hand'))warn.push('手首から先が映っていないので、前腕と手は仮の表示です');if(c.out>.25)warn.push('ひじが画面の外に出ている時間が長く、その間の腕の向きは推定です。あと1mほど離れて撮ると正確になります');if(c.hid>.25)warn.push('腕が体の陰に隠れている時間が長く、その間の腕の向きは推定です。斜め後ろから撮ると正確になります');if(c.bad>.1)warn.push(`読み取りが乱れたコマ(${Math.round(c.bad*100)}%)は、前後のコマからつなぎました`);if(c.fixed>.25)warn.push('前後の見分けがつきにくい動画でした。「映っている向き」が合っているか確かめてください');
+    c.keys.forEach(k=>{k[0]=+(k[0]-t0).toFixed(3)});
+    const rec={...c,id,my:1,ver:VER,view:'film',cam:kind==='hang'?[4.1,1.5]:[4,.98],date:redo?redo.date:Date.now(),a:a+t0,warn,...(kind?{bar:1}:{}),...(kind==='hang'?{hang:1}:{}),note:['自分の動画から読み取った動きです。背骨の細かい曲がりと肩甲骨の動きは推定です。',...warn.map(w=>w+'。')].join('')};
     const buf=await blob.arrayBuffer(),type=blob.type;try{await tx('readwrite',(k,z)=>{k.put(rec);z.put({id,buf,type})})}catch(e){throw Error('端末の空きが足りず、保存できませんでした。いらない動画を消してからお試しください。')}
-    navigator.storage?.persist?.();mine.unshift(rec);viewer.addClip(rec);D.close();viewer.tab('my');viewer.go(id)
+    navigator.storage?.persist?.();if(redo)mine[mine.indexOf(redo)]=rec;else mine.unshift(rec);viewer.addClip(rec);D.close();viewer.tab('my');viewer.go(id)
   }catch(e){step(2);if(e!==0)fail('rerr',e.message||'読み取れませんでした');v.play().catch(()=>{})}finally{lock?.release?.()}};
 
 // ---- 保存した動画の一覧と、元の動画の同時再生 ----
 const O=$('orig');
 function draw(){const u=$('mine');u.innerHTML='';for(const c of mine){const li=document.createElement('li'),b=document.createElement('button'),on=c.id===now;b.className='play';b.setAttribute('aria-current',on);b.append(c.ja);const s=document.createElement('small');s.textContent=`${c.keys.at(-1)[0].toFixed(0)}秒`;b.append(s);b.onclick=()=>viewer.go(c.id);li.append(b);
-  if(on){const m=document.createElement('div');m.className='more';m.innerHTML='<p></p><input type="text" maxlength="30" aria-label="名前"><div class="row"><button class="vis"></button><button class="get">動画を取り出す</button><button class="del">消す</button></div>';m.firstChild.textContent=c.note;const i=m.querySelector('input');i.value=c.ja;i.onchange=()=>{c.ja=i.value.trim()||c.ja;tx('readwrite',k=>k.put(c));$('nm').textContent=c.ja;draw()};
-    const w=m.querySelector('.vis');w.textContent=showV?'元の動画を隠す':'元の動画を並べる';w.onclick=()=>{showV=!showV;O.hidden=!showV;draw()};m.querySelector('.get').onclick=()=>give(c);
+  if(on){const m=document.createElement('div');m.className='more';m.innerHTML='<p></p><input type="text" maxlength="30" aria-label="名前"><p class="old" hidden>動きの読み取り方を改善しました。「読み直す」を押すと、この動画を新しい方法で計算し直します。</p><div class="row"><button class="redo">読み直す</button><button class="vis"></button><button class="get">動画を取り出す</button><button class="del">消す</button></div>';m.firstChild.textContent=c.note;const i=m.querySelector('input');i.value=c.ja;i.onchange=()=>{c.ja=i.value.trim()||c.ja;tx('readwrite',k=>k.put(c));$('nm').textContent=c.ja;draw()};
+    m.querySelector('.old').hidden=c.ver===VER;m.querySelector('.redo').onclick=async()=>{const r=await tx('readonly',(k,z)=>z.get(c.id)).catch(()=>0);if(!r)return fail('myerr','元の動画が見つかりませんでした');fail('myerr');viewer.stop();if(!D.open)D.showModal();edit(new Blob([r.buf],{type:r.type}),c.ja,c)};
+    const w=m.querySelector('.vis');w.textContent=showV?'元の動画を隠す':'元の動画を並べる';w.onclick=()=>{showV=!showV;O.hidden=!showV;room();draw()};m.querySelector('.get').onclick=()=>give(c);
     const x=m.querySelector('.del');x.onclick=async()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent='本当に消す';return}await tx('readwrite',(k,z)=>{k.delete(c.id);z.delete(c.id)});mine=mine.filter(q=>q!==c);viewer.removeClip(c.id);draw()};li.append(m)}u.append(li)}}
 async function give(c){const r=await tx('readonly',(k,z)=>z.get(c.id));if(!r)return;const f=new File([r.buf],c.ja.replace(/[\\/:*?"<>|]/g,'_')+(/webm/.test(r.type)?'.webm':/quicktime/.test(r.type)?'.mov':'.mp4'),{type:r.type||'video/mp4'});
   if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-self.onmotion=async m=>{const id=m.my?m.id:'';if(id===now){draw();return}now=id;draw();O.hidden=true;O.pause();if(url){URL.revokeObjectURL(url);url='';O.removeAttribute('src');O.load()}if(!id)return;
-  const r=await tx('readonly',(k,z)=>z.get(id)).catch(()=>0);if(!r||now!==id)return;O.src=url=URL.createObjectURL(new Blob([r.buf],{type:r.type}));O.hidden=!showV};
+self.onmotion=async m=>{const id=m.my?m.id:'';if(id===now){draw();return}now=id;draw();O.hidden=true;room();O.pause();if(url){URL.revokeObjectURL(url);url='';O.removeAttribute('src');O.load()}if(!id)return;
+  const r=await tx('readonly',(k,z)=>z.get(id)).catch(()=>0);if(!r||now!==id)return;O.src=url=URL.createObjectURL(new Blob([r.buf],{type:r.type}));O.hidden=!showV;room()};
+const room=()=>viewer.shift(O.hidden?0:O.offsetWidth+12); // 元の動画と重ならないよう、骨格を右へ寄せる
+O.addEventListener('loadedmetadata',room);addEventListener('resize',room);
 (function sync(){requestAnimationFrame(sync);if(!now||O.hidden||O.readyState<1||!self.viewer)return;const n=viewer.now(),c=mine.find(c=>c.id===now);if(!c||n.id!==now)return;const t=c.a+n.t,d=Math.abs(O.currentTime-t);
   if(n.playing&&!D.open){if(O.playbackRate!==n.speed)O.playbackRate=n.speed;if(d>.25&&!O.seeking)O.currentTime=t;if(O.paused)O.play().catch(()=>{})}else{if(!O.paused)O.pause();if(d>.03&&!O.seeking)O.currentTime=t}})();
 const w=setInterval(async()=>{if(!self.viewer)return;clearInterval(w);const all=await tx('readonly',k=>k.getAll()).catch(()=>[]);mine=(all||[]).sort((a,b)=>b.date-a.date);mine.forEach(viewer.addClip);draw();if(mine.some(c=>c.id===viewer.store.id)){viewer.tab('my');viewer.go(viewer.store.id)}},100);

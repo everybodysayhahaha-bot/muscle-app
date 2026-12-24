@@ -13,7 +13,7 @@ bic_fem:'ハムストリングスの外側。膝を曲げ、股関節を伸ば�
 psoas:'腰椎から大腿骨へ。脚を持ち上げます。',pec_maj:'腕を前へ寄せ、内へひねります。',ext_obl:'体を横へ倒し、反対側へひねります。',rect_abd:'体を前へ曲げます。',scm:'頭を反対側へ回し、横へ倒します。'};
 const DEPTH={'表層':3,'中層':2,'深層':1,'殿部・脚':1,'腕':1,'体の前側':1};
 const LAY=[['split','左右で見比べ'],['3','表層まで'],['2','中層まで'],['1','深層だけ'],['0','骨格だけ']];
-const CAM={back:['後ろ',0,1.22,-1],quarter:['斜め',-.72,1.34,-.8],side:['横',-1,1.2,-.02],front:['前',0,1.22,1],sideL:['',1,1.2,-.02]};
+const CAM={back:['後ろ',0,1.22,-1],quarter:['斜め',-.72,1.34,-.8],side:['横',-1,1.2,-.02],front:['前',0,1.22,1],sideL:['',1,1.2,-.02],film:['動画']};
 const{SRC,PARTS,TYPES,TOOLS,EX}=DATA;
 let mode='split',front=false,tint='len',part='all',tool='',dimOn=true,cur=null,sel=null,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,rig,meshes=[],clips=[],pick,dirty=true;
 let store={};try{store=JSON.parse(localStorage.getItem('sebone')||'{}')}catch{}
@@ -229,10 +229,13 @@ function follow(){if(!fol)return;const{c}=centre(fol.m),d=c.clone().sub(fol.c);f
 // 体が傾く動きでは、見る向きも体に合わせて傾ける(pitch: 前へ倒す角度。うつ伏せで67前後、あお向けは負)
 function dir(k){const c=CAM[k],v=[c[1],c[2]-1.2,c[3]],p=cur&&cur.pitch||0;if(!p)return V(...v);if(k==='side')return p<0?V(-1,.14,.8):V(-1,.13,.05);if(k==='front'&&p>0)return V(0,.42,1);return V(...v).applyAxisAngle(V(1,0,0),p*(k==='quarter'?.8:1)*Math.PI/180)}
 const fit=a=>a<.8?.8/a*.94:1;
-function view(k,fast){fol=null;let d;const at=V(0,cur&&cur.hang?1.68:cur&&cur.id==='raise'?1.32:(cur&&['row','deadlift','flex'].includes(cur.id)?.9:1.17),0);d=(cur&&cur.hang?3.7:cur&&['row','deadlift','flex'].includes(cur.id)?3.3:cur&&cur.id==='raise'?2.75:cur&&cur.smooth===false?3.1:2.05)*fit(cam.aspect);if(cur&&cur.cam){d=cur.cam[0]*fit(cam.aspect);at.y=cur.cam[1];at.z=cur.cam[2]||0}
-  const p=at.clone().add(dir(k).normalize().multiplyScalar(d));
+function view(k,fast){fol=null;let d;if(k==='film'&&cur&&cur.look)return film(cur.look,fast);if(k==='film')k='back';const at=V(0,cur&&cur.hang?1.68:cur&&cur.id==='raise'?1.32:(cur&&['row','deadlift','flex'].includes(cur.id)?.9:1.17),0);d=(cur&&cur.hang?3.7:cur&&['row','deadlift','flex'].includes(cur.id)?3.3:cur&&cur.id==='raise'?2.75:cur&&cur.smooth===false?3.1:2.05)*fit(cam.aspect);if(cur&&cur.cam){d=cur.cam[0]*fit(cam.aspect);at.y=cur.cam[1];at.z=cur.cam[2]||0}
+  glide(at.clone().add(dir(k).normalize().multiplyScalar(d)),at,fast)}
+// 動画を撮ったカメラと同じ向き・同じ大きさで見る
+function film(l,fast){const at=V(...l.q),k=Math.max(1,l.a/cam.aspect)*1.04;glide(at.clone().add(V(...l.p).sub(at).normalize().multiplyScalar(l.h*k/Math.tan(cam.fov*Math.PI/360))),at,fast)}
+function glide(p,at,fast){
   if(fast){cam.position.copy(p);ctl.target.copy(at);tw=null}else tw={p0:cam.position.clone(),p,t0:ctl.target.clone(),at,s:performance.now()};dirty=true}
-function setMotion(m,fast){cur=m;t=0;bar.visible=!!m.bar;$('nm').textContent=m.ja;setKit(m);mat.visible=!!m.lie;floor.scale.set(m.lie?1.25:1,m.lie?2.1:1,1);floor.position.set(0,m.lie?-.014:0,m.lie?-.24:0);
+function setMotion(m,fast){cur=m;t=0;bar.visible=!!m.bar;$('nm').textContent=m.ja;document.querySelector('#cams [data-k=film]').hidden=!m.look;setKit(m);mat.visible=!!m.lie;floor.scale.set(m.lie?1.25:1,m.lie?2.1:1,1);floor.position.set(0,m.lie?-.014:0,m.lie?-.24:0);
   for(const q of meshes)if(q.mus){const p=PARTS.find(p=>p.keys.includes(q.key)),e=p&&emg(m.id,p.k);q.act.value=e?Math.min(1,e.v/100):-1}
   if($('card').hidden)auto();else show();lastL=0;if(m.view)view(m.view,fast);detail();mark();save();self.onmotion&&self.onmotion(m);dirty=true}
 const ICON={0:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',1:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'};
@@ -248,11 +251,13 @@ function apply(){const r=rig.pose(RIG.sample(cur.keys,t,cur.smooth!==false));uB.
     const[c,...o]=tbar.children,L=l+c.userData.e+.1;c.scale.y=L;c.position.z=L/2;for(const x of o)x.position.z=l+c.userData.e+x.userData.d}
   for(const f of dyn)f(r);
   floor.visible=!cur.hang}
-function size(){const r=$('stage').getBoundingClientRect();if(r.height<20)return;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(r.width,r.height,false);const a=r.width/r.height,k=fit(a)/fit(cam.aspect);cam.aspect=a;cam.updateProjectionMatrix();
+// 画面の左 left px に別の絵を重ねるとき、骨格を右へ寄せる。広い画面では重ならないので動かさない
+let left=0;function place(){const r=$('stage').getBoundingClientRect(),x=r.width<700?left/2-(left?36:0):0;x?cam.setViewOffset(r.width,r.height,-x,0,r.width,r.height):cam.clearViewOffset();return x}
+function size(){const r=$('stage').getBoundingClientRect();if(r.height<20)return;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(r.width,r.height,false);const a=r.width/r.height,k=fit(a)/fit(cam.aspect);cam.aspect=a;cam.updateProjectionMatrix();place();
   if(cur&&!fol&&Math.abs(k-1)>.001){const z=(p,t)=>p.sub(t).multiplyScalar(k).add(t);z(cam.position,ctl.target);if(tw){z(tw.p,tw.at);z(tw.p0,tw.t0)}}dirty=true}
 const rt=new THREE.WebGLRenderTarget(1,1);
-function pickAt(x,y){const r=canvas.getBoundingClientRect();cam.setViewOffset(r.width,r.height,x-r.left,y-r.top,1,1);for(const m of meshes)m.o.material=m.pmat;floor.visible=false;const bv=bar.visible,mv=mat.visible;bar.visible=mat.visible=kit.visible=false;
-  gl.setRenderTarget(rt);gl.setClearColor(0,0);gl.clear();gl.render(scene,cam);const p=new Uint8Array(4);gl.readRenderTargetPixels(rt,0,0,1,1,p);gl.setRenderTarget(null);cam.clearViewOffset();for(const m of meshes)m.o.material=m.mat;bar.visible=bv;mat.visible=mv;kit.visible=floor.visible=true;dirty=true;
+function pickAt(x,y){const r=canvas.getBoundingClientRect();const sx=place();cam.setViewOffset(r.width,r.height,x-r.left-sx,y-r.top,1,1);for(const m of meshes)m.o.material=m.pmat;floor.visible=false;const bv=bar.visible,mv=mat.visible;bar.visible=mat.visible=kit.visible=false;
+  gl.setRenderTarget(rt);gl.setClearColor(0,0);gl.clear();gl.render(scene,cam);const p=new Uint8Array(4);gl.readRenderTargetPixels(rt,0,0,1,1,p);gl.setRenderTarget(null);place();for(const m of meshes)m.o.material=m.mat;bar.visible=bv;mat.visible=mv;kit.visible=floor.visible=true;dirty=true;
   const m=p[2]>200?meshes[p[0]+p[1]*256-1]:null;m?choose(m.key||m.id,m.side):choose(null)}
 let dn=null;canvas.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];tw=null;if(tint!=='emg')$('tip').hidden=true});
 canvas.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6)pickAt(e.clientX,e.clientY);dn=null});
@@ -313,7 +318,7 @@ function setTint(k){tint=k;save();uCol.value=k==='len'?1:0;uEmg.value=k==='emg'?
 function sheet(h){const lo=$('grab').offsetHeight+$('bar').offsetHeight+$('tabs').offsetHeight;document.documentElement.style.setProperty('--sheet',Math.min(innerHeight*.82,Math.max(lo,h))/innerHeight*100+'%')}
 const drag=h=>{sheet(h);high[now]=$('panel').offsetHeight/innerHeight};
 function ui(){
-  $('cams').innerHTML=Object.entries(CAM).filter(([,c])=>c[0]).map(([k,c])=>`<button data-k="${k}">${c[0]}</button>`).join('');$('cams').onclick=e=>e.target.dataset.k&&view(e.target.dataset.k);
+  $('cams').innerHTML=Object.entries(CAM).filter(([,c])=>c[0]).map(([k,c])=>`<button data-k="${k}"${k==='film'?' hidden aria-label="動画を撮ったのと同じ向き"':''}>${c[0]}</button>`).join('');$('cams').onclick=e=>e.target.dataset.k&&view(e.target.dataset.k);
   $('lay').innerHTML=LAY.map(([k,n])=>`<button id="l-${k}">${n}</button>`).join('');$('lay').onclick=e=>{if(e.target.id!=='lay'){mode=e.target.id.slice(2);save();show()}};
   $('parts').append(...[{k:'all',ja:'背中全体'},...PARTS.filter(p=>!p.sub)].map(p=>{const b=el('button',{on:()=>setPart(p.k)},p.ja);b.dataset.g=p.k;return b}));
   $('tool').append(new Option('器具: すべて',''),...TOOLS.map(t=>new Option('器具: '+t,t)));$('tool').value=tool;$('tool').onchange=()=>{tool=$('tool').value;save();list()};
@@ -338,6 +343,6 @@ function ui(){
   clips=cl;build(meta,buf);rig=RIG.Rig(meta);ui();size();setMotion(byId(store.id)||byId('row'),true);show();$('load').remove();
   const ro=new ResizeObserver(size);ro.observe($('stage'));
   if(!playing){t=cur.keys[1][0]}
-  self.viewer={meta,store,go:id=>go(id),stop:()=>setPlay(false),addClip:c=>{clips=[...clips.filter(x=>x.id!==c.id),c]},removeClip:id=>{clips=clips.filter(x=>x.id!==id);if(cur.id===id)go('row')},now:()=>({id:cur.id,t,playing,speed:+$('spd').value}),set:(id,time,v,md)=>{const m=[...clips,...MOTIONS].find(m=>m.id===id);setMotion(m,true);if(v)view(v,true);if(md){mode=md;show()}setPlay(false);t=time;lastL=0;dirty=true},choose,tab,setPart,setTint,emg,order:()=>order,squeeze:id=>squeeze(MOTIONS.find(m=>m.id===id)),lens:()=>Object.fromEntries(lengths().map(m=>[m.id,Math.round((m.len-1)*100)])),front:v=>{front=v;show()},cam,ctl,pickAt,closeUp};
+  self.viewer={meta,store,go:id=>go(id),stop:()=>setPlay(false),addClip:c=>{clips=[...clips.filter(x=>x.id!==c.id),c]},removeClip:id=>{clips=clips.filter(x=>x.id!==id);if(cur.id===id)go('row')},now:()=>({id:cur.id,t,playing,speed:+$('spd').value}),set:(id,time,v,md)=>{const m=[...clips,...MOTIONS].find(m=>m.id===id);setMotion(m,true);if(v)view(v,true);if(md){mode=md;show()}setPlay(false);t=time;lastL=0;dirty=true},choose,tab,setPart,setTint,emg,order:()=>order,squeeze:id=>squeeze(MOTIONS.find(m=>m.id===id)),lens:()=>Object.fromEntries(lengths().map(m=>[m.id,Math.round((m.len-1)*100)])),front:v=>{front=v;show()},shift:w=>{left=w;place();dirty=true},cam,ctl,pickAt,closeUp};
   requestAnimationFrame(frame)}catch(e){$('load').innerHTML='<strong>3Dモデルを表示できませんでした</strong><span></span>';$('load').lastChild.textContent=e.message;console.error(e)}})();
 }
