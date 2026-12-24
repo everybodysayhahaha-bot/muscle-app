@@ -13,7 +13,7 @@ bic_fem:'ハムストリングスの外側。膝を曲げ、股関節を伸ば�
 psoas:'腰椎から大腿骨へ。脚を持ち上げます。',pec_maj:'腕を前へ寄せ、内へひねります。',ext_obl:'体を横へ倒し、反対側へひねります。',rect_abd:'体を前へ曲げます。',scm:'頭を反対側へ回し、横へ倒します。'};
 const DEPTH={'表層':3,'中層':2,'深層':1,'殿部・脚':1,'腕':1,'体の前側':1};
 const LAY=[['split','左右で見比べ'],['3','表層まで'],['2','中層まで'],['1','深層だけ'],['0','骨格だけ']];
-const CAM={back:['後ろ',0,1.22,-1],quarter:['斜め',-.72,1.34,-.8],side:['横',-1,1.2,-.02],front:['前',0,1.22,1]};
+const CAM={back:['後ろ',0,1.22,-1],quarter:['斜め',-.72,1.34,-.8],side:['横',-1,1.2,-.02],front:['前',0,1.22,1],sideL:['',1,1.2,-.02]};
 const{SRC,PARTS,TYPES,TOOLS,EX}=DATA;
 let mode='split',front=false,tint='len',part='all',tool='',dimOn=true,cur=null,sel=null,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,rig,meshes=[],clips=[],pick,dirty=true;
 let store={};try{store=JSON.parse(localStorage.getItem('sebone')||'{}')}catch{}
@@ -234,7 +234,7 @@ function view(k,fast){fol=null;let d;const at=V(0,cur&&cur.hang?1.68:cur&&cur.id
   if(fast){cam.position.copy(p);ctl.target.copy(at);tw=null}else tw={p0:cam.position.clone(),p,t0:ctl.target.clone(),at,s:performance.now()};dirty=true}
 function setMotion(m,fast){cur=m;t=0;bar.visible=!!m.bar;$('nm').textContent=m.ja;setKit(m);mat.visible=!!m.lie;floor.scale.set(m.lie?1.25:1,m.lie?2.1:1,1);floor.position.set(0,m.lie?-.014:0,m.lie?-.24:0);
   for(const q of meshes)if(q.mus){const p=PARTS.find(p=>p.keys.includes(q.key)),e=p&&emg(m.id,p.k);q.act.value=e?Math.min(1,e.v/100):-1}
-  if($('card').hidden)auto();else show();lastL=0;if(m.view)view(m.view,fast);detail();mark();save();dirty=true}
+  if($('card').hidden)auto();else show();lastL=0;if(m.view)view(m.view,fast);detail();mark();save();self.onmotion&&self.onmotion(m);dirty=true}
 const ICON={0:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',1:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'};
 function setPlay(p){playing=p;$('play').innerHTML=ICON[+p];$('play').setAttribute('aria-label',p?'止める':'動かす')}
 function apply(){const r=rig.pose(RIG.sample(cur.keys,t,cur.smooth!==false));uB.value.set(r.m);pose=r;
@@ -286,7 +286,7 @@ function list(){const box=$('exs'),ids=Object.keys(EX).filter(id=>!tool||EX[id].
       tb.append(el('tr',{className:'g'},el('th',{colSpan:6,scope:'colgroup'},n)));
       for(const id of L){order.push(id);const r=el('tr',{on:e=>go(id,e)},el('th',{scope:'row'},el('button',{},...cut(byId(id).ja),el('small',{},EX[id].tool))),...P.map(p=>{const q=emg(id,p.k);return q?el('td',{className:q.ref?'ref':'v'+lvl(q.v),title:`${p.ja} ${rng(q.a[0])}${q.ref?'(参考)':''}`},Math.round(q.v)+(q.a[0][3]==='+'?'+':'')):el('td',{className:'no',title:p.ja+' 値を確認できず'},'－')}));r.dataset.id=id;tb.append(r)}}
     box.append(t,el('p',{className:'fine'},'部位の名前を押すと、強い順に並びます。懸垂、チンアップ、ラットプルダウン、ベントオーバーロウ、斜め懸垂、シーテッドロウ、I-Y-Tレイズの7種目は同じ19人で測った値なので、そのまま比べられます。それ以外は別々の研究なので目安です。100は、全力で力を入れたときの強さで、超えることもあります。枠だけの数字は、測った研究がないため似た種目の値を借りた参考です。＋は「それより上」、－は値を確認できなかったものです。'));
-    if(!tool){const B=all().filter(m=>!EX[m.id]);box.append(el('p',{className:'sec'},el('b',{},'骨と筋肉の基本の動き')),el('div',{className:'row'},...B.map(m=>chip(m.id))));order.push(...B.map(m=>m.id))}
+    if(!tool){const B=all().filter(m=>!EX[m.id]&&!m.my);box.append(el('p',{className:'sec'},el('b',{},'骨と筋肉の基本の動き')),el('div',{className:'row'},...B.map(m=>chip(m.id))));order.push(...B.map(m=>m.id))}
   }else{const p=partOf(part),R=ids.map(id=>({id,q:emg(id,part)})),row=({id,q})=>{order.push(id);const b=el('button',{className:'ex',on:e=>go(id,e)},el('span',{},byId(id).ja),el('b',{},rng(q.a[0])),bars(q),el('small',{},EX[id].tool+'・'+WORD[lvl(q.v)]+'・'+SRC[q.a[0][2]].n));b.dataset.id=id;return b};
     const by=(a,b)=>b.q.v-a.q.v,A=R.filter(x=>x.q&&!x.q.ref).sort(by),C=R.filter(x=>x.q&&x.q.ref).sort(by),N=R.filter(x=>!x.q);
     $('cnt').textContent=A.length?`${p.ja}の刺激が強い順`:`${p.ja}を測った種目がありません`;box.append(...A.map(row));
@@ -303,8 +303,9 @@ function detail(){const e=EX[cur.id],x=$('txt');x.innerHTML='';for(const k of['e
   $('evn').textContent=(like?`この種目を測った研究は見つかっていません。${like}の値を参考に出しています。`:'')+(N.length?`値を確認できなかった部位: ${N.join('、')}。`:'')+'全力で力を入れたときを100%とした強さです。'+(V.some(r=>r.q.a.some(z=>z[0]>100))?'100%を超えるのは、基準にした全力のテストより大きな信号が出たためです。':'');
   if(e.inv&&cur.id!=='invrow'){$('cmp').hidden=false;const A=squeeze(byId('invrow')),B=squeeze(cur);$('ct').innerHTML='<tr><th>部位</th><th>斜め懸垂</th><th>この種目</th></tr>'+SIM.map(([k,n])=>`<tr><td>${n}</td><td>${pct(A[k])}</td><td>${pct(B[k])}</td></tr>`).join('')}
   const L=Object.keys(EX).filter(id=>id!==cur.id&&EX[id].t===e.t).sort((a,b)=>e.inv?!!EX[b].inv-!!EX[a].inv:0).slice(0,e.inv?4:6);$('nears').hidden=!L.length;$('near').replaceChildren(...L.map(id=>chip(id,cur.id==='invrow'&&EX[id].inv||EX[id].tool)))}
-function tab(k){for(const x of['list','one','mus']){const on=x===k;$('t-'+x).setAttribute('aria-selected',on);$('t-'+x).tabIndex=on?0:-1;$('p-'+x).hidden=!on}if(k==='one')$('p-one').scrollTop=0;if(k==='list'){const c=$('exs').querySelector('.on,[aria-current=true]');c&&c.scrollIntoView({block:'nearest'})}
-  now=k;sheet(innerHeight*high[k]);lastL=0;dirty=true}
+const tabs=()=>[...$('tabs').children].map(b=>b.id.slice(2));
+function tab(k){for(const x of tabs()){const on=x===k;$('t-'+x).setAttribute('aria-selected',on);$('t-'+x).tabIndex=on?0:-1;$('p-'+x).hidden=!on}if(k==='one')$('p-one').scrollTop=0;if(k==='list'){const c=$('exs').querySelector('.on,[aria-current=true]');c&&c.scrollIntoView({block:'nearest'})}
+  now=k;sheet(innerHeight*(high[k]||.47));lastL=0;dirty=true}
 let now='list';const high={list:.66,one:.47,mus:.47}; // 下の欄の高さ(画面に対する割合)。引いて変えたら、その欄の高さとして覚える
 function setTint(k){tint=k;save();uCol.value=k==='len'?1:0;uEmg.value=k==='emg'?1:0;for(const b of $('tint').children)b.setAttribute('aria-pressed',b.dataset.c===k);$('paint').setAttribute('aria-pressed',k==='emg');
   const s=$('scale');s.hidden=k==='off';s.className=k;s.children[1].textContent=k==='emg'?'弱い':'縮む';s.children[2].textContent=k==='emg'?'強い':'伸びる';$('tip').hidden=k!=='emg';$('tip').textContent='明るい金色ほど刺激が強い筋肉です。灰色は値なし';if(meshes.length&&cur)show();dirty=true}
@@ -312,7 +313,7 @@ function setTint(k){tint=k;save();uCol.value=k==='len'?1:0;uEmg.value=k==='emg'?
 function sheet(h){const lo=$('grab').offsetHeight+$('bar').offsetHeight+$('tabs').offsetHeight;document.documentElement.style.setProperty('--sheet',Math.min(innerHeight*.82,Math.max(lo,h))/innerHeight*100+'%')}
 const drag=h=>{sheet(h);high[now]=$('panel').offsetHeight/innerHeight};
 function ui(){
-  $('cams').innerHTML=Object.entries(CAM).map(([k,c])=>`<button data-k="${k}">${c[0]}</button>`).join('');$('cams').onclick=e=>e.target.dataset.k&&view(e.target.dataset.k);
+  $('cams').innerHTML=Object.entries(CAM).filter(([,c])=>c[0]).map(([k,c])=>`<button data-k="${k}">${c[0]}</button>`).join('');$('cams').onclick=e=>e.target.dataset.k&&view(e.target.dataset.k);
   $('lay').innerHTML=LAY.map(([k,n])=>`<button id="l-${k}">${n}</button>`).join('');$('lay').onclick=e=>{if(e.target.id!=='lay'){mode=e.target.id.slice(2);save();show()}};
   $('parts').append(...[{k:'all',ja:'背中全体'},...PARTS.filter(p=>!p.sub)].map(p=>{const b=el('button',{on:()=>setPart(p.k)},p.ja);b.dataset.g=p.k;return b}));
   $('tool').append(new Option('器具: すべて',''),...TOOLS.map(t=>new Option('器具: '+t,t)));$('tool').value=tool;$('tool').onchange=()=>{tool=$('tool').value;save();list()};
@@ -321,7 +322,7 @@ function ui(){
   $('dimb').onclick=()=>{dimOn=!dimOn;$('dimb').setAttribute('aria-pressed',dimOn);show()};$('fro').onclick=()=>{front=!front;$('fro').setAttribute('aria-pressed',front);lastL=0;show()};
   $('play').onclick=()=>setPlay(!playing);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('t').oninput=()=>{setPlay(false);t=$('t').value/1000*cur.keys[cur.keys.length-1][0]*.9999;lastL=0;dirty=true};
   $('cx').onclick=()=>choose(null);$('cz').onclick=closeUp;
-  const T=['list','one','mus'];T.forEach((k,i)=>{$('t-'+k).onclick=()=>tab(k);$('t-'+k).onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=T[(i+d+3)%3];tab(n);$('t-'+n).focus()}}});
+  const T=tabs();T.forEach((k,i)=>{$('t-'+k).onclick=()=>tab(k);$('t-'+k).onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=T[(i+d+T.length)%T.length];tab(n);$('t-'+n).focus()}}});
   const G=$('grab');let g=null;G.onpointerdown=e=>{g={y:e.clientY,h:$('panel').offsetHeight,mv:0};G.setPointerCapture(e.pointerId)};G.onpointermove=e=>{if(!g)return;const d=g.y-e.clientY;if(Math.abs(d)>5)g.mv=1;if(g.mv)drag(g.h+d)};G.onpointerup=G.onpointercancel=()=>{if(g&&g.mv)G.dataset.mv=1;g=null};
   G.onclick=()=>{if(G.dataset.mv){delete G.dataset.mv;return}drag(innerHeight*($('panel').offsetHeight>innerHeight*.6?.47:.74))};G.onkeydown=e=>{const d=e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0;if(d){e.preventDefault();drag($('panel').offsetHeight+d*innerHeight*.1)}};
   addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,input,select,summary,a')){e.preventDefault();setPlay(!playing)}});
@@ -337,6 +338,6 @@ function ui(){
   clips=cl;build(meta,buf);rig=RIG.Rig(meta);ui();size();setMotion(byId(store.id)||byId('row'),true);show();$('load').remove();
   const ro=new ResizeObserver(size);ro.observe($('stage'));
   if(!playing){t=cur.keys[1][0]}
-  self.viewer={set:(id,time,v,md)=>{const m=[...clips,...MOTIONS].find(m=>m.id===id);setMotion(m,true);if(v)view(v,true);if(md){mode=md;show()}setPlay(false);t=time;lastL=0;dirty=true},choose,tab,setPart,setTint,emg,order:()=>order,squeeze:id=>squeeze(MOTIONS.find(m=>m.id===id)),lens:()=>Object.fromEntries(lengths().map(m=>[m.id,Math.round((m.len-1)*100)])),front:v=>{front=v;show()},cam,ctl,pickAt,closeUp};
+  self.viewer={meta,store,go:id=>go(id),stop:()=>setPlay(false),addClip:c=>{clips=[...clips.filter(x=>x.id!==c.id),c]},removeClip:id=>{clips=clips.filter(x=>x.id!==id);if(cur.id===id)go('row')},now:()=>({id:cur.id,t,playing,speed:+$('spd').value}),set:(id,time,v,md)=>{const m=[...clips,...MOTIONS].find(m=>m.id===id);setMotion(m,true);if(v)view(v,true);if(md){mode=md;show()}setPlay(false);t=time;lastL=0;dirty=true},choose,tab,setPart,setTint,emg,order:()=>order,squeeze:id=>squeeze(MOTIONS.find(m=>m.id===id)),lens:()=>Object.fromEntries(lengths().map(m=>[m.id,Math.round((m.len-1)*100)])),front:v=>{front=v;show()},cam,ctl,pickAt,closeUp};
   requestAnimationFrame(frame)}catch(e){$('load').innerHTML='<strong>3Dモデルを表示できませんでした</strong><span></span>';$('load').lastChild.textContent=e.message;console.error(e)}})();
 }

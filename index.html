@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'none'">
 <title>背中の筋肉と骨格</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#241a24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="背中の筋肉">
@@ -114,7 +115,7 @@ details p,details li{font-size:15px;color:var(--sub);max-width:42em}details ul{p
 <script src="OrbitControls.js"></script>
 <script src="rig.js"></script><script src="motions.js"></script><script src="exercises.js"></script><script>// 最初に取った立体データをそのまま端末に保存し、2回取らないようにする
 let saved=0;if('caches'in window){const f=window.fetch;window.fetch=async(u,o)=>{const r=await f(u,o);if(u==='body.bin'&&r.ok&&!navigator.serviceWorker?.controller){const c=r.clone();saved=caches.open('sebone').then(k=>k.put(new URL('body.bin?5fc82731b9f9',location).href,c)).catch(()=>{})}return r}}</script>
-<script src="viewer.js"></script>
+<script src="viewer.js"></script><script src="capture.js"></script><script src="record.js"></script>
 <script>// 立体の読み込みが終わってから、端末への保存を始める
 if('serviceWorker'in navigator){const w=setInterval(()=>{if(window.viewer){clearInterval(w);Promise.resolve(saved).then(()=>navigator.serviceWorker.register('sw.js')).catch(()=>{});navigator.storage?.persist?.()}},500)}</script>
 </body></html>
