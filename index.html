@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>背中の筋肉と骨格</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#241a24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="背中の筋肉">
+<meta name="claude:search" content="背中の筋肉と骨格を立体で見る、日本語の3D解剖ビューア。懸垂、ロウ、デッドリフトなど21種目を、鍛えたい部位と器具で探し、部位ごとの刺激の強さを数値と金色の濃淡で比べる。種目を選ぶと骨と筋肉が動き、縮むと赤、伸びると青に変わる。筋肉を押すと名前と効く種目が出る。暗い背景に骨と筋肉の立体。3D anatomy viewer, back exercise guide with EMG numbers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#241a24;--pan:#2f2330;--line:#4b3a4c;--ink:#f8eff2;--sub:#c9b6c3;--short:#ff5a48;--long:#6fb7ff;--gold:#ffd166;--on:#f8eff2;--onink:#241a24;--sheet:47%}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;display:grid;grid-template:minmax(0,1fr) var(--sheet)/minmax(0,1fr);overflow:hidden}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 13px;cursor:pointer}
+button{font-weight:500}select{background:var(--pan);padding:4px 8px}
+button:hover,select:hover{border-color:var(--sub)}button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--long);outline-offset:2px}
+a{color:var(--long)}h2{font-size:16px;margin:0 0 8px;font-weight:700}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+/* 立体モデルの面 */
+#stage{container:stage/size;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4d3949,#241a24 72%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
+#ttl{position:absolute;left:16px;top:10px;right:76px;pointer-events:none}
+h1{margin:0;font-size:13px;font-weight:500;line-height:1.4;color:var(--sub)}
+#nm{margin:0;font-size:clamp(21px,3vw,34px);line-height:1.2;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+#cams{position:absolute;right:10px;top:10px;display:grid;gap:4px}#cams button{background:#241a24b0;padding:4px 10px;font-size:14px;min-width:52px}
+#foot{position:absolute;left:12px;right:12px;bottom:10px;display:grid;gap:8px;pointer-events:none}#foot>*{pointer-events:auto}
+#tip{margin:0;font-size:14px;color:var(--sub);pointer-events:none;padding-left:4px}
+#leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;background:#241a24b0}.seg button{border:0;font-size:14px;padding:4px 11px;border-radius:7px}
+#scale{display:grid;grid-template-columns:1fr 1fr;flex:1 1 90px;max-width:190px;font-size:13px;line-height:1.4;pointer-events:none}#scale i{grid-column:1/-1;height:8px;border-radius:4px}#scale span:last-child{text-align:right}
+#scale.len i{background:linear-gradient(90deg,var(--short),#a4473f 45%,#a4473f 55%,var(--long))}#scale.emg i{background:linear-gradient(90deg,#5a3a24,#a98226 50%,#ffd166)}
+#card{background:#f8eff2f2;color:var(--onink);border-radius:10px;padding:6px 6px 4px 14px;max-width:440px;line-height:1.45;font-size:15px}
+#card div{display:flex;gap:4px;align-items:center}#card h2{font-size:19px;line-height:1.3;margin:0;flex:1}#card p{margin:2px 8px 0 0}#card button{color:inherit;border-color:#24182455;font-size:14px}#card #cx{border:0;width:44px;padding:0;display:grid;place-items:center}#cx svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#card #cf{border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:24px}#load progress{width:min(280px,70vw);accent-color:var(--short)}
+#tip,#scale,#ttl{text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
+@container stage (max-height:270px){#cams{grid-template-columns:auto auto}#ttl{right:132px}#tip{display:none}}
+/* 操作の面 */
+#panel{display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr);background:var(--pan)}
+#grab{border:0;border-radius:0;min-height:22px;padding:0;touch-action:none;cursor:ns-resize;display:grid;place-items:center}#grab i{width:44px;height:5px;border-radius:3px;background:var(--sub);opacity:.7}
+#bar{display:flex;align-items:center;gap:4px;padding:0 12px 6px}#bar button{width:44px;padding:0;flex:none;display:grid;place-items:center;border-color:transparent}#bar #play{background:var(--on);color:var(--onink);width:52px;border-radius:26px}
+#bar svg{width:22px;height:22px;fill:currentColor}#t{flex:1 1 60px;min-height:44px;margin:0 6px;accent-color:var(--on)}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding:0 12px}
+#tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:4px 2px;color:var(--sub)}#tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--short)}
+.pane{overflow-y:auto;overscroll-behavior:contain;padding:14px 16px max(28px,env(safe-area-inset-bottom));outline-offset:-3px}.pane>section+section,.pane>details,.pane>*+section{margin-top:20px}
+/* 種目の一覧 */
+#parts button{font-size:14px;padding:4px 11px;flex:none}
+#sort{display:flex;align-items:center;gap:8px;margin:12px 0 6px}#sort p{margin:0;flex:1;font-size:14px;line-height:1.45;color:var(--sub)}
+#heat{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-variant-numeric:tabular-nums}
+#heat thead th{position:sticky;top:-14px;background:var(--pan);z-index:1;padding:0;vertical-align:bottom}#heat thead th:first-child{width:37%;text-align:left;font-size:13px;font-weight:400;color:var(--sub);padding:0 0 6px}
+#heat thead button{border:0;width:100%;padding:2px 0 5px;font-size:13px;line-height:1.25;color:var(--sub);white-space:nowrap;display:grid;align-content:end;border-radius:4px}#heat thead button:hover{color:var(--ink);text-decoration:underline}#heat thead span{display:block}
+#heat .g th{text-align:left;font-size:14px;font-weight:700;padding:12px 0 2px}
+#heat tbody th{padding:0;font-weight:500;text-align:left}#heat tbody th button{display:block;width:100%;text-align:left;border:0;padding:4px 2px 4px 7px;line-height:1.3;border-radius:6px;word-break:keep-all;overflow-wrap:anywhere}
+small{font-size:13px;font-weight:400;opacity:.8}#heat small{display:block}
+#heat td{text-align:center;border-radius:5px;font-size:15px;font-weight:700;height:46px;cursor:pointer}
+#heat tr[data-id]:hover th button{background:#ffffff12}#heat tr.on th button{background:var(--on);color:var(--onink);font-weight:700}
+.v1{background:#4a3d2e}.v2{background:#6e5626}.v3{background:#a98226;color:var(--onink)}.v4{background:#d9a62e;color:var(--onink)}.v5{background:#ffd166;color:var(--onink)}
+#heat td.no{color:var(--sub);font-weight:400;background:#ffffff08}#heat td.ref{background:none;color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 1.5px #a98226}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:baseline;width:100%;border:0;border-radius:8px;padding:8px 10px;text-align:left;line-height:1.35;font-size:16px}.ex:hover{background:#ffffff12}
+.ex b{font-variant-numeric:tabular-nums}.ex small{grid-column:1/-1}.ex[aria-current=true]{background:var(--on);color:var(--onink);font-weight:700}
+.bar{grid-column:1/-1;display:block;height:10px;border-radius:4px;background:#ffffff14;overflow:hidden;position:relative;margin-top:3px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:0 4px 4px 0}.bar i.hi{opacity:.45}.ex[aria-current=true] .bar{background:#24182426}.ex[aria-current=true] .bar i{background:#a98226}
+.bar.ref i{background:repeating-linear-gradient(115deg,#a98226 0 3px,transparent 3px 7px)}
+.sec{margin:18px 0 4px;font-size:14px;color:var(--sub);line-height:1.5}.sec b{display:block;color:var(--ink);font-size:15px}
+/* この種目 */
+#p-one h2{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}#p-one h2 button{font-size:14px;flex:none}
+#meta{margin:0 0 4px;font-size:14px;color:var(--sub)}#meta+section{margin-top:0}#txt h2{margin:16px 0 2px}#txt h2:first-child{margin-top:0}#txt p{margin:0;max-width:42em}
+#ev .ex{padding:7px 0;cursor:pointer}#ev .ex:hover{background:none;text-decoration:underline;text-underline-offset:3px}#ev b small{opacity:1;margin-right:.5em}
+.fine{font-size:14px;color:var(--sub);margin:8px 0 0;max-width:46em}
+#ct{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#ct th{font-size:13px;font-weight:400;color:var(--sub)}#ct th,#ct td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}#ct tr:first-child th{border:0}#ct :first-child{text-align:left}
+/* 筋肉と表示 */
+#live{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#live button,#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;border:0;border-radius:6px;padding:5px 6px;text-align:left;align-items:center;font-size:15px;line-height:1.3}
+#live button:hover,#list button:hover{background:#ffffff12}#live b{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+#live u{grid-column:1/-1;height:5px;border-radius:3px;background:#ffffff1c;overflow:hidden}#live u i{display:block;height:100%}.s{color:var(--short)}.l{color:var(--long)}.s i{background:var(--short)}.l i{background:var(--long)}
+#list{columns:2;column-gap:16px}#list section{break-inside:avoid}#list h3{font-size:14px;margin:12px 0 2px;color:var(--sub);font-weight:500}
+details{border-top:1px solid var(--line);padding-top:8px}details+details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:8px}
+details p,details li{font-size:15px;color:var(--sub);max-width:42em}details ul{padding-left:1.2em}
+@media(max-width:899px){#ph{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}#parts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 28px),transparent)}#parts::-webkit-scrollbar{display:none}#sort{margin-top:8px}}
+@media(min-width:900px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) 420px}#panel{grid-template-rows:auto auto minmax(0,1fr);padding-top:12px}#grab{display:none}#cams{display:flex}#ttl{right:250px}#foot{left:16px;right:16px;bottom:14px}.pane{padding-inline:20px}#bar,#tabs{padding-inline:16px}}
+@media(max-width:899px) and (max-height:560px) and (orientation:landscape){body{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(320px,46%)}#panel{grid-template-rows:auto auto minmax(0,1fr);padding-top:6px}#grab{display:none}#ttl{right:70px}}
+</style></head><body>
+<main id="stage"><canvas id="c" tabindex="0" aria-label="背中の筋肉と骨格の3Dモデル。ドラッグで回転、ピンチかホイールで拡大"></canvas>
+<header id="ttl"><h1>背中の筋肉と骨格</h1><p id="nm" aria-live="polite"></p></header>
+<div id="cams" role="group" aria-label="見る向き"></div>
+<div id="foot"><section id="card" hidden aria-label="選んだ筋肉"><div><h2 id="cn"></h2><button id="cz">寄って見る</button><button id="cx" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="cl"></p><p id="cd"></p><button id="cf">この筋肉に効く種目を見る</button></section>
+<p id="tip">ドラッグで回転。筋肉を押すと名前と働きが出ます</p>
+<div id="leg"><div class="seg" id="tint" role="group" aria-label="色の意味"><button data-c="len">伸び縮み</button><button data-c="emg">刺激</button><button data-c="off">色なし</button></div><div id="scale"><i></i><span></span><span></span></div></div></div>
+<div id="load"><strong>3Dモデルを読み込んでいます</strong><progress id="pg" max="1" value="0"></progress><span id="pt">0 MB</span></div></main>
+<aside id="panel"><button id="grab" aria-label="下の欄の高さを変える"><i></i></button>
+<div id="bar"><button id="prev" aria-label="前の種目"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9.5 12z"/></svg></button><button id="play"></button><button id="next" aria-label="次の種目"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button><input id="t" type="range" min="0" max="1000" value="0" aria-label="動きの位置"><select id="spd" aria-label="速さ"><option value="0.25">0.25倍</option><option value="0.5">0.5倍</option><option value="1" selected>1倍</option></select></div>
+<div id="tabs" role="tablist"><button role="tab" id="t-list" aria-controls="p-list">種目をえらぶ</button><button role="tab" id="t-one" aria-controls="p-one">この種目</button><button role="tab" id="t-mus" aria-controls="p-mus">筋肉と表示</button></div>
+<div class="pane" id="p-list" role="tabpanel" aria-labelledby="t-list"><h2 id="ph">鍛えたい部位</h2><div class="row" id="parts" role="group" aria-labelledby="ph"></div>
+<div id="sort"><p id="cnt"></p><select id="tool" aria-label="器具で絞り込む"></select></div><div id="exs"></div></div>
+<div class="pane" id="p-one" role="tabpanel" aria-labelledby="t-one" hidden><p id="meta"></p><section id="evs"><h2>部位別の刺激 <button id="paint">体に色で表示</button></h2><div id="ev"></div><p class="fine" id="evn"></p></section>
+<section id="txt"></section>
+<section id="cmp"><h2>斜め懸垂との比較</h2><table id="ct"></table><p class="fine">引き始めから引き切りまでに筋肉が縮む量です。このページで作った見本の動きから計算した値で、実際に測った値でも、刺激の強さでもありません。</p></section>
+<section id="nears"><h2>似ている種目</h2><div class="row" id="near"></div></section></div>
+<div class="pane" id="p-mus" role="tabpanel" aria-labelledby="t-mus" hidden><section id="live"><div><h2 class="s">いま縮んでいる筋肉</h2><div id="ls"></div></div><div><h2 class="l">いま伸びている筋肉</h2><div id="ll"></div></div></section>
+<section><h2>見る深さ</h2><div class="row" id="lay"></div><div class="row" style="margin-top:6px"><button id="dimb" aria-pressed="true">ねらう筋肉だけ明るく</button><button id="fro" aria-pressed="false">体の前側の筋肉も表示</button></div></section>
+<details><summary>筋肉の一覧から選ぶ</summary><div id="list"></div></details>
+<details id="src"><summary>数値の出典と正確さ</summary>
+<p>刺激の数値は、筋電図の研究で測られた筋肉の活動です。全力で力を入れたときを100%とします。人数、重さ、測り方が研究ごとに違うので、10〜20%の差は気にせず、目安として見てください。</p>
+<ul id="srcs"></ul>
+<p>種目の説明に使った研究: <a href="https://www.acefitness.org/continuing-education/certified/april-2018/6959/ace-sponsored-research-what-is-the-best-back-exercise/">Edelburg 2017</a>(8種目の比較)、<a href="https://pubmed.ncbi.nlm.nih.gov/19197209/">Fenwick 2009</a>(ロウ3種と腰への負担)、<a href="https://www.thieme-connect.com/products/ejournals/pdf/10.1055/s-0034-1398646.pdf">Saeterbakken 2015</a>(バーベル、ケーブル、マシンのロウ)、<a href="https://jhk.termedia.pl/High-Density-Surface-Electromyography-Excitation-of-Prime-Movers-in-the-Narrow-vs,209550,0,2.html">Padovan 2025</a>(ロウの握り幅)、<a href="https://pubmed.ncbi.nlm.nih.gov/20543740/">Lusk 2010</a>(ラットプルダウンの握り方)、<a href="https://pubmed.ncbi.nlm.nih.gov/32107499/">Martín-Fuentes 2020</a>(デッドリフトのまとめ)。</p>
+<ul><li>骨と筋肉の形は、成人男性1体分の解剖モデル「BodyParts3D」を軽くしたものです。個人差は反映していません。</li>
+<li>筋肉の伸び縮みは、骨の動きから形の上で計算した値です。力の強さや筋電図ではありません。長さが変わらなくても、強く働いている筋肉はあります。</li>
+<li>筋線維の向きは、起始・停止と筋肉の形から計算した推定です。実際に測ったものではありません。本物の筋線維は太さ0.01〜0.1mmほどなので、ここで見えているすじは線維が集まった束の様子を表しています。腰や首すじの白い腱膜の範囲も、一般的な解剖図をもとにした目安です。</li>
+<li>肩甲骨と背骨の一つひとつの動きは、一般的な可動の比率と「肩甲骨は胸郭の上を滑る」という条件で推定しています。</li>
+<li>種目のフォームは、一般的なやり方をもとに作った見本です。刺激の数値は上の研究のもので、このモデルが計算した値ではありません。</li>
+<li>診断・治療・手術の計画には使えません。</li></ul>
+<p>BodyParts3D, © ライフサイエンス統合データベースセンター licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC表示-継承2.1日本</a>。形状の軽量化、左右・骨への関連付け、着色を加えています。加工後の3Dデータも同じライセンスです。</p></details></div>
+</aside>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="rig.js"></script><script src="motions.js"></script><script src="exercises.js"></script><script>// 最初に取った立体データをそのまま端末に保存し、2回取らないようにする
+let saved=0;if('caches'in window){const f=window.fetch;window.fetch=async(u,o)=>{const r=await f(u,o);if(u==='body.bin'&&r.ok&&!navigator.serviceWorker?.controller){const c=r.clone();saved=caches.open('sebone').then(k=>k.put(new URL('body.bin?5fc82731b9f9',location).href,c)).catch(()=>{})}return r}}</script>
+<script src="viewer.js"></script>
+<script>// 立体の読み込みが終わってから、端末への保存を始める
+if('serviceWorker'in navigator){const w=setInterval(()=>{if(window.viewer){clearInterval(w);Promise.resolve(saved).then(()=>navigator.serviceWorker.register('sw.js')).catch(()=>{});navigator.storage?.persist?.()}},500)}</script>
+</body></html>
