@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com; form-action 'none'">
 <title>背中の筋肉と骨格</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#241a24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="背中の筋肉">
@@ -32,7 +32,7 @@ h1{margin:0;font-size:13px;font-weight:500;line-height:1.4;color:var(--sub)}
 #scale{display:grid;grid-template-columns:1fr 1fr;flex:1 1 90px;max-width:190px;font-size:13px;line-height:1.4;pointer-events:none}#scale i{grid-column:1/-1;height:8px;border-radius:4px}#scale span:last-child{text-align:right}
 #scale.len i{background:linear-gradient(90deg,var(--short),#a4473f 45%,#a4473f 55%,var(--long))}#scale.emg i{background:linear-gradient(90deg,#5a3a24,#a98226 50%,#ffd166)}
 #card{background:#f8eff2f2;color:var(--onink);border-radius:10px;padding:6px 6px 4px 14px;max-width:440px;line-height:1.45;font-size:15px}
-#card div{display:flex;gap:4px;align-items:center}#card h2{font-size:19px;line-height:1.3;margin:0;flex:1}#card p{margin:2px 8px 0 0}#card button{color:inherit;border-color:#24182455;font-size:14px}#card #cx{border:0;width:44px;padding:0;display:grid;place-items:center}#cx svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#card #cf{border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#card div{display:flex;gap:4px;align-items:center}#card h2{font-size:19px;line-height:1.3;margin:0;flex:1}#card p{margin:2px 8px 0 0}#card button{color:inherit;border-color:#24182455;font-size:14px}#card #cx{border:0;width:44px;padding:0;display:grid;place-items:center}#cx svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#card #cs{font-weight:700}#card #cs:empty{display:none}#ck{display:block;position:static;width:calc(100% - 8px);height:52px;margin:5px 0 2px}#ck[hidden]{display:none}#card.in #cd,#card.in #cf{display:none}#card #cq{font-size:13px;line-height:1.4;padding-bottom:4px}#card #ci[hidden]{display:none}#card #cf{border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 #load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:24px}#load progress{width:min(280px,70vw);accent-color:var(--short)}
 #tip,#scale,#ttl{text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
 @container stage (max-height:270px){#cams{grid-template-columns:auto auto}#ttl{right:132px}#tip{display:none}}
@@ -84,7 +84,7 @@ details p,details li{font-size:15px;color:var(--sub);max-width:42em}details ul{p
 <main id="stage"><canvas id="c" tabindex="0" aria-label="背中の筋肉と骨格の3Dモデル。ドラッグで回転、ピンチかホイールで拡大"></canvas>
 <header id="ttl"><h1>背中の筋肉と骨格</h1><p id="nm" aria-live="polite"></p></header>
 <div id="cams" role="group" aria-label="見る向き"></div>
-<div id="foot"><section id="card" hidden aria-label="選んだ筋肉"><div><h2 id="cn"></h2><button id="cz">寄って見る</button><button id="cx" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="cl"></p><p id="cd"></p><button id="cf">この筋肉に効く種目を見る</button></section>
+<div id="foot"><section id="card" hidden aria-label="選んだ筋肉"><div><h2 id="cn"></h2><button id="cz">寄って見る</button><button id="ci" aria-expanded="false">線維の中</button><button id="cx" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="cl"></p><p id="cs"></p><canvas id="ck" hidden aria-label="筋線維の中の模式図"></canvas><p id="cq" hidden>模式図。赤と茶の線が深く重なるほど縮む</p><p id="cd"></p><button id="cf">この筋肉に効く種目を見る</button></section>
 <p id="tip">ドラッグで回転。筋肉を押すと名前と働きが出ます</p>
 <div id="leg"><div class="seg" id="tint" role="group" aria-label="色の意味"><button data-c="len">伸び縮み</button><button data-c="emg">刺激</button><button data-c="off">色なし</button></div><div id="scale"><i></i><span></span><span></span></div></div></div>
 <div id="load"><strong>3Dモデルを読み込んでいます</strong><progress id="pg" max="1" value="0"></progress><span id="pt">0 MB</span></div></main>
@@ -106,6 +106,9 @@ details p,details li{font-size:15px;color:var(--sub);max-width:42em}details ul{p
 <p>種目の説明に使った研究: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10407320/">Zabaleta-Korta 2023</a>(インクラインとプリーチャーを9週間)、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/">Attarieh 2025</a>(腕の向きだけを変えた10週間)、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/">Larsen 2025</a>(ダンベルとケーブルのサイドレイズを8週間。要約で確認)、<a href="https://pubmed.ncbi.nlm.nih.gov/23096062/">Saeterbakken 2013</a>(立つか座るか、バーベルかダンベルかの比較。抄録で確認)、<a href="https://pubmed.ncbi.nlm.nih.gov/24947920/">Franke 2015</a>(リアデルトマシンとロウの比較。抄録で確認)、<a href="https://www.acefitness.org/continuing-education/certified/april-2018/6959/ace-sponsored-research-what-is-the-best-back-exercise/">Edelburg 2017</a>(8種目の比較)、<a href="https://pubmed.ncbi.nlm.nih.gov/19197209/">Fenwick 2009</a>(ロウ3種と腰への負担)、<a href="https://www.thieme-connect.com/products/ejournals/pdf/10.1055/s-0034-1398646.pdf">Saeterbakken 2015</a>(バーベル、ケーブル、マシンのロウ)、<a href="https://jhk.termedia.pl/High-Density-Surface-Electromyography-Excitation-of-Prime-Movers-in-the-Narrow-vs,209550,0,2.html">Padovan 2025</a>(ロウの握り幅)、<a href="https://pubmed.ncbi.nlm.nih.gov/20543740/">Lusk 2010</a>(ラットプルダウンの握り方)、<a href="https://pubmed.ncbi.nlm.nih.gov/32107499/">Martín-Fuentes 2020</a>(デッドリフトのまとめ)。</p>
 <ul><li>骨と筋肉の形は、成人男性1体分の解剖モデル「BodyParts3D」を軽くしたものです。個人差は反映していません。</li>
 <li>筋肉の伸び縮みは、骨の動きから形の上で計算した値です。力の強さや筋電図ではありません。長さが変わらなくても、強く働いている筋肉はあります。</li>
+<li>筋肉の見え方: 腱は長さを保ち、赤い肉の部分だけが、体積を変えずに短く太くなります。力が入ると、すじが浮き出て、少し厚く、丸くなります。厚くなる度合いは、超音波で測った研究(<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4974924/">Raiteri 2016</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10538738/">Abraham 2023</a>。上腕二頭筋は、力を抜くと2.5cm、力いっぱい縮めると3.5cm)に合わせました。すじの浮き出し方は目安です。</li>
+<li>力の入り具合は推定です。強さは上の刺激の値を使い、動きの中での変化は見本の動きから計算しています。下ろすときは、上げるときの56%にしました(肩の種目の2つの研究から読み取った53通りの真ん中の値)。値の無い筋肉は、重さを上げるときに縮む筋肉だけを、控えめに張らせています。</li>
+<li>「線維の中」の図は模式図です。線の長さの比は、人の筋肉で測った値(<a href="https://pubmed.ncbi.nlm.nih.gov/8201427/">Lieber 1994</a>)です。</li>
 <li>筋線維の向きは、起始・停止と筋肉の形から計算した推定です。実際に測ったものではありません。本物の筋線維は太さ0.01〜0.1mmほどなので、ここで見えているすじは線維が集まった束の様子を表しています。腰や首すじの白い腱膜の範囲も、一般的な解剖図をもとにした目安です。</li>
 <li>肩甲骨と背骨の一つひとつの動きは、一般的な可動の比率と「肩甲骨は胸郭の上を滑る」という条件で推定しています。</li>
 <li>種目のフォームは、一般的なやり方をもとに作った見本です。刺激の数値は上の研究のもので、このモデルが計算した値ではありません。</li>
@@ -116,7 +119,7 @@ details p,details li{font-size:15px;color:var(--sub);max-width:42em}details ul{p
 <script src="OrbitControls.js"></script>
 <script src="rig.js"></script><script src="motions.js"></script><script src="exercises.js"></script><script>// 最初に取った立体データをそのまま端末に保存し、2回取らないようにする
 let saved=0;if('caches'in window){const f=window.fetch;window.fetch=async(u,o)=>{const r=await f(u,o);if(u==='body.bin'&&r.ok&&!navigator.serviceWorker?.controller){const c=r.clone();saved=caches.open('sebone').then(k=>k.put(new URL('body.bin?b2fc3db43eae',location).href,c)).catch(()=>{})}return r}}</script>
-<script src="viewer.js"></script><script src="capture.js"></script><script src="record.js"></script>
+<script src="viewer.js"></script><script src="capture.js"></script><script src="record.js"></script><script src="analyze.js"></script><script src="forms.js"></script><script src="coach.js"></script><script src="report.js"></script>
 <script>// 立体の読み込みが終わってから、端末への保存を始める
 if('serviceWorker'in navigator){const w=setInterval(()=>{if(window.viewer){clearInterval(w);Promise.resolve(saved).then(()=>navigator.serviceWorker.register('sw.js')).catch(()=>{});navigator.storage?.persist?.()}},500)}</script>
 </body></html>
