@@ -1,8 +1,8 @@
 /* 骨格の運動学。ページと Node (動画の取り込み) の両方で使う。
    座標: x=左+, y=上+, z=前+ [m]。角度は度。+x回り=前屈, +z回り=右へ側屈, +y回り=左へ回旋
    ポーズ: { pel:[前傾,側屈,回旋], lum, tho, neck:[前屈,側屈,回旋],
-            L|R:{ sh:[挙上,面(0=横,90=前,-90=後),内旋], gd:[すくめ,前へ出す], el, pr, wr, hip:[屈曲,外転,内旋], kn, an,
-                  ik:{p:[胸郭基準の手首位置], pole:[肘の向き]} }, anchor:'feet'|'hands'|'chest', at:[x,y,z] } */
+            L|R:{ sh:[挙上,面(0=横,90=前,-90=後),内旋], gd:[すくめ,前へ出す], gp:肩甲帯の計算に使う面(腕が真上に近いと面の角度が決まらないので、頭の上へ押す種目で指定), el, pr, wr, hip:[屈曲,外転,内旋], kn, an,
+                  ik:{p:[胸郭基準の手首位置], pole:[肘の向き], ir:腕が伸びたときの内旋, ip:その内旋を決めた面(真上の近くでは、面が変わったぶん内旋も変える)} }, anchor:'feet'|'hands'|'chest', at:[x,y,z] } */
 (function (root) {
 const D = Math.PI / 180;
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
@@ -53,7 +53,7 @@ function Rig(meta){
   /* 肩甲帯: 腕の挙上に応じた鎖骨・肩甲骨の動き(肩甲上腕リズム)。
      肩甲骨は「内側縁と下角が胸郭の楕円面から離れない」条件で向きを解く */
   function girdle(s,arm){
-    const c=k[s],e=arm.sh?arm.sh[0]:0,p=arm.sh?arm.sh[1]:0,gd=arm.gd||[0,0],r=ss((e-10)/150);
+    const c=k[s],e=arm.sh?arm.sh[0]:0,p=arm.gp??(arm.sh?arm.sh[1]:0),gd=arm.gd||[0,0],r=ss((e-10)/150);
     const fwd=Math.sin(p*D)*Math.sin(Math.min(e,90)*D);
     const el=15*r+gd[0],pr=-24*r*(1-.5*Math.max(0,fwd))+(fwd>0?13*fwd*(1-.6*r):20*fwd)+gd[1];
     const qc=qm(qa(Y,-sg[s]*pr),qa(Z,sg[s]*el));
@@ -74,7 +74,7 @@ function Rig(meta){
     return{qc,AC,qs,GH:add(AC,qr(qs,sub(c.S,c.ac)))};
   }
   /* 胸郭基準の 肩→肘→手首 の向きから、挙上・面・内旋・肘を逆算 */
-  function armFrom(s,ud,fd,prev,soft){
+  function armFrom(s,ud,fd,prev,soft,turnAt){
     const c=k[s];ud=norm(ud);fd=norm(fd);
     const e=Math.acos(clamp(-ud[1],-1,1))/D;let p=Math.atan2(ud[2],sg[s]*ud[0])/D;
     if(p<-135)p+=360; if(e<4&&prev)p=prev.sh[1];
@@ -83,7 +83,7 @@ function Rig(meta){
     const q=humQ(s,e,p,0),f0=qr(qm(q,qa(c.ax,el)),norm(c.fr));
     const pf=norm(sub(f0,mul(ud,dot(f0,ud)))),pt=norm(sub(fd,mul(ud,dot(fd,ud))));
     let a=Math.atan2(dot(cross(pf,pt),ud),dot(pf,pt))/D*sg[s];   // ud まわり。下向き軸で正=左腕は内旋
-    if(soft!==undefined){const z=ss((want/D-12)/22);a=a*z+soft*(1-z)} // IK: 伸びきる手前で、なめらかに決めた値(ik.ir)へ
+    if(soft!==undefined){const z=ss((want/D-12)/22);a=a*z+(turnAt===undefined?soft:soft+p-turnAt)*(1-z)} // IK: 伸びきる手前で、なめらかに決めた値(ik.ir)へ
     else if(want<14*D)a=prev?prev.sh[2]:0;                           // 肘が伸びきると内旋は決められない
     return{sh:[e,p,a],el};
   }
@@ -93,7 +93,7 @@ function Rig(meta){
       const G=girdle(s,r).GH,d=sub(t.p,G),l=clamp(len(d),.05,(c.l1+c.l2)*.998),u=norm(d);
       const ca=clamp((c.l1*c.l1+l*l-c.l2*c.l2)/(2*c.l1*l),-1,1),po=norm(sub(t.pole,mul(u,dot(t.pole,u))));
       const e=add(mul(u,ca*c.l1),mul(po,Math.sqrt(1-ca*ca)*c.l1));
-      r={...r,...armFrom(s,e,sub(mul(u,l),e),r,t.ir||0)};
+      r={...r,...armFrom(s,e,sub(mul(u,l),e),r,t.ir||0,t.ip)};
     }
     return r;
   }
@@ -127,10 +127,10 @@ function Rig(meta){
       Q[I['rad_'+s]]=qp;P[I['rad_'+s]]=add(at('ulna_'+s,J['radhead_'+s]),qr(qp,sub(J['rad_'+s],J['radhead_'+s])));
       set('hand_'+s,'rad_'+s,qm(qp,qa(X,-(a.wr||0))))};
     // ax: 握る棒の向き(左手の小指→親指と逆の軸、世界座標)。こぶしが棒に沿うように前腕の回内を決める
-    const turn=(s,a)=>{const t=a.ik&&a.ik.ax;if(!t)return;const n=qr(Q[I['ulna_'+s]],k[s].pro),flat=v=>norm(sub(v,mul(n,dot(v,n)))),x=flat(qr(Q[I['hand_'+s]],X)),y=flat(s==='L'?t:[t[0],-t[1],-t[2]]);
+    const turn=(s,a)=>{const t=a.ax||a.ik&&a.ik.ax;if(!t)return;const n=qr(Q[I['ulna_'+s]],k[s].pro),flat=v=>norm(sub(v,mul(n,dot(v,n)))),x=flat(qr(Q[I['hand_'+s]],X)),y=flat(s==='L'?t:[t[0],-t[1],-t[2]]);
       let q=(a.pr||0)+sg[s]*Math.atan2(dot(cross(x,y),n),dot(x,y))/D;while(q<-105)q+=360;while(q>255)q-=360;a.pr=clamp(q,-10,160);forearm(s,a)};
     for(const s of['L','R']){const a=p[s]||{},t=a.ik;
-      if(!t){place(s,a);continue}
+      if(!t){const b={...a};place(s,b);turn(s,b);continue}
       if(!t.hold){const b=solveIK(s,a);place(s,b);turn(s,b);continue}
       // hold: 床からの座標 p を握り続ける(バーや台は動かない)。手首の位置は握る点から逆算する
       const iq=qi(TQ),g=add(qr(iq,sub(sub(t.p,o),P[I.T6])),J.T6),pole=qr(iq,t.pole);let w=g.slice(); // 胸郭の座標に直して解く

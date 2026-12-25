@@ -9,8 +9,8 @@ serr_ant:'肋骨から肩甲骨の内側縁へ。肩甲骨を前へ出し、上�
 iliocost:'脊柱起立筋の外側の列。背骨を反らし、横へ倒します。',longiss:'脊柱起立筋の中央の列で、最も長い部分。背骨を反らします。',longiss_cap:'頭を後ろへ反らし、同じ側へ回します。',spinalis:'脊柱起立筋の最も内側の列。背骨を反らします。',
 semi_cap:'後頭部の下にある太い筋肉。頭を後ろへ反らします。',semi:'背骨を反らし、反対側へひねります。',multifid:'背骨のすぐ脇にあり、椎骨どうしを安定させます。腰で特に厚くなります。',ql:'骨盤と腰椎・第12肋骨をつなぎ、体を横へ倒します。',subocc:'頭と首の境目で、頭の細かな傾きを調整します。',
 glut_max:'お尻の最も大きな筋肉。股関節を伸ばし、立ち上がる力を出します。',glut_med:'片脚立ちのときに骨盤を水平に保ちます。',glut_min:'中殿筋の深層で、股関節を外へ開きます。',pirif:'仙骨から大腿骨へ。股関節を外へひねります。',
-bic_fem:'ハムストリングスの外側。膝を曲げ、股関節を伸ばします。',semiten:'ハムストリングスの内側。膝を曲げ、股関節を伸ばします。',semimem:'半腱様筋の深層。膝を曲げ、股関節を伸ばします。',tri:'肘を伸ばします。',bic:'力こぶの筋肉。肘を曲げ、手のひらを上へ向けます。長頭と短頭の2つに分かれています。',bic_l:'上腕二頭筋の外側の頭。腱が肩の骨の上を回り込むので、腕を体の後ろへ引くと伸び、前へ上げるとゆるみます。',bic_s:'上腕二頭筋の内側の頭。肩甲骨の前の突起(烏口突起)から始まり、長頭と合わさって前腕の橈骨につきます。',brach:'上腕二頭筋の深層で、肘を曲げます。肩をまたがないので、肩の角度では長さが変わりません。',brachrad:'上腕の外側から手首の親指側へ。肘を曲げます。手のひらを内や下へ向けると、よく働きます。',coraco:'肩甲骨の前の突起から上腕骨へ。腕を前へ上げ、体へ寄せます。',pron_t:'肘の内側から橈骨へ。手のひらを下へ向け、肘を曲げるのを少し助けます。',
-psoas:'腰椎から大腿骨へ。脚を持ち上げます。',pec_maj:'腕を前へ寄せ、内へひねります。',ext_obl:'体を横へ倒し、反対側へひねります。',rect_abd:'体を前へ曲げます。',scm:'頭を反対側へ回し、横へ倒します。'};
+bic_fem:'ハムストリングスの外側。膝を曲げ、股関節を伸ばします。',semiten:'ハムストリングスの内側。膝を曲げ、股関節を伸ばします。',semimem:'半腱様筋の深層。膝を曲げ、股関節を伸ばします。',tri:'ひじを伸ばします。長頭・外側頭・内側頭の3つに分かれています。',tri_lo:'上腕三頭筋の内側寄りの頭。肩甲骨から始まって肩をまたぐので、腕を頭の上へ上げると伸びます。',tri_la:'上腕三頭筋の外側の頭。ひじを伸ばします。上腕骨から始まるので、肩の角度では長さが変わりません。',tri_me:'上腕三頭筋の深い所にある頭。ひじを伸ばします。',bic:'力こぶの筋肉。肘を曲げ、手のひらを上へ向けます。長頭と短頭の2つに分かれています。',bic_l:'上腕二頭筋の外側の頭。腱が肩の骨の上を回り込むので、腕を体の後ろへ引くと伸び、前へ上げるとゆるみます。',bic_s:'上腕二頭筋の内側の頭。肩甲骨の前の突起(烏口突起)から始まり、長頭と合わさって前腕の橈骨につきます。',brach:'上腕二頭筋の深層で、肘を曲げます。肩をまたがないので、肩の角度では長さが変わりません。',brachrad:'上腕の外側から手首の親指側へ。肘を曲げます。手のひらを内や下へ向けると、よく働きます。',coraco:'肩甲骨の前の突起から上腕骨へ。腕を前へ上げ、体へ寄せます。',pron_t:'肘の内側から橈骨へ。手のひらを下へ向け、肘を曲げるのを少し助けます。',
+psoas:'腰椎から大腿骨へ。脚を持ち上げます。',pec_c:'大胸筋のうち、鎖骨から始まる上の部分。腕を前へ上げるときや、頭の上へ押し上げるときにも働きます。',pec_s:'大胸筋のうち、胸骨と肋骨から始まる部分。腕を前へ寄せ、内へひねります。',ext_obl:'体を横へ倒し、反対側へひねります。',rect_abd:'体を前へ曲げます。',scm:'頭を反対側へ回し、横へ倒します。'};
 const DEPTH={'表層':3,'中層':2,'深層':1,'殿部・脚':1,'腕':1,'体の前側':1};
 const LAY=[['split','左右で見比べ'],['3','表層まで'],['2','中層まで'],['1','深層だけ'],['0','骨格だけ']];
 const CAM={back:['後ろ',0,1.22,-1],quarter:['斜め',-.72,1.34,-.8],side:['横',-1,1.2,-.02],front:['前',0,1.22,1],sideL:['',1,1.2,-.02],film:['動画']};
@@ -63,17 +63,33 @@ function setKit(m){kit.traverse(o=>o.geometry&&o.geometry.dispose());kit.clear()
     dyn.push(r=>{const I=[],O=[],Q=[];both((s,e)=>{const G=grip(s,r),a=V(r.m[rig.I['hand_'+s]*16],r.m[rig.I['hand_'+s]*16+1],r.m[rig.I['hand_'+s]*16+2]).multiplyScalar(e);I.push(G.clone().addScaledVector(a,-.06));O.push(G.clone().addScaledVector(a,.06));Q.push(G)});
       const y=(Q[0].y+Q[1].y)/2,z=(Q[0].z+Q[1].z)/2,S=[1,-1].map((e,i)=>V(O[i].x+e*.07,y,z)),E=[1,-1].map((e,i)=>V(S[i].x+e*.2,y,z));link(P[0],I[0],I[1]);[0,1].forEach(i=>{link(P[1+i],I[i],O[i]);link(P[3+i],O[i],S[i]);link(P[5+i],S[i],E[i]);J[i*3].position.copy(I[i]);J[i*3+1].position.copy(O[i]);J[i*3+2].position.copy(S[i]);W[i].position.copy(S[i]).lerp(E[i],.55)})})}
   if(k.chest){const[y,z,h,q]=k.chest;box(.26,h,.07,PAD,[0,y,z+.035]);box(.05,.05,q-z,IRON,[0,y-.08,(q+z)/2+.03])} // 胸当て[高さ, 手前の面のz, 縦の長さ, 支柱のz]
-  if(k.smith){const[y,z]=k.smith;for(const e of[-1,1]){put(new THREE.CylinderGeometry(.016,.016,2.1,20),STEEL,[e*.56,1.05,z]);box(.06,2.15,.06,IRON,[e*.56,1.075,z-.12]);box(.08,.05,.9,IRON,[e*.56,.025,z]);box(.06,.05,.2,IRON,[e*.56,2.12,z-.05]);box(.07,.1,.07,IRON,[e*.56,y,z]);for(let i=0;i<9;i++)box(.03,.018,.05,STEEL,[e*.56,.45+i*.15,z-.085])}box(1.18,.05,.05,IRON,[0,2.12,z-.12])}
+  // press: 後ろの支点を中心に回る左右の腕の先に、前向きのハンドル。p は支点[横, 高さ, z]、stack はおもりのz、y0 は動き始めの手の高さ
+  const pile=q=>{for(const e of[-1,1])box(.045,1.25,.045,IRON,[e*.17,.625,q]);box(.46,.05,.4,IRON,[0,.025,q]);box(.39,.05,.06,IRON,[0,1.25,q]);const st=new THREE.Group();kit.add(st);for(let i=0;i<11;i++)box(.27,.036,.13,STEEL,[0,.09+i*.041,q],i>5?st:kit);const cb=unit(.005,STEEL);return h=>{st.position.y=h+.006;link(cb,V(0,1.23,q),V(0,.54+h,q))}};
+  if(k.press){const{p:[x,y,z],y0,stack:q}=k.press,P={},up=pile(q);both((s,e)=>{P[s]=[unit(.022,IRON),unit(.018,IRON),unit(.014,STEEL)];box(.05,.1,.1,IRON,[e*x,y,z]);box(.05,y,.05,IRON,[e*x,y/2,z]);box(.05,.035,.5,IRON,[e*x,.0175,z+.05])});rod(.024,x*2,STEEL,[0,y,z]);box(.06,.05,Math.abs(q-z),IRON,[0,y,(q+z)/2]);box(.06,.05,Math.abs(q)-.45,IRON,[0,.025,(q-.45)/2]);
+    dyn.push(r=>{let u=0;both((s,e)=>{const g=grip(s,r),d=V(0,g.y-y,g.z-z).setLength(1),E=V(e*x,g.y,g.z).addScaledVector(d,-.1),B=V(g.x,E.y,E.z);link(P[s][0],V(e*x,y,z),E);link(P[s][1],E,B);link(P[s][2],B,g.clone().addScaledVector(d,.075));u+=(g.y-y0)/2});up(Math.max(0,u)*.7)})}
+  // wing: 肩の高さの軸(体の前)で回る腕と、ひじの外側に当てるパッド。[軸の横, 高さ, z, おもりのz]
+  if(k.wing){const[x,y,z,q]=k.wing,P={},up=pile(q);both((s,e)=>{P[s]=[unit(.018,IRON),unit(.045,PAD),unit(.013,STEEL),unit(.013,STEEL)];const h=put(new THREE.CylinderGeometry(.045,.045,.05,28),IRON,[e*x,y,z+.02]);h.rotation.x=Math.PI/2});box(x*2,.05,.05,IRON,[0,y,z+.06]);box(.07,y,.06,IRON,[0,y/2,z+.09]);box(.07,.05,q-z,IRON,[0,y-.02,(q+z+.1)/2]);box(.06,.05,q+.3,IRON,[0,.025,(q-.3)/2]);
+    dyn.push(r=>{let u=0;both((s,e)=>{const g=grip(s,r),b=V(...xf([{b:rig.I['ulna_'+s],w:1,p:rig.joints['ulna_'+s]}],r.m)),H=V(e*x,y,z),d=V(b.x-H.x,b.y-H.y,0).normalize(),n=V(-d.y*e,d.x*e,0),A=b.clone().addScaledVector(n,.088),F=V(A.x,A.y,z);A.z-=.035;link(P[s][0],H,F);link(P[s][1],A,F.clone().add(V(0,0,-.02)));const G=g.clone().addScaledVector(n,.07);link(P[s][2],F,G);link(P[s][3],G,g.clone().addScaledVector(n,-.06));u+=Math.acos(Math.max(-1,Math.min(1,-d.y)))/2});up(u*.22)})}
+  // fly: 頭の上の縦の軸で回る腕から、縦のハンドルが下がる。[軸の横, 腕の高さ, 軸のz, おもりのz]
+  if(k.fly){const[x,y,z,q]=k.fly,P={},up=pile(q);let a0=null;both((s,e)=>{P[s]=[unit(.02,IRON),unit(.014,STEEL)];put(new THREE.CylinderGeometry(.04,.04,.07,28),IRON,[e*x,y+.03,z])});box(x*2+.1,.06,.06,IRON,[0,y+.09,z]);box(.07,.06,q-z,IRON,[0,y+.09,(q+z)/2]);box(.07,y+.1,.07,IRON,[0,(y+.1)/2,q-.12]);box(.06,.05,q+.3,IRON,[0,.025,(q-.3)/2]);
+    dyn.push(r=>{let u=0;both((s,e)=>{const g=grip(s,r),T=V(g.x,y,g.z);link(P[s][0],V(e*x,y,z),T);link(P[s][1],T,V(g.x,g.y-.075,g.z));u+=Math.atan2((g.x-e*x)*e,g.z-z)/2});a0??=u;up(Math.max(0,u-a0)*.2)})}
+  // low: 横に立つ柱の低い滑車から、片手のハンドルへ延びるケーブル。[x, y, z]、手は hands[0]
+  if(k.low){const[x,y,z]=k.low,s=hs[0],e=Math.sign(x),c=unit(.004,STEEL),o=new THREE.Group();box(.07,2.1,.09,IRON,[x+e*.09,1.05,z]);box(.4,.05,.6,IRON,[x+e*.12,.025,z]);const w=rod(.045,.03,STEEL,[x,y,z]);w.rotation.set(Math.PI/2,0,0);o.matrixAutoUpdate=false;rod(.014,.12,STEEL,[0,0,0],o);kit.add(o);bells.push({o,b:'hand_'+s,g:'grip_'+s});const D=[unit(.004,STEEL),unit(.004,STEEL)];
+    dyn.push(r=>{const g=grip(s,r),a=V(r.m[rig.I['hand_'+s]*16],r.m[rig.I['hand_'+s]*16+1],r.m[rig.I['hand_'+s]*16+2]),p=V(x,y,z),j=g.clone().add(p.clone().sub(g).setLength(.11));link(c,p,j);link(D[0],j,g.clone().addScaledVector(a,.055));link(D[1],j,g.clone().addScaledVector(a,-.055))})}
+  if(k.smith){const[y,z,go]=k.smith;if(go){const S=[box(.07,.1,.07,IRON,[-.56,y,z]),box(.07,.1,.07,IRON,[.56,y,z])];dyn.push(r=>{const h=(grip('L',r).y+grip('R',r).y)/2;for(const o of S)o.position.y=h})} // go: バーと一緒に上下する
+    for(const e of[-1,1]){put(new THREE.CylinderGeometry(.016,.016,2.1,20),STEEL,[e*.56,1.05,z]);box(.06,2.15,.06,IRON,[e*.56,1.075,z-.12]);box(.08,.05,.9,IRON,[e*.56,.025,z]);box(.06,.05,.2,IRON,[e*.56,2.12,z-.05]);if(!go)box(.07,.1,.07,IRON,[e*.56,y,z]);for(let i=0;i<9;i++)box(.03,.018,.05,STEEL,[e*.56,.45+i*.15,z-.085])}box(1.18,.05,.05,IRON,[0,2.12,z-.12])}
   if(k.rack)for(const x of[-1,1]){box(.05,k.rack[0]+.2,.05,IRON,[x*.68,k.rack[0]/2+.1,k.rack[1]-.04]);box(.06,.04,.6,IRON,[x*.68,.02,k.rack[1]-.04])}
   bar.scale.y=(m.bar>1.01||m.bar<1?m.bar:1.5)/1.5;while(bar.children.length)bar.remove(bar.children[0]);
   if(k.disc)for(const x of[-1,1]){const o=put(new THREE.CylinderGeometry(k.disc,k.disc,.045,40),IRON,[0,x*.66,0],bar);put(new THREE.CylinderGeometry(.03,.03,.09,20),STEEL,[0,x*.66,0],bar)}
-  for(const q of meshes)if(q.geo){const s=q.id.slice(-1);q.o.geometry=q.geo[m.bar||k.cable||k.tbar||k.lever||k.ez||k.db&&hs.includes(s)?1:0]}}
+  for(const q of meshes)if(q.geo){const s=q.id.slice(-1);q.o.geometry=q.geo[m.bar||k.cable||k.tbar||k.lever||k.ez||k.press||k.wing||k.fly||k.low||k.db&&hs.includes(s)?1:0]}}
 const link=(o,a,b)=>{const d=b.clone().sub(a),l=d.length();o.position.copy(a).addScaledVector(d,.5);o.scale.y=l;o.quaternion.setFromUnitVectors(V(0,1,0),d.divideScalar(l))};
 
 /* 頂点シェーダー: 骨は通常のスキニング、筋肉は「起始アンカーA―停止アンカーB」の線維に沿って変形。
    線維が縮んだぶん断面を太らせ、体積をおおむね保つ */
 const uB={value:null},uCol={value:1},uEmg={value:0};
 const SPH={coraco:['scap','hum',.7],delt_a:['clav','hum',.5],delt_m:['scap','hum'],delt_p:['scap','hum',.55],supra:['scap','hum'],infra:['scap','hum'],teres_min:['scap','hum'],subscap:['scap','hum'],glut_max:['pelvis','femur'],glut_med:['pelvis','femur'],glut_min:['pelvis','femur'],pirif:['pelvis','femur']};
+// 腕を高く上げると起始と停止が同じ向きに並び、関節のまわりに回すだけでは厚みがつぶれる。回した角度[度]がこの間で、起始と停止を結ぶ線に沿った変形へ切り替える
+const FADE={delt_a:[76,118],delt_m:[62,105],delt_p:[70,120],coraco:[40,90]};
 // 起始が腱でなく肉のまま骨に付く筋肉は、起始側を白くしない(1=腱、0=肉)
 // 上腕二頭筋: 線維の位置 h がこの値になるまで、肩甲骨から上腕骨へ少しずつ乗り移る(長頭の腱は骨の丸みに沿って回り込む。.25以上なら、短頭のように起始からまっすぐ渡す)
 const WRAP={bic_l:.22,bic_s:.32};
@@ -84,7 +100,7 @@ const FLESH={brachrad:.1,coraco:.6,pron_t:.4,lat:0,infra:0,supra:0,subscap:0,ter
 const TUBE=new Set(['lat','trap_low','trap_mid','rhomb_maj','rhomb_min','serr_ant']);
 const COMMON=n=>`uniform mat4 uB[${n}];uniform vec3 uLo;uniform float uHi;`;
 const BONE=`attribute vec4 bi;attribute vec4 bw;`;
-const MUS=`attribute vec4 a0;attribute vec4 a1;attribute vec4 a2;attribute vec4 b0;attribute vec4 b1;attribute vec4 b2;attribute vec4 ia;attribute vec4 ib;attribute float h;attribute vec4 fib;uniform vec3 uRef;uniform vec3 uCen;uniform float uFq,uLev;uniform vec4 uRel;uniform vec3 uPiv;uniform float uSph;uniform float uTubeK;uniform vec3 uTube[16];uniform float uWr,uHb,uBb,uDel;uniform vec4 uBk;uniform vec3 uEnd;uniform vec3 uAO,uAI;varying float vS;varying float vH;varying vec3 vP;varying float vC;varying vec3 vR;varying float vQ;varying float vT;varying vec3 vF;varying float vG;`;
+const MUS=`attribute vec4 a0;attribute vec4 a1;attribute vec4 a2;attribute vec4 b0;attribute vec4 b1;attribute vec4 b2;attribute vec4 ia;attribute vec4 ib;attribute float h;attribute vec4 fib;uniform vec3 uRef;uniform vec3 uCen;uniform float uFq,uLev;uniform vec4 uRel;uniform vec3 uPiv;uniform float uSph;uniform float uTubeK;uniform vec3 uTube[16];uniform float uWr,uHb,uBb,uDel,uFr;uniform vec4 uBk;uniform vec3 uEnd;uniform vec3 uAO,uAI;varying float vS;varying float vH;varying vec3 vP;varying float vC;varying vec3 vR;varying float vQ;varying float vT;varying vec3 vF;varying float vG;`;
 const SLIDE=`
 vec3 tubeAt(float y){float k=clamp((y-1.04)/.36,0.,1.)*15.;int i=int(min(k,14.));return mix(uTube[i],uTube[i+1],k-float(i));}
 vec3 qrot(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
@@ -111,6 +127,10 @@ vec3 e1=dR/lR,f1=dN/lN;vec3 u=normalize(uRef-e1*dot(uRef,e1)),v=cross(e1,u);
 vec3 fu=RM*u;fu-=f1*dot(fu,f1);vec3 fv=RM*v;fv-=f1*dot(fv,f1);fu=normalize(fu+cross(fv,f1));fv=cross(f1,fu);
 float st=(lN+uDel+.012)/(lR+.012),wd=clamp(inversesqrt(st),.8,1.3);vec3 of=P0-mix(aR,bR,hh);
 float mid=4.*h*(1.-h);wd=uTubeK>.5?1.:mix(1.,wd,mid);
+if(uFr>0.){ // 三角筋など: 太さの向きは、関節を半分だけ回した向きから決める(深く上げても、ねじれたり裏返ったりしない)
+  float w2=acos(clamp(uRel.w,-1.,1.))*.5;vec3 ax=uRel.xyz/max(length(uRel.xyz),1e-5);vec4 q=vec4(ax*sin(w2),cos(w2));mat3 MA=mat3(A0)*a0.w+mat3(A1)*a1.w+mat3(A2)*a2.w;
+  vec3 g=normalize(qrot(q,MA*e1)),c=cross(g,f1);float d=dot(g,f1);vec3 p=qrot(q,MA*u),r=qrot(q,MA*v);
+  fu=p+cross(c,p)+cross(c,cross(c,p))/(1.+d+1e-3);fv=r+cross(c,r)+cross(c,cross(c,r))/(1.+d+1e-3);}
 mat3 RA;vec3 cN=mix(aN,bN,hh);
 if(uEnd.x>0.){RA=mat3(A0);
   if(uEnd.z>0.){vec3 c=mix((aN+bN)*.5,aN+RA*e1*lN*.5,uEnd.z);cN=aN*(1.-hh)*(1.-hh)+c*2.*hh*(1.-hh)+bN*hh*hh; // 軸を丸く曲げる
@@ -121,7 +141,7 @@ if(uEnd.y>0.){float kb=smoothstep(1.-uEnd.y,1.,h);mat3 RB=mat3(B0);PX=mix(PX,(B0
 if(uBk.w>0.){float hw=acos(clamp(uRel.w,-1.,1.))*(1.-smoothstep(.012,.05,P0.y-uBk.y))*smoothstep(.1,.75,h);vec3 ax=uRel.xyz/max(length(uRel.xyz),1e-5);vec4 q=vec4(ax*sin(hw),cos(hw));PX=uPiv+qrot(q,PX-uPiv);f1=qrot(q,f1);fu=qrot(q,fu);fv=qrot(q,fv);}
 if(uSph>0.){ // 肩・股関節を覆う筋肉: 関節中心のまわりを、線維上の位置 h の割合だけ回す
   float hw=acos(clamp(uRel.w,-1.,1.))*h;vec3 ax=uRel.xyz/max(length(uRel.xyz),1e-5);vec4 q=vec4(ax*sin(hw),cos(hw));
-  mat4 MA=A0*a0.w+A1*a1.w+A2*a2.w;PX=mix(PX,uPiv+qrot(q,(MA*vec4(P0,1.)).xyz-uPiv),uSph);f1=qrot(q,mat3(MA)*e1);fu=qrot(q,mat3(MA)*u);fv=qrot(q,mat3(MA)*v);}
+  mat4 MA=A0*a0.w+A1*a1.w+A2*a2.w;PX=mix(PX,uPiv+qrot(q,(MA*vec4(P0,1.)).xyz-uPiv),uSph);float ks=uFr>0.?uSph:1.;f1=mix(f1,qrot(q,mat3(MA)*e1),ks);fu=mix(fu,qrot(q,mat3(MA)*u),ks);fv=mix(fv,qrot(q,mat3(MA)*v),ks);}
 if(uTubeK>.5){ // 胸郭の面より内側へ沈まないように、面の上を滑らせる
   float bi=clamp(5.+(P0.y-1.05)/.0265,1.,16.);int i0=int(bi);mat4 TM=uB[i0]*(1.-fract(bi))+uB[i0+1]*fract(bi);mat3 TR=mat3(TM); // その高さの椎骨を基準にする
   vec3 q=(PX-TM[3].xyz)*TR,t0=tubeAt(P0.y),t1=tubeAt(q.y);
@@ -183,10 +203,10 @@ function wrap(m,P,p,u,meta){const g=WRAP[m.key],H=meta.bones.indexOf('hum_'+m.si
   const A=pts[0][0],B=m.smp[0].B,I=new Float32Array(meta.bones.length*16);for(let b=0;b<meta.bones.length;b++)for(let k=0;k<4;k++)I[b*16+k*5]=1;const piv=meta.joints['hum_'+m.side],d=(M,b)=>RIG.v.len(RIG.v.sub(xf([{b,w:1,p:A}],M),xf(B,M)));
   const T=m.key==='bic_l'?M=>RIG.wound(M,S,H,piv,pts):M=>d(M,S)-d(M,H),T0=T(I);m.del=M=>T(M)-T0} // 長頭は回り込む長さ、短頭は起始と停止を結ぶ直線の長さ
 const still=meta=>{const I=new Float32Array(meta.bones.length*16);for(let b=0;b<meta.bones.length;b++)for(let k=0;k<4;k++)I[b*16+k*5]=1;return I};
-// 上腕三頭筋: 腱がひじの後ろの丸みに沿って回る。ひじの上5cmから1cmのあいだで、上腕骨から尺骨へ乗り移る
+// 上腕三頭筋: 3つの頭は1本の腱に集まる。腱がひじの後ろの丸みに沿って回る。ひじの上5cmから1cmのあいだで、上腕骨から尺骨へ乗り移る
 const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-function back(m,P,p,u,meta){const H=meta.bones.indexOf('hum_'+m.side),U=meta.bones.indexOf('ulna_'+m.side),c=meta.joints['ulna_'+m.side],pts=[];u.uHb.value=H;u.uBk.value.set(...c,1);m.sph=['hum_'+m.side,'ulna_'+m.side,u];
-  for(let k=0;k<=8;k++){const y=.055-.06*k/8,a=[];for(let v=0;v<m.nv;v++){const q=p(P,v*4);if(P[v*4+3]/65535>.5&&Math.abs(q[1]-c[1]-y)<.004)a.push(q)}if(!a.length)continue;a.sort((s,t)=>t[2]-s[2]);const b=a.slice(0,Math.ceil(a.length/3)); // 長さは、骨に近い側の腱で測る
+function back(m,p,u,meta,buf){const H=meta.bones.indexOf('hum_'+m.side),U=meta.bones.indexOf('ulna_'+m.side),c=meta.joints['ulna_'+m.side],pts=[],T3=meta.meshes.filter(q=>q.side===m.side&&q.key.startsWith('tri_')).map(q=>({nv:q.nv,P:new Uint16Array(buf,q.pos,q.nv*4)}));u.uHb.value=H;u.uBk.value.set(...c,1);m.sph=['hum_'+m.side,'ulna_'+m.side,u];
+  for(let k=0;k<=8;k++){const y=.055-.06*k/8,a=[];for(const w of T3)for(let v=0;v<w.nv;v++){const q=p(w.P,v*4);if(w.P[v*4+3]/65535>.5&&Math.abs(q[1]-c[1]-y)<.004)a.push(q)}if(!a.length)continue;a.sort((s,t)=>t[2]-s[2]);const b=a.slice(0,Math.ceil(a.length/3)); // 長さは、骨に近い側の腱で測る
     pts.push([[0,1,2].map(i=>b.reduce((s,q)=>s+q[i],0)/b.length),1-sm(.012,.05,y)])}
   for(const q of m.smp)for(const z of q.B)z.b=H;const T=M=>RIG.wound(M,H,U,c,pts),T0=T(still(meta));m.del=M=>T(M)-T0}
 function axis(m,P,p,u,meta){const[y,ka,kb,bone,cv]=AXIS[m.key],H=meta.bones.indexOf('hum_'+m.side),B=meta.bones.indexOf(bone+'_'+m.side),c=meta.joints['ulna_'+m.side],mean=f=>{let n=0,s=[0,0,0];for(let v=0;v<m.nv;v++){const q=p(P,v*4);if(f(q[1]-c[1],P[v*4+3]/65535)){n++;q.forEach((x,i)=>s[i]+=x)}}return s.map(x=>x/n)};
@@ -210,7 +230,7 @@ function build(meta,buf){
         for(let k=0;k<3;k++){d[k]+=b[k]-a[k];c[k]+=x[k]}if(h>.02&&h<.98)m.smp.push({A,B,h,o:x.map((q,k)=>q-a[k]*(1-h)-b[k]*h),l:RIG.v.len(RIG.v.sub(b,a))})}
       const n=RIG.v.norm(d),ax=[0,1,2].sort((i,j)=>Math.abs(n[i])-Math.abs(n[j]))[0],rf=[0,0,0];rf[ax]=1;
       u.uRef={value:V(...rf)};u.uRel={value:new THREE.Vector4(0,0,0,1)};u.uPiv={value:V(0,0,0)};u.uTube=uTube;
-      const sp=SPH[m.key];if(sp)m.sph=[sp[0]+(sp[0]==='pelvis'?'':'_'+m.side),sp[1]+'_'+m.side,u];u.uSph={value:sp?sp[2]||1:0};u.uWr={value:WRAP[m.key]||0};u.uHb={value:0};u.uDel={value:0};u.uBb={value:0};u.uEnd={value:V(0,0,0)};u.uAO={value:V()};u.uAI={value:V()};u.uBk={value:new THREE.Vector4(0,0,0,0)};if(AXIS[m.key])axis(m,P,p,u,meta);if(WRAP[m.key])wrap(m,P,p,u,meta);if(m.key==='tri')back(m,P,p,u,meta);u.uTubeK={value:TUBE.has(m.key)?1:0};u.uCen={value:V(...c.map(x=>x/Math.ceil(m.nv/st)))};u.uFq={value:m.fq[3]};u.uLev={value:lv?1:0};u.uTenA={value:FLESH[m.key]??1};u.uTen={value:P.some((v,k)=>k%4===3&&v<32000)?1:0};
+      const sp=SPH[m.key];if(sp)m.sph=[sp[0]+(sp[0]==='pelvis'?'':'_'+m.side),sp[1]+'_'+m.side,u];u.uSph={value:sp?sp[2]||1:0};u.uFr={value:FADE[m.key]?1:0};u.uWr={value:WRAP[m.key]||0};u.uHb={value:0};u.uDel={value:0};u.uBb={value:0};u.uEnd={value:V(0,0,0)};u.uAO={value:V()};u.uAI={value:V()};u.uBk={value:new THREE.Vector4(0,0,0,0)};if(AXIS[m.key])axis(m,P,p,u,meta);if(WRAP[m.key])wrap(m,P,p,u,meta);if(m.key.startsWith('tri_'))back(m,p,u,meta,buf);u.uTubeK={value:TUBE.has(m.key)?1:0};u.uCen={value:V(...c.map(x=>x/Math.ceil(m.nv/st)))};u.uFq={value:m.fq[3]};u.uLev={value:lv?1:0};u.uTenA={value:FLESH[m.key]??1};u.uTen={value:P.some((v,k)=>k%4===3&&v<32000)?1:0};
       mat=new THREE.MeshStandardMaterial({color:new THREE.Color(...HUE[m.layer]),roughness:.5,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:{'表層':-2600,'中層':-600}[m.layer]||0}); // 浅い層を数mm手前に描き、下の層の透けを防ぐ
     }else{g.setAttribute('bi',IA(IB(new Uint8Array(buf,m.bi,m.nv*4),4),4,0,false));g.setAttribute('bw',IA(IB(new Uint8Array(buf,m.bw,m.nv*4),4),4,0,true));
       mat=new THREE.MeshStandardMaterial({color:m.ja.includes('椎間板')||m.ja.includes('肋軟骨')?new THREE.Color(.5,.56,.58):new THREE.Color(.7,.58,.41),roughness:.62,side:THREE.DoubleSide})}
@@ -221,7 +241,7 @@ function build(meta,buf){
 // 背中全体のように、いくつもの筋肉をまとめて目立たせるときの一覧。PARTS は研究で比べられた部位(表に出す)
 const BACK=new Set(['lat','trap_up','trap_mid','trap_low','rhomb_maj','rhomb_min','levator','supra','infra','teres_min','teres_maj','serr_ps','serr_pi','iliocost','longiss','spinalis','semi','multifid','delt_p']);
 INFO.es='背骨の両側を縦に走る3列の筋肉。背骨を反らし、前かがみの姿勢を支えます。';
-const partOf=k=>PARTS.find(p=>p.k===k),GR={es:['longiss','iliocost','spinalis'],bic:['bic_l','bic_s'],arm:['bic_l','bic_s','brach','brachrad'],back:[...BACK]},one=k=>GR[k]?GR[k][0]:k;
+const partOf=k=>PARTS.find(p=>p.k===k),GR={es:['longiss','iliocost','spinalis'],bic:['bic_l','bic_s'],arm:['bic_l','bic_s','brach','brachrad'],back:[...BACK],tri:['tri_la','tri_lo','tri_me'],pec:['pec_c'],sho:[...BACK,'delt_a','delt_m','subscap','serr_ant','tri_la','tri_lo','tri_me','pec_c']},one=k=>GR[k]?GR[k][0]:k;
 // 種目 id の部位 k の刺激。測った値が無ければ、似た種目の値を参考(ref)として返す
 const mid=([lo,hi])=>hi?(lo+hi)/2:lo,rng=([lo,hi,,f])=>hi?`${lo}〜${hi}%`:`${lo}%${f==='+'?'超':''}`,lvl=v=>v>90?5:v>60?4:v>40?3:v>20?2:1,WORD=['','弱い','中くらい','強い','とても強い','とても強い'];
 function emg(id,k){const e=EX[id];if(!e)return null;const a=e.emg&&e.emg[k];if(a)return{a,v:mid(a[0]),ref:!!e.ref};if(!e.like||e.emg||(e.without||[]).includes(k))return null;const r=emg(e.like,k);return r&&{...r,ref:true}}
@@ -236,10 +256,12 @@ const CU={};function curl(m){if(CU[m.id])return CU[m.id];const keep=uB.value.sli
 // 斜め懸垂と比べる表: 引き始めから引き切りまでに、筋肉が何%縮むか(モデルの計算値)
 const SIM=[['lat','広背筋'],['trap_mid','僧帽筋 中部'],['trap_low','僧帽筋 下部'],['rhomb_maj','菱形筋'],['teres_maj','大円筋'],['longiss','脊柱起立筋']],SQ={};
 function squeeze(m){if(SQ[m.id])return SQ[m.id];const keep=uB.value.slice(),at=t=>{uB.value.set(rig.pose(RIG.sample(m.keys,t)).m);const o={};for(const x of lengths())(o[x.key]??=[]).push(x.len);return o},a=at(0),b=at(m.keys.top),r={};uB.value.set(keep);for(const[k]of SIM)r[k]=(b[k][0]+b[k][1])/(a[k][0]+a[k][1])-1;dirty=true;return SQ[m.id]=r}
+// 肩の種目では、左腕に三角筋の下の筋肉(回旋筋腱板と前鋸筋)を見せる
+const CUFF=new Set(['supra','infra','teres_min','subscap','serr_ant']);
 const hit=m=>GR[sel.key]?GR[sel.key].includes(m.key):sel.key===(m.key||m.id);
 function show(){for(const m of meshes){let v=true;if(m.mus){const d=DEPTH[m.layer];
-    if(m.layer==='体の前側')v=front&&mode!=='0'&&!(cur.arm&&(mode==='split'?m.side==='L':mode==='1'));
-    else if(mode==='split')v=m.side==='R'||d<2&&(m.layer!=='腕'||!!cur.arm);
+    if(m.layer==='体の前側')v=front&&mode!=='0'&&!((cur.arm||cur.sho)&&(mode==='split'?m.side==='L':mode==='1'));
+    else if(mode==='split')v=m.side==='R'||d<2&&(m.layer!=='腕'||!!cur.arm||!!cur.sho)||!!cur.sho&&CUFF.has(m.key);
     else v=d<=+mode}
     if(sel&&sel.key!=='back'&&hit(m)&&(!sel.side||sel.side===m.side))v=true;
     m.o.visible=v;m.uDim.value=sel&&(dimOn&&tint!=='emg'||!sel.auto)&&!hit(m)?(m.mus?.8:.45):cur&&cur.unseen&&cur.unseen.includes((m.key||m.id).replace(/_[LR]$/,''))?.62:0}
@@ -262,22 +284,22 @@ function choose(k,side){fol=null;const c=$('card');if(!k){c.hidden=true;auto();r
   sel={key:k,side:side||''};c.hidden=false;const p=partOf(k),m=meshes.find(m=>(m.key||m.id)===one(k)&&(!side||m.side===side||!m.mus)),q=PARTS.find(p=>!p.sub&&(p.k===k||p.keys.includes(k)));
   $('cn').textContent=(m.mus&&side?(side==='L'?'左 ':'右 '):'')+(p?p.ja:m.ja);$('cd').textContent=m.mus?INFO[k]||'':'骨格';$('cl').textContent='';$('cz').hidden=!m.mus;$('cf').hidden=!q;$('cf').onclick=()=>{setPart(q.k);choose(null);tab('list')};lastL=0;$('tip').hidden=true;
   for(const b of $('list').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k===k);show()}
-function auto(){sel=cur&&EX[cur.id]?{key:cur.arm?(part==='bic'?'bic':'arm'):part==='all'?'back':part,side:'',auto:true}:null;for(const b of $('list').querySelectorAll('button'))b.setAttribute('aria-pressed',false);show()}
+function auto(){sel=cur&&EX[cur.id]?{key:cur.arm?(part==='bic'?'bic':'arm'):part==='all'||cur.sho&&!partOf(part).sho?(cur.sho?'sho':'back'):part,side:'',auto:true}:null;for(const b of $('list').querySelectorAll('button'))b.setAttribute('aria-pressed',false);show()}
 
 let tw=null,fol=null,pose=null;
 // 浅い層を少し手前に置いて、動作中に下の筋肉がのぞくのを防ぐ。どの距離から見ても同じ厚み[m]になるよう毎回計算する
 const LIFT={lat:.019,trap_up:.014,trap_mid:.022,trap_low:.026,rhomb_maj:.005,rhomb_min:.005,levator:.004,serr_ps:.001,serr_pi:.001};
 function layers(){const d=cam.position.distanceTo(ctl.target),k=cam.near/(d*d)*16777216,z=Math.min(1,Math.max(.4,d/.8));
-  for(const m of meshes)if(m.mus)m.mat.polygonOffsetUnits=-k*(sel&&sel.key!=='back'&&hit(m)?.045:(LIFT[m.key]??({'表層':.010,'中層':.0024}[m.layer]||0))*z)} // 選んだ筋肉は手前の筋肉を透かして見せる
+  for(const m of meshes)if(m.mus)m.mat.polygonOffsetUnits=-k*(sel&&sel.key!=='back'&&sel.key!=='sho'&&hit(m)?.045:(LIFT[m.key]??({'表層':.010,'中層':.0024}[m.layer]||0))*z)} // 選んだ筋肉は手前の筋肉を透かして見せる
 // 選んだ筋肉へ寄る。いまの姿勢での中心を求め、その筋肉の外側から見る。動いているあいだは追いかける
-const FACE={bic_l:[.5,1],bic_s:[.1,1],coraco:[-.3,1],brachrad:[.9,.7],pron_t:[-.2,1],brach:[.9,.6],pec_maj:[.35,1],ext_obl:[1,.7],rect_abd:[.1,1],scm:[.8,.7],psoas:[.2,1],serr_ant:[.8,.75],delt_m:[1,-.35],delt_a:[.7,1],delt_p:[.6,-1],tri:[.35,-1],glut_med:[.8,-1],glut_min:[.8,-1],levator:[.35,-1]};
+const FACE={bic_l:[.5,1],bic_s:[.1,1],coraco:[-.3,1],brachrad:[.9,.7],pron_t:[-.2,1],brach:[.9,.6],pec_c:[.35,1],pec_s:[.35,1],ext_obl:[1,.7],rect_abd:[.1,1],scm:[.8,.7],psoas:[.2,1],serr_ant:[.8,.75],delt_m:[1,-.35],delt_a:[.7,1],delt_p:[.6,-1],tri_lo:[-.1,-1],tri_la:[.8,-1],tri_me:[.35,-1],glut_med:[.8,-1],glut_min:[.8,-1],levator:[.35,-1]};
 function centre(m){const M=uB.value,c=[0,0,0];let R=0;const q=m.smp.map(q=>{const a=xf(q.A,M),b=xf(q.B,M);return a.map((x,k)=>x*(1-q.h)+b[k]*q.h+q.o[k])});for(const x of q)for(let k=0;k<3;k++)c[k]+=x[k]/q.length;for(const x of q)R=Math.max(R,Math.hypot(x[0]-c[0],x[1]-c[1],x[2]-c[2]));return{c:V(...c),R}}
 function closeUp(){const m=sel&&meshes.find(m=>m.mus&&m.key===one(sel.key)&&m.side===(sel.side||'R'));if(!m)return;const{c,R}=centre(m),f=FACE[m.key]||[.2,-1],b=m.layer==='腕'||m.key.startsWith('delt')?'hum_'+m.side:m.layer==='殿部・脚'?'pelvis':'T7';
   const n=V(...RIG.q.qr(pose.Q[rig.I[b]],[f[0]*(m.side==='L'?1:-1),cur.pitch>40?-.4:.12,f[1]])).normalize(),d=Math.min(.62,Math.max(.2,R*2.1));
   tw={p0:cam.position.clone(),p:c.clone().addScaledVector(n,d),t0:ctl.target.clone(),at:c,s:performance.now()};fol={m,c:c.clone()};dirty=true}
 function follow(){if(!fol)return;const{c}=centre(fol.m),d=c.clone().sub(fol.c);fol.c=c;if(d.lengthSq()<1e-12)return;if(tw){tw.p.add(d);tw.at.add(d)}else{cam.position.add(d);ctl.target.add(d)}}
 // 体が傾く動きでは、見る向きも体に合わせて傾ける(pitch: 前へ倒す角度。うつ伏せで67前後、あお向けは負)
-function dir(k){const c=CAM[k],v=[c[1],c[2]-1.2,c[3]];if(cur&&cur.arm&&k==='quarter')v[2]=.8;const p=cur&&cur.pitch||0;if(!p)return V(...v);if(k==='side')return p<0?V(-1,.14,.8):V(-1,.13,.05);if(k==='front'&&p>0)return V(0,.42,1);return V(...v).applyAxisAngle(V(1,0,0),p*(k==='quarter'?.8:1)*Math.PI/180)}
+function dir(k){const c=CAM[k],v=[c[1],c[2]-1.2,c[3]];if(cur&&(cur.arm||cur.fr)&&k==='quarter')v[2]=.8;const p=cur&&cur.pitch||0;if(!p)return V(...v);if(k==='side')return p<0?V(-1,.14,.8):V(-1,.13,.05);if(k==='front'&&p>0)return V(0,.42,1);return V(...v).applyAxisAngle(V(1,0,0),p*(k==='quarter'?.8:1)*Math.PI/180)}
 const fit=a=>a<.8?.8/a*.94:1;
 function view(k,fast){fol=null;let d;if(k==='film'&&cur&&cur.look)return film(cur.look,fast);if(k==='film')k='back';const at=V(0,cur&&cur.hang?1.68:cur&&cur.id==='raise'?1.32:(cur&&['row','deadlift','flex'].includes(cur.id)?.9:1.17),0);d=(cur&&cur.hang?3.7:cur&&['row','deadlift','flex'].includes(cur.id)?3.3:cur&&cur.id==='raise'?2.75:cur&&cur.smooth===false?3.1:2.05)*fit(cam.aspect);if(cur&&cur.cam){d=cur.cam[0]*fit(cam.aspect);at.y=cur.cam[1];at.z=cur.cam[2]||0}
   glide(at.clone().add(dir(k).normalize().multiplyScalar(d)),at,fast)}
@@ -287,14 +309,14 @@ function glide(p,at,fast){
   if(fast){cam.position.copy(p);ctl.target.copy(at);tw=null}else tw={p0:cam.position.clone(),p,t0:ctl.target.clone(),at,s:performance.now()};dirty=true}
 function setMotion(m,fast){cur=m;t=0;bar.visible=!!m.bar;$('nm').textContent=m.ja;document.querySelector('#cams [data-k=film]').hidden=!m.look;setKit(m);mat.visible=!!m.lie;floor.scale.set(m.lie?1.25:1,m.lie?2.1:1,1);floor.position.set(0,m.lie?-.014:0,m.lie?-.24:0);
   for(const q of meshes)if(q.mus){const e=emgOf(m.id,q.key);q.act.value=e?Math.min(1,e.v/100):-1}
-  if(m.arm&&!front){front=autoF=true}else if(!m.arm&&autoF)front=autoF=false; // 腕の種目は前から見るので、体の前側の筋肉も出す
+  if((m.arm||m.fr)&&!front){front=autoF=true}else if(!m.arm&&!m.fr&&autoF)front=autoF=false; // 腕の種目と、押し上げる種目は前から見るので、体の前側の筋肉も出す
   $('fro').setAttribute('aria-pressed',front);
   if($('card').hidden)auto();else show();lastL=0;if(m.view)view(m.view,fast);detail();mark();save();self.onmotion&&self.onmotion(m);dirty=true}
 const ICON={0:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',1:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'};
 function setPlay(p){playing=p;$('play').innerHTML=ICON[+p];$('play').setAttribute('aria-label',p?'止める':'動かす')}
 function apply(){const ps=RIG.sample(cur.keys,t,cur.smooth!==false),r=rig.pose(ps);uB.value.set(r.m);pose=r;
   const ph=cur.arm&&EX[cur.id].ph;if(ph){const x=phase(cur,ps);for(const m of meshes)if(m.key==='bic_l')m.act.value=x/100} // 動きの途中で変わる刺激
-  for(const m of meshes)if(m.sph){const[a,b,u]=m.sph,q=RIG.q.qm(r.Q[rig.I[b]],RIG.q.qi(r.Q[rig.I[a]])),s=q[3]<0?-1:1;u.uRel.value.set(q[0]*s,q[1]*s,q[2]*s,q[3]*s);u.uPiv.value.set(...r.P[rig.I[b]]);if(m.del)u.uDel.value=m.del(r.m)}
+  for(const m of meshes)if(m.sph){const[a,b,u]=m.sph,q=RIG.q.qm(r.Q[rig.I[b]],RIG.q.qi(r.Q[rig.I[a]])),s=q[3]<0?-1:1;u.uRel.value.set(q[0]*s,q[1]*s,q[2]*s,q[3]*s);u.uPiv.value.set(...r.P[rig.I[b]]);if(m.del)u.uDel.value=m.del(r.m);const F=FADE[m.key];if(F)u.uSph.value=(SPH[m.key][2]||1)*(1-sm(F[0],F[1],2*Math.acos(Math.min(1,q[3]*s))*180/Math.PI))}
   if(bar.visible){const J=rig.joints,a=r.at('hand_L',J.grip_L),b=r.at('hand_R',J.grip_R),L=V(...a),R=V(...b);
     // rig.at は接地補正前の値なので行列で求め直す
     const f=(n,p)=>V(...xf([{b:rig.I[n],w:1,p}],r.m));L.copy(f('hand_L',J.grip_L));R.copy(f('hand_R',J.grip_R));bar.position.copy(L).add(R).multiplyScalar(.5);bar.quaternion.setFromUnitVectors(V(0,1,0),L.sub(R).normalize())}
@@ -328,7 +350,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=Ma
   rim.position.copy(ctl.target).add(V(-2.2,.7,-1).applyQuaternion(cam.quaternion));rim.target.position.copy(ctl.target);
   gl.setClearColor(0,0);gl.render(scene,cam);live(now)}
 const all=()=>[...clips,...MOTIONS],byId=id=>all().find(m=>m.id===id),el=(n,p={},...c)=>{const e=document.createElement(n);for(const k in p)k==='on'?e.onclick=p[k]:k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c);return e};
-const cut=s=>s.split(/(?<=つき|マシン(?=斜)|オーバー|ケーブル(?=ロ)|ストレート|アーム|クライン|うつ伏せ|アップ|ラット|チャー|スパイダー)/).flatMap((x,i)=>i?[el('wbr'),x]:[x]); // 種目名を折り返してよい所
+const cut=s=>s.split(/(?<=つき|マシン(?=斜)|オーバー|ケーブル(?=[ロサ])|スミスマシン(?=シ)|ショルダー|ミリタリー|サイドレイズ(?=マ)|プレス(?=マ)|リアデルト|ストレート|アーム|クライン|うつ伏せ|アップ|ラット|チャー|スパイダー)/).flatMap((x,i)=>i?[el('wbr'),x]:[x]); // 種目名を折り返してよい所
 let order=[]; // いま一覧に並んでいる順。前へ・次へはこの順に進む
 function go(id,ev){const m=byId(id);setMotion(m);setPlay(id!=='rest');if(ev){tab('one');if(!ev.detail)$('t-one').focus({preventScroll:true})}}
 function step(d){const n=order.length,i=order.indexOf(cur.id);go(order[i<0?(d>0?0:n-1):(i+d+n)%n])}
@@ -339,18 +361,23 @@ function setPart(k){part=k;list();save();if($('card').hidden)auto();$('p-list').
 function list(){const box=$('exs'),ids=Object.keys(EX).filter(id=>!tool||EX[id].tool===tool);box.innerHTML='';order=[];
   for(const b of $('parts').children)b.setAttribute('aria-pressed',b.dataset.g===part);
   if(part==='all'){$('cnt').textContent=ids.length+'種目・刺激の強さ(%)';
-    const P=PARTS.filter(p=>!p.sub&&!p.arm),tb=el('tbody'),t=el('table',{id:'heat',className:'heat'},el('thead',{},el('tr',{},el('th',{scope:'col'},'種目'),...P.map(p=>el('th',{scope:'col'},el('button',{on:()=>setPart(p.k),'aria-label':p.ja+'の強い順に並べる'},...p.s.map(x=>el('span',{},x))))))),tb);
+    const P=PARTS.filter(p=>!p.sub&&!p.arm&&!p.sho),tb=el('tbody'),t=el('table',{id:'heat',className:'heat'},el('thead',{},el('tr',{},el('th',{scope:'col'},'種目'),...P.map(p=>el('th',{scope:'col'},el('button',{on:()=>setPart(p.k),'aria-label':p.ja+'の強い順に並べる'},...p.s.map(x=>el('span',{},x))))))),tb);
     const head=id=>el('th',{scope:'row'},el('button',{},...cut(byId(id).ja),el('small',{},EX[id].tool))),line=(id,...c)=>{order.push(id);const r=el('tr',{on:e=>go(id,e)},head(id),...c);r.dataset.id=id;return r};
-    for(const[k,n]of TYPES){const w=id=>EX[id].emg&&Object.keys(EX[id].emg).length?0:EX[id].like?1:2,L=ids.filter(id=>EX[id].t===k&&k!=='a').sort((a,b)=>w(a)-w(b));if(!L.length)continue; // 測った値のある種目、参考値の種目、値の無い種目の順
-      tb.append(el('tr',{className:'g'},el('th',{colSpan:6,scope:'colgroup'},n)),...L.map(id=>line(id,...P.map(p=>{const q=emg(id,p.k);return q?el('td',{className:q.ref?'ref':'v'+lvl(q.v),title:`${p.ja} ${rng(q.a[0])}${q.ref?'(参考)':''}`},Math.round(q.v)+(q.a[0][3]==='+'?'+':'')):el('td',{className:'no',title:p.ja+' 値を確認できず'},'－')}))))}
+    const w=id=>EX[id].emg&&Object.keys(EX[id].emg).length&&!EX[id].ref?0:EX[id].like||EX[id].ref?1:2,cells=(id,P)=>P.map(p=>{const q=emg(id,p.k);return q?el('td',{className:q.ref?'ref':'v'+lvl(q.v),title:`${p.ja} ${rng(q.a[0])}${q.ref?'(参考)':''}`},Math.round(q.v)+(q.a[0][3]==='+'?'+':'')):el('td',{className:'no',title:p.ja+' 値を確認できず'},'－')});
+    for(const[k,n]of TYPES){const L=ids.filter(id=>EX[id].t===k&&k!=='a'&&k!=='s').sort((a,b)=>w(a)-w(b));if(!L.length)continue; // 測った値のある種目、参考値の種目、値の無い種目の順
+      tb.append(el('tr',{className:'g'},el('th',{colSpan:6,scope:'colgroup'},n)),...L.map(id=>line(id,...cells(id,P))))}
     if(tb.children.length)box.append(t,el('p',{className:'fine'},'部位の名前を押すと、強い順に並びます。懸垂、チンアップ、ラットプルダウン、ベントオーバーロウ、斜め懸垂、シーテッドロウ、I-Y-Tレイズの7種目は同じ19人で測った値なので、そのまま比べられます。それ以外は別々の研究なので目安です。100は、全力で力を入れたときの強さで、超えることもあります。枠だけの数字は、測った研究がないため似た種目の値を借りた参考です。＋は「それより上」、－は値を確認できなかったものです。'));
+    // 肩の種目は、三角筋を前・中・後ろに分けた別の表にする
+    const H=ids.filter(id=>EX[id].t==='s').sort((a,b)=>w(a)-w(b)),HP=['delt_a','delt_m','delt_p','trap_up','tri'].map(partOf);if(H.length)box.append(el('p',{className:'sec'},el('b',{},TYPES.find(t=>t[0]==='s')[1])),
+      el('table',{className:'heat'},el('thead',{},el('tr',{},el('th',{scope:'col'},'種目'),...HP.map(p=>el('th',{scope:'col'},...(p.sho?[el('button',{on:()=>setPart(p.k),'aria-label':p.ja+'の強い順に並べる'},...p.s.map(x=>el('span',{},x)))]:p.s.map(x=>el('span',{},x))))))),el('tbody',{},...H.map(id=>line(id,...cells(id,HP))))),
+      el('p',{className:'fine'},'サイドレイズ、ミリタリープレス、ショルダープレスマシンは、同じ研究室が同じ方法で測った値なので比べやすい3種目です。ダンベルのショルダープレスとリアデルトマシンは別の研究で、測り方が違います。枠だけの数字は、似た種目の値を借りた参考です。'));
     // 腕の種目は、二頭筋の刺激を動きの段階に分けて別の表にする
     const A=ids.filter(id=>EX[id].t==='a');if(A.length)box.append(el('p',{className:'sec'},el('b',{},TYPES.find(t=>t[0]==='a')[1])),
       el('table',{className:'heat'},el('thead',{},el('tr',{},el('th',{scope:'col'},'二頭筋の長頭の刺激'),...[['伸びた','所'],['中ほど'],['曲げ','切り'],['いちばん','重い所']].map((s,i)=>el('th',{scope:'col',colSpan:i>2?2:1},...s.map(x=>el('span',{},x)))))),
         el('tbody',{},...A.map(id=>{const ph=EX[id].ph;return line(id,...[0,1,2].map(i=>ph?el('td',{className:'v'+lvl(ph.up[i])},ph.up[i]):el('td',{className:'no',title:'測った研究が見つからない'},'－')),el('td',{className:'t',colSpan:2},`ひじ約${curl(byId(id)).top}度`))}))),
       el('p',{className:'fine'},'上げるときを3つの段階に分けた値です。「いちばん重い所」は見本の動きから計算した、ひじに最も力がかかる角度です。'));
     if(!tool){const B=all().filter(m=>!EX[m.id]&&!m.my);box.append(el('p',{className:'sec'},el('b',{},'骨と筋肉の基本の動き')),el('div',{className:'row'},...B.map(m=>chip(m.id))));order.push(...B.map(m=>m.id))}
-  }else{const p=partOf(part),R=ids.filter(id=>p.arm||EX[id].t!=='a').sort((a,b)=>(EX[b].t==='a')-(EX[a].t==='a')).map(id=>({id,q:emg(id,part)})),row=({id,q})=>{order.push(id);const b=el('button',{className:'ex',on:e=>go(id,e)},el('span',{},byId(id).ja),el('b',{},rng(q.a[0])),bars(q),el('small',{},EX[id].tool+'・'+WORD[lvl(q.v)]+'・'+SRC[q.a[0][2]].n));b.dataset.id=id;return b};
+  }else{const p=partOf(part),own=p.arm?'a':p.sho?'s':'',R=ids.map(id=>({id,q:emg(id,part)})).filter(({id,q})=>q||(own?EX[id].t===own||p.arm&&EX[id].t!=='s':!'as'.includes(EX[id].t))).sort((a,b)=>(EX[b.id].t===own)-(EX[a.id].t===own)),row=({id,q})=>{order.push(id);const b=el('button',{className:'ex',on:e=>go(id,e)},el('span',{},byId(id).ja),el('b',{},rng(q.a[0])),bars(q),el('small',{},EX[id].tool+'・'+WORD[lvl(q.v)]+'・'+SRC[q.a[0][2]].n));b.dataset.id=id;return b};
     const by=(a,b)=>b.q.v-a.q.v,A=R.filter(x=>x.q&&!x.q.ref).sort(by),C=R.filter(x=>x.q&&x.q.ref).sort(by),N=R.filter(x=>!x.q);
     $('cnt').textContent=A.length?`${p.ja}の刺激が強い順`:`${p.ja}を測った種目がありません`;box.append(...A.map(row));
     if(C.length)box.append(el('p',{className:'sec'},el('b',{},'参考の値'),'測った研究がなく、動きが似た種目の値を借りています'),...C.map(row));
@@ -361,12 +388,17 @@ function list(){const box=$('exs'),ids=Object.keys(EX).filter(id=>!tool||EX[id].
 function detail(){const e=EX[cur.id],x=$('txt');x.innerHTML='';for(const k of['evs','cmp','nears'])$(k).hidden=true;
   if(!e){$('meta').textContent='';x.append(el('p',{},cur.note||''));return}
   $('meta').textContent=TYPES.find(t=>t[0]===e.t)[1]+'・'+e.tool;x.append(...[['やり方',e.how],['コツ',e.tip],['研究でわかったこと',e.fact]].filter(r=>r[1]).flatMap(([h,s])=>[el('h2',{},h),el('p',{},s)]));
-  const Q=PARTS.filter(p=>e.t!=='a'||p.arm).map(p=>({p,q:emg(cur.id,p.k)})),V=Q.filter(r=>r.q).sort((a,b)=>b.q.v-a.q.v),N=Q.filter(r=>!r.q).map(r=>r.p.ja),like=e.ref||!e.emg&&`動きが近い「${byId(e.like).ja}」`;$('evs').hidden=false;$('ev').innerHTML='';$('paint').hidden=!V.length;
+  const own=e.t==='a'?p=>p.arm:e.t==='s'?p=>p.sho||p.k==='trap_up'||p.k==='tri':p=>!['delt_a','delt_m','tri','pec'].includes(p.k),Q=PARTS.map(p=>({p,q:emg(cur.id,p.k)})).filter(({p,q})=>own(p)||q&&e.t!=='a'),V=Q.filter(r=>r.q).sort((a,b)=>b.q.v-a.q.v),N=Q.filter(r=>!r.q).map(r=>r.p.ja),like=e.ref||!e.emg&&`動きが近い「${byId(e.like).ja}」`;$('evs').hidden=false;$('ev').innerHTML='';$('paint').hidden=!V.length;
   if(e.t==='a')return curls(e);
   for(const{p,q}of V){const s=([lo,hi,k,f])=>SRC[k].n+(f==='静'?'、止めた姿勢':'');$('ev').append(el('button',{className:'ex',on:()=>choose(p.k)},el('span',{},p.ja),el('b',{},el('small',{},WORD[lvl(q.v)]),rng(q.a[0])),bars(q),el('small',{},s(q.a[0])+(q.a.length>1?'。ほかの研究では '+q.a.slice(1).map(z=>`${rng(z)}(${s(z)})`).join('、'):''))))}
   $('evn').textContent=(like?`この種目を測った研究は見つかっていません。${like}の値を参考に出しています。`:'')+(N.length?`値を確認できなかった部位: ${N.join('、')}。`:'')+'全力で力を入れたときを100%とした強さです。'+(V.some(r=>r.q.a.some(z=>z[0]>100))?'100%を超えるのは、基準にした全力のテストより大きな信号が出たためです。':'');
   if(e.inv&&cur.id!=='invrow'){$('cmp').hidden=false;$('ch').textContent='斜め懸垂との比較';$('cp').textContent='引き始めから引き切りまでに筋肉が縮む量です。このページで作った見本の動きから計算した値で、実際に測った値でも、刺激の強さでもありません。';$('ct').className='';const A=squeeze(byId('invrow')),B=squeeze(cur);$('ct').innerHTML='<tr><th>部位</th><th>斜め懸垂</th><th>この種目</th></tr>'+SIM.map(([k,n])=>`<tr><td>${n}</td><td>${pct(A[k])}</td><td>${pct(B[k])}</td></tr>`).join('')}
-  const L=Object.keys(EX).filter(id=>id!==cur.id&&EX[id].t===e.t).sort((a,b)=>e.inv?!!EX[b].inv-!!EX[a].inv:0).slice(0,e.inv?4:6);$('nears').hidden=!L.length;$('near').replaceChildren(...L.map(id=>chip(id,cur.id==='invrow'&&EX[id].inv||EX[id].tool)))}
+  if(RISE[cur.id]){$('cmp').hidden=false;$('ch').textContent='腕の角度と重さ';$('ct').className='';const A=heavy('sideraise'),B=heavy('cableraise'),on=i=>cur.id===['sideraise','cableraise'][i]?' class="on"':'';$('ct').innerHTML=`<tr><th>腕の角度</th><th>ダンベル</th><th>ケーブル</th></tr>`+[20,45,70,88].map(a=>`<tr><td>${a>80?'水平近く':'約'+a+'度'}</td><td${on(0)}>${A(a)}%</td><td${on(1)}>${B(a)}%</td></tr>`).join('');$('cp').textContent='このページの見本の動きから計算した値で、実際に測った値ではありません。いちばん重い所を100%としたときの、肩にかかる重さです。角度は、腕を真下へ下ろしたときが0度です。ケーブルは、滑車の高さや立つ位置で変わります。'+(cur.id==='machineraise'?'マシンは機種ごとに重さのかかり方が違うので、数値を出していません。':'')}
+  const L=Object.keys(EX).filter(id=>id!==cur.id&&EX[id].t===e.t).sort((a,b)=>e.inv?!!EX[b].inv-!!EX[a].inv:0).slice(0,e.inv?4:7);$('nears').hidden=!L.length;$('near').replaceChildren(...L.map(id=>chip(id,cur.id==='invrow'&&EX[id].inv||EX[id].tool)))}
+// サイドレイズ: 腕の角度ごとの、肩の関節まわりの重さのかかり方。ダンベルは真下へ、ケーブルは滑車へ引かれる
+const RISE={sideraise:1,cableraise:1,machineraise:1};
+const heavy=id=>{const m=byId(id),w=m.kit.low,{sub,norm,cross,len}=RIG.v,o=[];for(let i=0;i<=40;i++){const r=rig.pose(RIG.sample(m.keys,m.keys[m.keys.length-1][0]*i/80)),h=r.P[rig.I.hum_R],e=r.P[rig.I.ulna_R],g=r.at('hand_R',rig.joints.grip_R),d=w?norm(sub(w,g)):[0,-1,0];o.push([Math.acos((h[1]-e[1])/len(sub(e,h)))*180/Math.PI,len(cross(sub(g,h),d))])}
+  const M=Math.max(...o.map(x=>x[1]));return a=>Math.round(o.reduce((b,x)=>Math.abs(x[0]-a)<Math.abs(b[0]-a)?x:b)[1]/M*20)*5};
 // 腕の種目の「この種目」: 動きの段階ごとの刺激と、3種目の違い
 function curls(e){if(e.ph)['伸びた所(上げ始め)','中ほど','曲げ切り(上げ終わり)'].forEach((n,i)=>{const v=e.ph.up[i];$('ev').append(el('button',{className:'ex',on:()=>choose('bic_l')},el('span',{},n),el('b',{},el('small',{},WORD[lvl(v)]),v+'%'),bars({a:[[v,0]]},130)))});
   $('evn').textContent=e.ph?`二頭筋の長頭の値です(${SRC[e.ph.k].n})。全力で力を入れたときを100%としています。人による差が大きいので、10〜20%の差は気にせず見てください。短頭、上腕筋、腕橈骨筋の値は確認できませんでした。`:'この種目を測った研究が見つからないので、数値は出していません。';
@@ -386,7 +418,7 @@ const drag=h=>{sheet(h);high[now]=$('panel').offsetHeight/innerHeight};
 function ui(){
   $('cams').innerHTML=Object.entries(CAM).filter(([,c])=>c[0]).map(([k,c])=>`<button data-k="${k}"${k==='film'?' hidden aria-label="動画を撮ったのと同じ向き"':''}>${c[0]}</button>`).join('');$('cams').onclick=e=>e.target.dataset.k&&view(e.target.dataset.k);
   $('lay').innerHTML=LAY.map(([k,n])=>`<button id="l-${k}">${n}</button>`).join('');$('lay').onclick=e=>{if(e.target.id!=='lay'){mode=e.target.id.slice(2);save();show()}};
-  $('parts').append(...[{k:'all',ja:'すべて'},...PARTS.filter(p=>p.arm),...PARTS.filter(p=>!p.sub&&!p.arm)].map(p=>{const b=el('button',{on:()=>setPart(p.k)},p.ja);b.dataset.g=p.k;return b}));
+  $('parts').append(...[{k:'all',ja:'すべて'},...PARTS.filter(p=>p.sho),...PARTS.filter(p=>p.arm),...PARTS.filter(p=>!p.sub&&!p.arm&&!p.sho)].map(p=>{const b=el('button',{on:()=>setPart(p.k)},p.ja);b.dataset.g=p.k;return b}));
   $('tool').append(new Option('器具: すべて',''),...TOOLS.map(t=>new Option('器具: '+t,t)));$('tool').value=tool;$('tool').onchange=()=>{tool=$('tool').value;save();list()};
   $('srcs').innerHTML=Object.values(SRC).map(s=>`<li><a href="${s.u}">${s.n}</a>: ${s.d}。${s.how}</li>`).join('');
   $('tint').onclick=e=>e.target.dataset.c&&setTint(e.target.dataset.c);$('paint').onclick=()=>setTint(tint==='emg'?'len':'emg');

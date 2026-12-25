@@ -13,6 +13,7 @@ const path=(n,up,hold,down,rest,f)=>{const e=t=>t*t*(3-2*t),K=[];for(let i=0;i<=
 const hangup=(x,ax,f)=>path(6,1.7,.5,2,.5,k=>{const q=f(k);return g(ikw(x,2.28,.1,...q.po,{hip:[4+6*k,2,0],kn:12+26*k,an:-25,gd:q.gd},{ax,ir:q.ir}),{anchor:'chest',at:[0,q.y,q.z],pel:[-10*k,0,0],lum:[-6-8*k,0,0],tho:[-4-8*k,0,0],neck:[-6*k,0,0]})});
 const loop=(a,b,up,hold,down,rest)=>[[0,a],[up,b],[up+hold,b],[up+hold+down,a],[up+hold+down+rest,a]];
 const hang={sh:[10,-8,0]};
+const SEAT=[{at:[0,.338,-.33],l:.36,w:.34,post:[0]},{at:[0,.7,-.545],l:.68,w:.28,tilt:-80,post:[0]}],LEGS={hip:[80,14,0],kn:88,an:0},sit=a=>g(a,{pel:[-8,0,0],lum:[1,0,0],tho:[0,0,0],neck:[5,0,0]});
 const MOTIONS=[
 // ここには動きと器具だけを書く。種目の説明・部位別の刺激は exercises.js
 // ---- 背中全体のウエイト種目 ----
@@ -40,7 +41,7 @@ const MOTIONS=[
 {id:'latpull',ja:'ラットプルダウン',view:'back',bar:1.25,cam:[3.6,1.1,-.2],kit:{cable:[0,2.02,-.38,.8],grip:'bar',pad:[{at:[0,.338,-.4],l:.4,w:.34}],roll:[[0,.57,-.06,.05,.46]]},
  keys:path(6,1.6,.6,2,.5,k=>{const pel=-6-9*k;return g(ikw(.33,1.55-.58*k,-.38,1-.6*k,-.5-.5*k,-.1*k,{hip:[88+pel,8,0],kn:92,an:0,gd:[7-13*k,2-9*k]},{ax:OVER,ir:-30}),{pel:[pel,0,0],lum:[-4-4*k,0,0],tho:[-2-9*k,0,0],neck:[4-2*k,0,0]})})},
 {id:'seatrow',ja:'シーテッドロウ',view:'quarter',cam:[3.15,.78,-.36],kit:{cable:[0,.78,.95],grip:'v',pad:[{at:[0,.388,-.62],l:.5,w:.34}],plate:[{at:[0,.205,.165],tilt:43}]},
- keys:path(6,1.4,.7,1.9,.5,k=>{const pel=8-12*k;return g(ikw(.05,.88-.03*k,.075-.52*k,.6,-1+.6*k,-.2-.8*k,{hip:[84+pel,6,0],kn:32,an:-6,gd:[2-6*k,9-18*k]},{ax:[0,1,0],ir:20}),{pel:[pel,0,0],lum:[5-11*k,0,0],tho:[7-15*k,0,0],neck:[-10+8*k,0,0],at:[0,.14,0]})})},
+ keys:path(6,1.4,.7,1.9,.5,k=>{const pel=8-12*k;return g(ikw(.05,.88-.03*k,.075-.52*k,.6,-1+.6*k,-.2-.8*k,{hip:[84+pel,6,0],kn:32,an:-6,gd:[2-6*k,9-18*k]},{ax:[0,1,0],ir:37}),{pel:[pel,0,0],lum:[5-11*k,0,0],tho:[7-15*k,0,0],neck:[-10+8*k,0,0],at:[0,.14,0]})})},
 {id:'sapull',ja:'ストレートアームプルダウン',view:'quarter',bar:.95,cam:[3.6,1.08,.36],kit:{cable:[0,2.08,1.05],grip:'bar'},
  keys:path(8,1.8,.7,2,.5,k=>{const pel=30-12*k,e=(138-120*k)*Math.PI/180;return g(ikw(.2,1.335-.02*k-.555*Math.cos(e),.32-.11*k+.555*Math.sin(e),1,-.1,-.3,{hip:[pel+10,4,0],kn:20,an:10,gd:[4-9*k,4-7*k]},{ax:OVER,ir:30}),{pel:[pel,0,0],lum:[-4,0,0],tho:[0,0,0],neck:[-14+6*k,0,0]})})},
 // ---- 腕(ひじを曲げる)の種目。上腕は動かさず、ひじだけを曲げる ----
@@ -51,6 +52,25 @@ const MOTIONS=[
  keys:path(10,1.5,.4,2.2,.4,k=>{const e=8+92*k,q=Math.max(0,e-28)/84;return g(two({sh:[53,86,7+6.9*q*q],el:e,pr:22,gd:[1,4],hip:[78,16,0],kn:78,an:0}),{pel:[2,0,0],lum:[0,0,0],tho:[1,0,0],neck:[14,0,0]})})},
 {id:'spidercurl',ja:'スパイダーカール',view:'quarter',arm:'前へ約45度',cam:[3.35,.76,.6],kit:{db:.036,pad:[{at:[0,.738,.713],l:.66,w:.26,tilt:45}]},
  keys:path(10,1.5,.4,2.2,.4,k=>g(two({sh:[45,90,10],el:8+117*k,pr:0,gd:[3,4],hip:[14,4,0],kn:10,an:-14}),{pel:[45,0,0],lum:[-2,0,0],tho:[2,0,0],neck:[-8,0,0]}))},
+// ---- 肩の種目 ----
+// sho: 肩の種目(左腕は三角筋を外して、下の回旋筋腱板を見せる)。fr: 斜めは体の前側から。SEAT・LEGS・sit は、床から80度の背もたれに座る形
+{id:'sideraise',ja:'サイドレイズ',view:'quarter',sho:1,cam:[3.3,1.02],kit:{db:.04},
+ keys:path(10,1.4,.4,2.1,.4,k=>g(two({sh:[11+77*k,14,0],el:8,pr:88,gd:[0,1-2*k],hip:[2,5,0],kn:4,an:2}),{lum:[-1,0,0]}))},
+{id:'shoulderpress',ja:'ショルダープレス',view:'quarter',sho:1,fr:1,cam:[3.35,.92,-.25],kit:{db:.046,pad:SEAT},
+ keys:path(10,1.5,.4,2.1,.4,k=>sit(ikw(.375-.165*k,1.2+.368*k,-.29-.115*k,.35,-1,.25,{...LEGS,gp:22},{ax:OVER,ir:-61})))},
+{id:'militarypress',ja:'ミリタリープレス',view:'quarter',sho:1,fr:1,bar:1,cam:[4.35,1.2,.05],kit:{disc:.2},
+ keys:path(12,1.6,.4,2.2,.4,k=>{const s=(a,b)=>{const t=Math.min(1,Math.max(0,(k-a)/(b-a)));return t*t*(3-2*t)};
+  return g(ikw(.265,1.41+.53*k,.185+.032*s(0,.2)-.175*s(.4,1),.3,-1,.45,{hip:[0,7,0],gd:[0,2],gp:45-33*k},{ax:OVER,ir:-93,ip:12}),{lum:[-3+2*k,0,0],tho:[-4+3*k,0,0],neck:[-3-9*s(0,.2)*(1-s(.45,.85)),0,0]})})},
+{id:'machinepress',ja:'ショルダープレスマシン',view:'quarter',sho:1,fr:1,cam:[3.6,.9,-.45],kit:{pad:SEAT,press:{p:[.44,1.016,-1.2],y0:1.06,stack:-1.45}},
+ keys:path(10,1.5,.4,2.1,.4,k=>{const a=(2.5+30.5*k)*Math.PI/180;return sit(ikw(.27-.05*k,1.016+Math.sin(a),-1.2+Math.cos(a),.45,-1,.2,LEGS,{ax:[0,0,1],ir:-43}))})},
+{id:'smithpress',ja:'スミスマシンショルダープレス',view:'quarter',sho:1,fr:1,bar:1.5,cam:[4.1,1.02,-.3],kit:{disc:.18,pad:SEAT,smith:[1.05,-.285,1]},
+ keys:path(10,1.5,.4,2.1,.4,k=>sit(ikw(.275,1.05+.482*k,-.285,.35,-1,.35,LEGS,{ax:OVER,ir:-40})))},
+{id:'machineraise',ja:'サイドレイズマシン',view:'quarter',sho:1,cam:[3.3,.86,-.2],kit:{pad:[{at:[0,.352,-.4],l:.36,w:.32,post:[0]}],chest:[.84,-.186,.3,.02],wing:[.165,1.02,-.1,.5]},
+ keys:path(10,1.4,.4,2.1,.4,k=>g(two({sh:[13+75*k,8,0],el:77,pr:88,gd:[0,1-2*k],hip:[88,14,0],kn:88,an:0}),{pel:[2,0,0]}))},
+{id:'reardelt',ja:'リアデルトマシン',view:'back',sho:1,cam:[3.95,.93,-.15],kit:{pad:[{at:[0,.352,-.4],l:.36,w:.32,post:[0]}],chest:[.84,-.186,.3,.1],fly:[.17,1.4,-.36,.62]},
+ keys:path(10,1.5,.4,2.1,.4,k=>{const p=82-90*k;return g(two({sh:[88,p,p],el:9,pr:80,ax:[0,1,0],gd:[-1-2*k,7-14*k],hip:[88,14,0],kn:88,an:0}),{pel:[2,0,0]})})},
+{id:'cableraise',ja:'ケーブルサイドレイズ',view:'quarter',sho:1,fr:1,cam:[3.5,1.02,0],kit:{hands:['R'],low:[.62,.14,.17]},
+ keys:path(12,1.4,.4,2.1,.4,k=>{const t=Math.min(1,k/.4),s=t*t*(3-2*t),b=ikw(.6,1.08,.15,.5,-1,-.3,{},{ax:[0,1,0]}).L,l={hip:[2,6,0],kn:4,an:2};return{L:g(l,b),R:g(l,{sh:[15+73*k,112-98*s,0],el:8,pr:88,gd:[0,2-3*k]}),lum:[-1,0,0]}})},
 // ---- 僧帽筋下部のウエイト種目 ----
 {id:'yincline',ja:'インクラインYレイズ',view:'back',pitch:46,cam:[3.1,1.02,.9],kit:{db:.036,pad:[{at:[0,.754,.766],l:.64,tilt:30}]},
  keys:(()=>{const b=a=>g(two(g({hip:[20,3,0],kn:6,an:-10},a)),{pel:[53,0,0],lum:[-2,0,0],tho:[3,0,0],neck:[2,0,0]});
