@@ -162,6 +162,13 @@ function sample(keys,t,smooth=true){
   let lo=0,hi=keys.length-1;if(t>=keys[hi][0])return keys[hi][1];
   while(hi-lo>1){const m=(lo+hi)>>1;keys[m][0]<=t?lo=m:hi=m}
   const u=(t-keys[lo][0])/(keys[hi][0]-keys[lo][0]);return mix(keys[lo][1],keys[hi][1],smooth&&!keys.lin?ease(u):u)}
-const api={Rig,mix,sample,q:{qa,qm,qi,qr,qft,qbasis,eul,uneul},v:{add,sub,mul,dot,cross,len,norm}};
+/* 上腕二頭筋のように、肩の骨の丸みに沿って回り込む腱の長さ。M: 骨ごとの行列, S/H: 肩甲骨と上腕骨の番号, piv: 関節の中心(静止位置)
+   pts: 腱の中心線の点 [位置, 回り込みの割合 w]。w=0 は肩甲骨に、w=1 は上腕骨に付いて動き、あいだは関節のまわりに少しずつ回る */
+function wound(M,S,H,piv,pts){
+  const col=b=>{const o=b*16;return qbasis([M[o],M[o+1],M[o+2]],[M[o+4],M[o+5],M[o+6]],[M[o+8],M[o+9],M[o+10]])},at=(b,p)=>{const o=b*16;return[0,1,2].map(k=>M[o+k]*p[0]+M[o+4+k]*p[1]+M[o+8+k]*p[2]+M[o+12+k])};
+  let q=qm(col(H),qi(col(S)));if(q[3]<0)q=q.map(x=>-x);const c=at(H,piv),a=Math.acos(Math.min(1,q[3])),n=norm(q.slice(0,3));let l=0,b=null;
+  for(const[p,w]of pts){const h=a*w,s=Math.sin(h),x=add(c,qr([n[0]*s,n[1]*s,n[2]*s,Math.cos(h)],sub(at(S,p),c)));if(b)l+=len(sub(x,b));b=x}
+  return l}
+const api={Rig,mix,sample,wound,q:{qa,qm,qi,qr,qft,qbasis,eul,uneul},v:{add,sub,mul,dot,cross,len,norm}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RIG=api;
 })(typeof self!=='undefined'?self:this);
