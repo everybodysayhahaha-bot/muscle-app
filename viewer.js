@@ -183,18 +183,19 @@ float fbr(float F,vec3 w){float r=vQ>.02?oct(vP+w*exp2(vC),vC,F):.5;return vQ<.9
 float ridge(float n,float w){float e=max(w,fwidth(n)*1.6);return(1.-smoothstep(0.,e,abs(n-.5)))*w/e;} // 束と束のあいだの細い溝(画素より細いときは薄く)
 `+s.fragmentShader.replace('#include <color_fragment>',`float px=max(length(dFdx(vR)),length(dFdy(vR)));         // 1画素が何mか。画素より細かい層は消してちらつきを防ぐ
 float F=uAc.x,loose=(1.-smoothstep(.05,.3,F))*(1.-smoothstep(.8,.97,vS)); // F: 力の入り具合, loose: 力が抜けたまま縮んでいる度合い
-vec3 wv=(vec3(ns(vR*38.),ns(vR*38.+19.),ns(vR*38.+41.))-.5)*(.0012+.0022*loose)+(vec3(ns(vR*150.),ns(vR*150.+19.),ns(vR*150.+41.))-.5)*.0009*loose;      // 線維のわずかなうねり
+vec3 wv=(vec3(ns(vR*38.),ns(vR*38.+19.),ns(vR*38.+41.))-.5)*(.0012+.0022*loose);if(loose>.02)wv+=(vec3(ns(vR*150.),ns(vR*150.+19.),ns(vR*150.+41.))-.5)*.0009*loose;      // 線維のわずかなうねり
 float q1=1.-smoothstep(.0011,.0032,px),q2=1.-smoothstep(.00035,.0011,px),q3=1.-smoothstep(.0001,.00034,px);
 float n1=fbr(210.,wv),n2=q2>0.?fbr(760.,wv):.5,n3=q3>0.?fbr(2600.,wv*.6):.5;
+float q0=(1.-q1)*(1.-smoothstep(.003,.008,px)),n0=q0>.01?fbr(95.,wv):.5;     // 遠くから見て細い束が画素より細くなったら、太い束の模様に引き継ぐ
 float br=ns(vR*vec3(130.));                                                      // 線維に沿った途切れ
-float g1=ridge(n1,.085)*q1*(.55+.45*br),g2=ridge(n2,.13)*q2*(.35+.65*br),g3=ridge(n3,.2)*q3;
-float fb=.5+(n1-.5)*.55*q1+(n2-.5)*.75*q2+(n3-.5)*.5*q3;
-float bh=(abs(n1-.5)*.0011*q1+abs(n2-.5)*.00038*q2)*(.6+.7*F)+(n3-.5)*.00006*q3; // 表面の凹凸[m]
-vec3 base=diffuse*(.46+.92*(.5+(fb-.5)*(.82+.42*F)));
+float g1=(ridge(n1,.085)*q1+(q0>.01?ridge(n0,.1)*q0:0.))*(.55+.45*br),g2=ridge(n2,.13)*q2*(.35+.65*br),g3=ridge(n3,.2)*q3;
+float fb=.5+(n0-.5)*.6*q0+(n1-.5)*.55*q1+(n2-.5)*.75*q2+(n3-.5)*.5*q3;
+float bh=(abs(n0-.5)*.0022*q0+abs(n1-.5)*.0011*q1+abs(n2-.5)*.00038*q2)*(1.+.35*F)+(n3-.5)*.00006*q3; // 表面の凹凸[m]
+vec3 base=diffuse*(.46+.92*(.5+(fb-.5)*(1.+.3*F)));
 float dv=clamp(log(max(vS,.05))/log(1.35),-1.,1.);vec3 tint=dv<0.?vec3(1.,.09,.03):vec3(.07,.3,.95);
 base=mix(base,tint*(.5+.85*fb),uCol*smoothstep(.06,1.,abs(dv))*.95);
 if(uEmg>.5)base=(uAct<0.?vec3(.115,.088,.11):mix(vec3(.10,.05,.028),vec3(1.,.6,.09),pow(uAct,1.25)))*(.46+.85*fb); // 刺激の強さ: 金色が明るいほど強い。灰色は値なし
-base*=1.-(.5*g1+.34*g2)*(.68+.62*F)-.2*g3;                                                     // 溝は暗く
+base*=1.-(.5*g1+.34*g2)*(1.+.34*F)-.2*g3;                                                     // 溝は暗く
 base=mix(base,vec3(.72,.46,.38)*(.5+fb),(1.-g1)*smoothstep(.66,.86,n1)*.13*q1);  // 束を包む薄い膜の白み
 float ed=(n1-.5)*.07+(n2-.5)*.05*q2;                                             // 腱へは束ごとに長さを変えて入り込む
 float td=(1.-smoothstep(.0,.075,vH+ed))*uTenA+smoothstep(.89,.985,vH+ed);
@@ -207,8 +208,11 @@ td=max(td,smoothstep(.4,.6,vT-ed*5.));
 base=mix(base,vec3(.76,.65,.53)*(.62+.62*fb)*(1.-.22*g1-.16*g2),clamp(td,0.,1.)*uTen);
 diffuseColor.rgb=mix(base,vec3(.16,.115,.15),uDim);`).replace('#include <normal_fragment_maps>',`{ // 線維の凹凸で光の当たり方を変える
 vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1)*faceDirection;
-vec2 dh=vec2(dFdx(bh),dFdy(bh))*(1.-uDim*.6);vec3 gd=sign(dt)*(dh.x*r1+dh.y*r2);normal=normalize(abs(dt)*normal-gd);}`).replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(roughness+.05-.09*F+.16*(1.-fb)+.2*g1,.26,1.);');}
+vec2 dh=vec2(dFdx(bh),dFdy(bh))*(1.-uDim*.6);vec3 gd=sign(dt)*(dh.x*r1+dh.y*r2);normal=normalize(abs(dt)*normal-gd);}`).replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(roughness-.05*F+.16*(1.-fb)+.2*g1,.26,1.);');}
   else if(!m.isMeshBasicMaterial)s.fragmentShader='uniform float uDim;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.115,.15),uDim);');
+  // 溝の折り返しで面の裏側が1画素だけのぞくと、光が当たらない計算になって黒い点に見える。見る向きと合わない裏側だけ、見ている側を向いた面として照らし、縁の画素の法線は面の内側で取る
+  if(!m.isMeshBasicMaterial){if(gl.capabilities.isWebGL2)for(const[k,c]of[['vertexShader','normal_pars_vertex'],['fragmentShader','normal_pars_fragment']])s[k]=s[k].replace(`#include <${c}>`,THREE.ShaderChunk[c].replace('varying vec3 vNormal','centroid varying vec3 vNormal'));
+    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nif(!gl_FrontFacing){vec3 w=normalize(vViewPosition);normal=normalize(mix(normalize(w+.35*normalize(vNormal)),normal,smoothstep(.15,.6,dot(normal,w))));}')}
  };m.customProgramCacheKey=()=>kind+(u.uCc?'s':'')+m.type;return m}
 
 async function getBin(u,cb){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);const rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;cb(n)}const o=new Uint8Array(n);let k=0;for(const c of ch){o.set(c,k);k+=c.length}return o.buffer}
@@ -338,7 +342,7 @@ function how(m){const D=motion(cur),l=level(D,t),v=l.v*Math.sign(D.pull[m.id])*(
 /* 筋線維の中の模式図: 太い線維と細い線維は長さが変わらず、重なりが深くなることで縮む。
    長さの比は人の筋肉の値(太い線維 1.66、細い線維 1.30、力をいちばん出しやすい節の長さ 2.8 マイクロメートル。Lieber 1994)。立って腕を下ろした姿勢で 2.8 と仮定する */
 const fibre=on=>{$('ck').hidden=$('cq').hidden=!on;$('card').className=on?'in':'';$('ci').setAttribute('aria-expanded',!!on)};
-function inside(){const c=$('ck');if(c.hidden||$('card').hidden||!sel)return;const m=meshes.find(m=>m.mus&&m.key===one(sel.key)&&m.side===(sel.side||side1(cur)||'R'));if(!m||!m.len)return;const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+function inside(){const c=$('ck');if(c.hidden||$('card').hidden||!sel)return;const m=meshes.find(m=>m.mus&&m.key===one(sel.key)&&m.side===(sel.side||side1(cur)||'R'));if(!m||!m.len)return;const w=c.clientWidth,h=c.clientHeight,d=Math.min(3,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
   const g=c.getContext('2d'),k=w/(3.3*2.8),dm=SPIN[m.key]?m.mat.userData.k:1,S=2.8*Math.max(.62,Math.min(1.45,1+(m.len-1)*dm)),F=m.F;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const ph=t*F*2.2;
   for(let r=0;r<3;r++){const y=h*(r+.5)/3;for(let i=-3;i<=3;i++){const x=w/2+i*S*k;g.lineCap='butt';g.lineWidth=3;g.strokeStyle='#5b4a58';g.beginPath();g.moveTo(x,y-h/6+1);g.lineTo(x,y+h/6-1);g.stroke();
       g.lineWidth=1.6;g.strokeStyle='#c98a4b';for(const e of[-1,1]){g.beginPath();g.moveTo(x-1.3*k,y+e*h*.105);g.lineTo(x+1.3*k,y+e*h*.105);g.stroke()}
@@ -393,7 +397,7 @@ function apply(){const ps=RIG.sample(cur.keys,t,cur.smooth!==false),r=rig.pose(p
   floor.visible=!cur.hang}
 // 画面の左 left px に別の絵を重ねるとき、骨格を右へ寄せる。広い画面では重ならないので動かさない
 let left=0;function place(){const r=$('stage').getBoundingClientRect(),x=r.width<700?left/2-(left?36:0):0;x?cam.setViewOffset(r.width,r.height,-x,0,r.width,r.height):cam.clearViewOffset();return x}
-function size(){const r=$('stage').getBoundingClientRect();if(r.height<20)return;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(r.width,r.height,false);const a=r.width/r.height,k=fit(a)/fit(cam.aspect);cam.aspect=a;cam.updateProjectionMatrix();place();
+function size(){const r=$('stage').getBoundingClientRect();if(r.height<20)return;full=Math.min(devicePixelRatio||1,3,Math.max(2,Math.sqrt(5e6/r.width/r.height)));gl.setSize(r.width,r.height,false);const a=r.width/r.height,k=fit(a)/fit(cam.aspect);cam.aspect=a;cam.updateProjectionMatrix();place();
   if(cur&&!fol&&Math.abs(k-1)>.001){const z=(p,t)=>p.sub(t).multiplyScalar(k).add(t);z(cam.position,ctl.target);if(tw){z(tw.p,tw.at);z(tw.p0,tw.t0)}}dirty=true}
 const rt=new THREE.WebGLRenderTarget(1,1);
 function pickAt(x,y){const r=canvas.getBoundingClientRect();const sx=place();cam.setViewOffset(r.width,r.height,x-r.left-sx,y-r.top,1,1);for(const m of meshes)m.o.material=m.pmat;floor.visible=false;const bv=bar.visible,mv=mat.visible;bar.visible=mat.visible=kit.visible=false;
@@ -401,12 +405,17 @@ function pickAt(x,y){const r=canvas.getBoundingClientRect();const sx=place();cam
   const m=p[2]>200?meshes[p[0]+p[1]*256-1]:null;m?choose(m.key||m.id,m.side):choose(null)}
 let dn=null;canvas.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];tw=null;if(tint!=='emg')$('tip').hidden=true});
 canvas.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6)pickAt(e.clientX,e.clientY);dn=null});
-let last=0,sharp=1,avg=.016,seen=0,moved=0,was=false;
+let last=0,full=1,res=0,was=false,moved=0,span=[],trial=null,top=0,low=0;
 ctl.addEventListener('change',()=>moved=performance.now());
-// 動いているあいだ描画が追いつかない端末では、そのあいだだけ解像度を下げる。止まったら最高画質で描き直す
-function pace(now,raw){const mv=playing||tw||now-moved<250;if(mv&&was){avg+=(raw-avg)*.15;if(++seen>10&&avg>.036&&sharp>.6){sharp*=.8;seen=0;avg=.025}}was=mv;
-  const p=Math.min(devicePixelRatio||1,2)*(mv?sharp:1);if(Math.abs(p-gl.getPixelRatio())>.01){gl.setPixelRatio(p);dirty=true}}
-function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=Math.min(.1,raw);last=now;pace(now,Math.min(.3,raw));const T=cur.keys[cur.keys.length-1][0];
+/* 解像度: 止まっているときは画面の細かさのまま(full)描く。動いているあいだは res で描き、余裕があれば上げ、追いつかなければ少し下げる。
+   一瞬の引っかかりでは変えない(40コマの真ん中の値で決める)。下げても速くならない端末では、粗くなるだけなので元に戻す */
+function pace(raw){const mv=playing||tw||performance.now()-moved<250,start=Math.min(full,2),floor=Math.min(full,1.5);if(!res||res>full)res=start;
+  if(mv&&was&&raw<.25&&span.push(raw)>=40){const m=span.sort((a,b)=>a-b)[20];span=[];
+    if(trial){const ok=trial.up?m<.021:m<trial.m*.88;if(!ok){if(trial.up)top=trial.r;else low=1;res=trial.r}trial=null}
+    else if(m>.042&&!low&&res>floor+.01){trial={r:res,m};res=Math.max(floor,res*.86)}
+    else if(m<.0185&&res<(top||full)-.01){trial={r:res,m,up:1};res=Math.min(top||full,res*1.25)}}
+  if(!mv)span=[];was=mv;const p=mv?res:full;if(Math.abs(p-gl.getPixelRatio())>.01){gl.setPixelRatio(p);dirty=true}}
+function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=Math.min(.1,raw);last=now;pace(raw);const T=cur.keys[cur.keys.length-1][0];
   if(playing){t=(t+dt*+$('spd').value)%T;$('t').value=t/T*1000;dirty=true}
   if(tw){let k=Math.min(1,(now-tw.s)/700);if(k>=1){cam.position.copy(tw.p);ctl.target.copy(tw.at);tw=null}else{k=k*k*(3-2*k);const a=tw.p0.clone().sub(tw.t0),b=tw.p.clone().sub(tw.at),r=a.length()*(1-k)+b.length()*k;const sa=new THREE.Spherical().setFromVector3(a),sb=new THREE.Spherical().setFromVector3(b);let dth=sb.theta-sa.theta;dth-=Math.round(dth/2/Math.PI)*2*Math.PI;ctl.target.lerpVectors(tw.t0,tw.at,k);cam.position.setFromSpherical(new THREE.Spherical(r,sa.phi+(sb.phi-sa.phi)*k,sa.theta+dth*k)).add(ctl.target)}dirty=true}
   ctl.update();if(!dirty)return;dirty=false;apply();follow();layers();inside();
