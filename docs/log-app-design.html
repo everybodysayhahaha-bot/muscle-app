@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>筋肥大ログの設計図</title>
+<meta name="claude:search" content="筋肥大をめざす人の、筋トレ記録アプリの設計図。記録、成長予想、アドバイスの4つの画面見本と、予想の計算方法、アドバイスの条件と根拠、データの形、作る順番をまとめた日本語の資料。濃い紫の地に金色のグラフ、スマホ画面の見本が並ぶ。Design blueprint, app spec, workout log, strength forecast.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffafb,#1b131b);--ink:light-dark(#241a24,#f8eff2);--sub:light-dark(#6b5566,#c9b6c3);--line:light-dark(#e2d3db,#4b3a4c);--soft:light-dark(#f6e9ee,#2a1f2a);--red:light-dark(#c22d1d,#ff8576);--plum:#241a24;--gold:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+.soft{background:var(--soft)}.dark{background:var(--plum);color:#f8eff2;--sub:#c9b6c3;--line:#4b3a4c;--ink:#f8eff2}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.15;font-weight:900;margin:0 auto 14px}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.35;font-weight:900;margin:0 auto 12px;text-wrap:balance;word-break:auto-phrase}
+h3{font-size:18px;line-height:1.45;margin:0 0 4px;font-weight:700}
+p{margin:0 0 12px}.band>p{max-width:1180px}.band>p>span{display:block;max-width:44em}.lead{font-size:18px}
+small,.fine{font-size:14px;color:var(--sub);line-height:1.65}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #6fb7ff;outline-offset:2px}
+.scroll{overflow-x:auto}nav.scroll{display:flex;gap:8px;padding-block:6px;margin-top:6px}nav a{flex:none;border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-size:15px;text-decoration:none;font-weight:500}nav a:hover{border-color:var(--sub)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}thead th{border:0;font-size:14px;color:var(--sub);font-weight:500;padding-block:4px}tbody th{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px clamp(28px,4vw,56px)}
+ul{margin:0;padding-left:1.25em}li{margin:5px 0}
+/* 画面の見本 */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px!important}
+.phones figure{margin:0;display:grid;grid-template-rows:auto 1fr;gap:14px}.phones figcaption{font-size:15px;line-height:1.65;color:var(--sub)}.phones figcaption b{display:block;color:var(--ink);font-size:17px}
+.ph{background:#1a121a;border:1px solid #5b475c;border-radius:26px;padding:16px 14px 14px;font-size:14px;line-height:1.45;color:#f8eff2;height:560px;display:flex;flex-direction:column;gap:11px;overflow:hidden;font-variant-numeric:tabular-nums}
+.ph .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ph .s{color:#c9b6c3;font-size:13px}.ph .t{font-size:20px;font-weight:900;line-height:1.3}
+.ph .c{background:#2f2330;border-radius:12px;padding:11px 12px}.ph .g{background:var(--gold);color:var(--plum)}.ph .g .s{color:#54411a}
+.ph .n{font-size:30px;font-weight:900;line-height:1.15}.ph .n small{font-size:14px;color:inherit;font-weight:500;margin-left:3px}
+.ph .b{background:#f8eff2;color:var(--plum);font-weight:700;text-align:center;border-radius:10px;padding:11px;margin-top:auto}
+.ph .st{display:grid;grid-template-columns:42px 1fr 42px;text-align:center;align-items:center;font-size:22px;font-weight:700}.ph .st i{font-style:normal;border:1px solid #6a546b;border-radius:9px;height:40px;display:grid;place-items:center;font-weight:500}.ph .st small{color:#c9b6c3;font-size:13px;font-weight:400}
+.ph .sg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}.ph .sg i{font-style:normal;border:1px solid #6a546b;border-radius:8px;padding:7px 0}.ph .sg .on{background:#f8eff2;color:var(--plum);font-weight:700}
+.ph .set{display:grid;grid-template-columns:20px 1fr auto 18px;gap:6px;padding:3px 0}
+.m{display:grid;grid-template-columns:38px 1fr 46px;gap:8px;align-items:center;margin:7px 0}.m u{height:9px;border-radius:4px;background:#ffffff1c;display:block;overflow:hidden}.m u i{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0}.m span:last-child{text-align:right;font-size:13px}
+.ph svg{display:block;width:100%;height:196px;touch-action:pan-y;cursor:crosshair}.ph svg text{font:13px "Zen Kaku Gothic New",sans-serif;fill:#c9b6c3}
+/* 比べる棒 */
+.cmp{display:grid;gap:14px;margin:18px 0}.cmp div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}.cmp b{font-size:26px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.cmp u{grid-column:1/-1;height:14px;background:#ffffff17;border-radius:4px;overflow:hidden}.cmp u i{display:block;height:100%;background:#a58da0;border-radius:0 4px 4px 0}.cmp .ok u i{background:var(--gold)}
+pre{background:var(--plum);color:#f8eff2;border-radius:10px;padding:16px 18px;margin:0;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace}
+ol.steps{list-style:none;margin:18px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.steps li{margin:0;background:var(--plum);color:#f8eff2;padding:18px 18px 20px;font-size:15px;line-height:1.65}.steps li:first-child{background:var(--gold);color:var(--plum)}.steps h3{font-size:19px;font-weight:900}
+figure.wide{margin:18px auto}figure.wide svg{min-width:660px;width:100%;height:auto;display:block}figure.wide figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+.ask{display:grid;gap:0;margin-top:14px}.ask div{border-top:1px solid var(--line);padding:14px 0}.ask p{margin:0}
+@media(max-width:1080px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px))!important;padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);max-width:none!important}.phones figure{flex:0 0 min(300px,80vw);scroll-snap-align:start}}
+@media(max-width:820px){ol.steps{grid-template-columns:1fr}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border-top:1px solid var(--line);padding:12px 0}.stack th,.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--sub);margin-top:4px}}
+</style></head><body>
+<header class="band dark">
+<h1>筋肥大ログの設計図</h1>
+<p class="lead"><span>ジムで数タップで記録でき、伸びの見通しを幅つきで示し、次にやることを1つだけ伝えるAndroid向けアプリです。今の3Dアプリの隣に置き、電波がなくても動きます。</span></p>
+<div class="phones" tabindex="0" role="group" aria-label="4つの画面の見本。横に動かせます">
+<figure><div class="ph"><div class="r"><span class="t">今日</span><span class="s">背中・二頭</span></div>
+<div class="c g"><div class="s">次にやること</div><b style="font-size:17px">胸をあと3セット</b><div>今日の最後にケーブルフライを3セット足すと、7日間の目標に届きます。</div><div class="s" style="margin-top:4px;text-decoration:underline">理由を見る</div></div>
+<div class="c"><div class="r"><b>7日間のセット数</b><span class="s">できた数 / 目標</span></div><div id="vol"></div></div>
+<div class="c"><div class="r"><span>体重の増え方</span><b>週 +0.2%</b></div><div class="r"><span>今日のたんぱく質</span><b>96 / 113 g</b></div></div>
+<div class="b">トレーニングを始める</div></div>
+<figcaption><b>今日</b>助言は、いちばん効きそうなものを1つだけ出します。残りは「理由を見る」の先に置きます。</figcaption></figure>
+<figure><div class="ph"><div class="r"><span class="t">ラットプルダウン</span><span class="s">2 / 5種目</span></div>
+<div class="c g"><div class="r"><span class="s">今日の目標</span><span class="s">前回 8・8・7回</span></div><div class="n">65<small>kg</small> × 9・8・8<small>回</small></div></div>
+<div><div class="set"><span class="s">1</span><span>65 kg × 9回</span><span class="s">余力1</span><span>✓</span></div><div class="set"><span class="s">2</span><span>65 kg × 8回</span><span class="s">余力1</span><span>✓</span></div></div>
+<div class="c" style="display:grid;gap:9px"><b>3セット目</b><div class="st"><i>−</i><span>65 <small>kg</small></span><i>+</i></div><div class="st"><i>−</i><span>8 <small>回</small></span><i>+</i></div><div class="s">あと何回できた?(余力)</div><div class="sg"><i>0</i><i class="on">1</i><i>2</i><i>3</i><i>4+</i></div></div>
+<div class="r"><span class="s">休憩</span><b>1:24 / 2:00</b></div><div class="r s"><u>フォームを3Dで見る</u><u>メモ・痛み</u></div>
+<div class="b">3セット目を記録</div></div>
+<figcaption><b>記録</b>重さと回数は、目標の値を最初から入れておきます。目標どおりなら、余力を選んで記録するだけです。休憩は自動で始まります。</figcaption></figure>
+<figure><div class="ph"><div class="r"><span class="t">ベンチプレス</span><span class="s">記録16週</span></div>
+<div class="r"><div><div class="s">推定の最大重量</div><div class="n">104.7<small>kg</small></div></div><div style="text-align:right"><div class="s">判定</div><b>伸びている</b></div></div>
+<svg id="fc" role="img" aria-label="16週の記録と、26週先までの予想。今は104.7kg、26週後は104.4から113.7kgの見込み"></svg>
+<div class="s" id="rd" aria-live="polite">26週後 104.4〜113.7 kg(8割の見込み)</div>
+<div class="c"><div class="r"><b>目標 110 kg</b><span class="s">届く見込み</span></div><div id="goal"></div><div class="s">五分五分になるのは2027年8月ごろ</div></div></div>
+<figcaption><b>成長予想</b>1本の線で言い切らず、8割の確率で入る幅を出します。目標は日付ではなく、時期ごとの見込みで示します。</figcaption></figure>
+<figure><div class="ph"><div class="r"><span class="t">体と栄養</span><span class="s">12月27日</span></div>
+<div class="c"><div class="s">今朝の体重</div><div class="st"><i>−</i><span>70.6 <small>kg</small></span><i>+</i></div></div>
+<div class="c"><div class="r"><span class="s">7日の平均</span><b>70.4 kg</b></div><div class="r"><span class="s">増え方(3週の傾向)</span><b>週 +0.2%</b></div><div class="r"><span class="s">目安</span><span>週 +0.1〜0.25%</span></div></div>
+<div class="c"><div class="r"><b>たんぱく質</b><span>96 g</span></div><div class="m" style="grid-template-columns:1fr"><u><i style="width:85%"></i></u></div><div class="r s"><span>目標 113 g以上</span><span>あと17 g</span></div></div>
+<div class="c"><div class="r"><b>カロリー</b><span>2,150 kcal</span></div><div class="s">1日の合計だけを入れます</div></div>
+<div class="b">保存する</div></div>
+<figcaption><b>体と栄養</b>体重は毎日の上下に振り回されないよう、平均と傾向で判定します。食事は1日の合計だけです。</figcaption></figure>
+</div>
+<p class="fine" style="margin-top:16px">画面の数字はすべて見本です。成長予想の数字は、模擬データをこの設計の計算式に通して出しました。</p>
+<nav class="scroll" aria-label="目次"><a href="#hear">決まったこと</a><a href="#forecast">成長予想</a><a href="#advice">アドバイス</a><a href="#add">提案</a><a href="#data">仕組み</a><a href="#order">作る順番</a><a href="#ask">次に決めること</a><a href="#src">出典</a></nav>
+</header>
+
+<section class="band" id="hear"><h2>ヒアリングの答えを、こう設計に反映しました</h2>
+<table class="stack"><thead><tr><th style="width:30%">答え</th><th>設計</th></tr></thead><tbody>
+<tr><th>経験5年以上</th><td>「毎回重くする」前提をやめます。1か月の伸びは日々のばらつきより小さいので、短い期間では停滞と決めつけません。</td></tr>
+<tr><th>過去の記録はない</th><td>最初に今の自己ベストを入れ、初日から目安を出します。最初の2週間は今のメニューのまま記録し、普段のセット数を基準にします。</td></tr>
+<tr><th>週5〜6回</th><td>曜日ではなく順番でメニューを回します。1日休んでもずれず、部位ごとの数は直近7日で数えます。</td></tr>
+<tr><th>胸・背中・肩・腕を優先</th><td>この4部位は増やす候補、脚は維持の扱いにします。全部を同時には増やさず、一度に増やすのは2部位までにします。</td></tr>
+<tr><th>最大重量と、目標に届く日を知りたい</th><td>種目ごとの推定最大重量を予想し、目標には3か月・半年・1年の見込みを出します。</td></tr>
+<tr><th>余力・体重・栄養も記録できる</th><td>余力は1タップ、栄養は1日の合計だけにします。どれも空欄のまま進めます。</td></tr>
+<tr><th>Androidで使う</th><td>ホーム画面に置くWebアプリにします。休憩が終わると振動で知らせ、記録中は画面を消えないようにします。</td></tr>
+<tr><th>3Dアプリとは同じサイトの別アプリ</th><td>記録側は3Dの約15MBを読み込みません。種目データを共有し、種目名から3Dのフォームへ飛べます。</td></tr>
+</tbody></table></section>
+
+<section class="band dark" id="forecast"><h2>成長予想は「幅」で出し、停滞は種目をまとめて判定する</h2>
+<div class="two"><div><p>よくある「4週間、自己ベストが出なければ停滞」という決め方を、模擬データで試しました。年4%のペースで伸びている人でも、大半が停滞と判定されました。</p>
+<div class="cmp"><div><span>4週間、自己ベストなしで判定(1種目)</span><b>66%</b><u><i style="width:66%"></i></u></div><div class="ok"><span>この設計の判定(同じ部位の3種目)</span><b>12%</b><u><i style="width:12%"></i></u></div></div>
+<p class="fine">伸びているのに停滞と誤る割合。週2回の記録を12週、各3,000〜4,000人分の模擬。記録が半年分たまると、80%と1%に開きます。</p></div>
+<div><p>予想も同じです。始めて4週の記録を直線で延ばすと、12週先が大きく外れます。上級者のふつうの伸び方を最初の見込みとして入れると、ずれは小さくなります。</p>
+<div class="cmp"><div><span>直線で延ばした予想</span><b>±15.9%</b><u><i style="width:100%"></i></u></div><div class="ok"><span>この設計の予想</span><b>±1.9%</b><u><i style="width:12%"></i></u></div></div>
+<p class="fine">記録4週の時点で、12週先の予想の8割が収まるずれ。</p></div></div>
+<div class="two" style="margin-top:22px"><div><h3>計算の手順</h3><ul>
+<li>推定の最大重量 = 重さ × (1 + (回数 + 余力) ÷ 30)。回数 + 余力が12以下のセットだけを使います。</li>
+<li>1回のトレーニングにつき、いちばん高い値を1つ使います。</li>
+<li>対数にして、「今の力」と「伸びる速さ」をカルマンフィルタで更新します。</li>
+<li>初めの見込みは年3%、ばらつきは年±8%。1回ごとの記録の誤差は3%とします。</li>
+<li>懸垂とディップスは、体重の7日平均に加重を足して計算します。</li>
+<li>マシンは、ジムや機種が違えば別の記録として扱います。</li></ul></div>
+<div><h3>判定は3通り</h3><ul>
+<li><b>伸びている:</b> 伸びている確率が80%を超えたとき。</li>
+<li><b>停滞の疑い:</b> 年1%以上伸びている確率が35%を下回ったとき。</li>
+<li><b>まだ判断できない:</b> その間。12週の時点では、年4%で伸びている人の約4割がここに入ります。隠さずそう表示します。</li></ul>
+<h3 style="margin-top:16px">苦手なこと</h3><ul>
+<li>年−5〜+10%の人なら、12週先の実際の値は81〜95%が幅に収まりました。年15%で伸びる人では65%に下がります。</li>
+<li>伸びがぴたりと止まった人に「停滞の疑い」と出るのは、12週で34%、半年で55%です。力が落ちている人(年−6%)なら、半年でほぼ全員に出ます。</li>
+<li>模擬データでの結果です。使い始めたら、過去の予想と実際のずれを毎月表示して直します。</li>
+<li>予想するのは筋力です。筋肉の大きさそのものは測れません。</li></ul></div></div></section>
+
+<section class="band" id="advice"><h2>アドバイスは条件で決め、必ず理由を付ける</h2>
+<p><span>上から順に調べ、最初に当てはまったものを「次にやること」に出します。AIに文章を作らせず、同じ記録なら必ず同じ助言になります。</span></p>
+<table class="stack"><thead><tr><th style="width:17%">見るもの</th><th style="width:29%">条件</th><th style="width:27%">伝えること</th><th>根拠</th></tr></thead><tbody id="adv"></tbody></table>
+<p class="fine" style="margin-top:14px">「設計値」は、研究の数字ではなく私が決めた出発点です。設定画面で変えられるようにします。次回の目標は助言とは別に、毎回の記録画面に出します。</p>
+<div class="two" style="margin-top:22px"><div><h3>次回の目標の決め方</h3><ul><li>種目ごとに回数の範囲を決めます(例: 6〜10回)。</li><li>全セットが上限に届き、余力が1以上なら、次は最小の刻みだけ重くします。</li><li>届いていなければ、同じ重さで、合計を1回増やします。</li><li>前回より合計が2回以上落ちたら、同じ目標をもう一度出します。</li></ul></div>
+<div><h3>セット数の数え方</h3><ul><li>主にねらう部位は1、手伝う部位は0.5と数えます。ベンチプレス4セットなら、胸4、三頭2、肩の前側2です。</li><li>余力5以上のセットと、準備運動は数えません。</li><li>3Dアプリの筋電図の数値は、セット数の計算に使いません。筋肉の活動の強さは、大きくなる量とは別のものだからです。</li></ul></div></div></section>
+
+<section class="band soft" id="add"><h2>頼まれていないけれど、入れたいもの</h2>
+<div class="two"><div><h3>入れる</h3><ul>
+<li><b>自動の控え:</b> 記録は端末の中だけにあり、ブラウザのデータを消すと失われます。週1回、共有メニューからGoogleドライブなどへ保存するよう促します。</li>
+<li><b>余力の答え合わせ:</b> 月1回、安全なマシンの最後のセットだけ限界まで行い、余力の見積もりのずれを直します。</li>
+<li><b>痛みの印:</b> 印を付けた種目では、重さを上げる提案を止めます。続く痛みは受診をすすめます。</li>
+<li><b>週のまとめ:</b> 伸びた種目、足りない部位、予想と実際のずれを1画面で見ます。</li>
+<li><b>種目の差し替え:</b> 器具が空いていないとき、同じ部位の候補を出します。</li></ul></div>
+<div><h3>今は入れない</h3><ul>
+<li><b>食品ごとの食事記録:</b> 手間が大きく、続きにくいためです。</li>
+<li><b>筋肉量の予想:</b> 家庭用の体組成計は誤差が大きく、上級者の変化は埋もれます。</li>
+<li><b>AIとの会話:</b> 記録を外へ送ることになり、今の「端末の外へ出さない」方針と合いません。</li>
+<li><b>予定に組み込んだ完全休養週:</b> 9週の途中で1週間休んだ研究では、筋肥大に差がなく、筋力の伸びはやや劣りました。落ち込みが見えたときだけすすめます。</li>
+<li><b>睡眠と疲れの入力:</b> 選ばれなかったので外し、記録の落ち込みから判断します。</li></ul></div></div></section>
+
+<section class="band" id="data"><h2>同じサイトに、軽い記録アプリを並べて置く</h2>
+<figure class="wide"><div class="scroll"><svg viewBox="0 0 860 250" role="img" aria-label="記録アプリと3Dアプリは種目データを共有し、記録は端末の中に保存され、控えだけが共有メニューから外へ出る" fill="none" stroke="currentColor" font-size="15" font-family="Zen Kaku Gothic New,sans-serif"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="currentColor" stroke="none"/></marker></defs>
+<rect x="10" y="20" width="230" height="78" rx="10" fill="#ffd166" stroke="none"/><g stroke="none" fill="#241a24"><text x="125" y="54" text-anchor="middle" font-weight="700">記録アプリ log/</text><text x="125" y="78" text-anchor="middle" font-size="14">新しく作る</text></g>
+<rect x="10" y="156" width="230" height="78" rx="10"/><rect x="380" y="20" width="200" height="78" rx="10"/><rect x="380" y="156" width="200" height="78" rx="10"/><rect x="700" y="20" width="150" height="78" rx="10" stroke-dasharray="5 5"/>
+<g stroke="none" fill="currentColor"><text x="125" y="190" text-anchor="middle" font-weight="700">端末の中の記録</text><text x="125" y="214" text-anchor="middle" font-size="14">IndexedDB「kinlog」</text><text x="480" y="54" text-anchor="middle" font-weight="700">種目データ</text><text x="480" y="78" text-anchor="middle" font-size="14">exercises.js(今ある32種目)</text><text x="480" y="190" text-anchor="middle" font-weight="700">3Dアプリ</text><text x="480" y="214" text-anchor="middle" font-size="14">小さな修正だけ</text><text x="775" y="54" text-anchor="middle" font-weight="700">控え</text><text x="775" y="78" text-anchor="middle" font-size="14">ドライブなど</text>
+<text x="136" y="132" font-size="14">保存・読み出し</text><text x="310" y="49" text-anchor="middle" font-size="14">読む</text><text x="492" y="132" font-size="14">読む</text><text x="246" y="180" font-size="14" text-anchor="start">フォームを見る</text></g>
+<path d="M125 98V154" marker-end="url(#a)" marker-start="url(#a)"/><path d="M240 59H378" marker-end="url(#a)"/><path d="M480 154V100" marker-end="url(#a)"/><path d="M240 86L378 178" marker-end="url(#a)"/><path d="M200 20V8H775V18" marker-end="url(#a)" stroke-dasharray="5 5"/></svg></div><figcaption>点線は、本人が共有メニューから送ったときだけ外へ出ます。</figcaption></figure>
+<div class="two"><div><h3>保存するデータ</h3><pre>exercise { id, name, tool, parts:{胸:1, 三頭:.5},
+           reps:[6,10], step:2.5, rest:120,
+           form:"latpull"|null, bodyweight }
+session  { id, date, start, end, plan, note }
+set      { id, session, ex, order, kg, reps,
+           rir, kind:"本番"|"準備", at, pain }
+body     { date, kg, protein, kcal }
+goal     { ex, kg, made }
+plan     { order:[…], items:[{ex, sets}] }</pre>
+<p class="fine" style="margin-top:8px">推定値や判定は保存せず、毎回計算し直します。計算式を直せば、過去の記録にもすぐ反映されます。</p></div>
+<div><h3>ファイルの分け方</h3><pre>log/index.html   画面の土台
+log/ui.js        4つの画面
+log/db.js        保存・控え・取り込み
+log/model.js     推定最大重量と予想
+log/advice.js    助言の条件
+log/moves.js     胸・三頭・脚などの追加種目
+log/sw.js        電波なしで開く仕組み</pre>
+<p class="fine" style="margin-top:8px">今のアプリと同じく、組み立て作業なしのJavaScriptにします。model.js と advice.js は画面から切り離し、自動テストを付けます。</p></div></div>
+<h3 style="margin-top:28px">先に片づける技術的な問題</h3>
+<table class="stack"><thead><tr><th style="width:30%">問題</th><th>対処</th></tr></thead><tbody>
+<tr><th>3Dアプリの範囲が log/ まで覆っている</th><td>このままだと、3Dアプリを入れた端末で、記録アプリのインストール案内が出ません。3D側の scope・start_url・共有の受け口を <code>./index.html</code> に狭めます。Chromiumで試し、両方がインストール条件を満たすことを確認しました。インストール済みの端末での動きは、実機で確かめます。</td></tr>
+<tr><th>3Dアプリに種目を指定して開く方法がない</th><td><code>index.html?ex=latpull</code> を読む処理を viewer.js に足します。</td></tr>
+<tr><th>胸・三頭・脚の種目データがない</th><td>約20種目を moves.js に足します。最初は3Dなしです。自分の種目も登録できるようにします。</td></tr>
+<tr><th>sw.js の指紋を作る道具がリポジトリにない</th><td>3D側を直すと指紋の更新が要ります。指紋はSHA-256の先頭12文字と確認できたので、作り直す小さな道具を足します。</td></tr>
+<tr><th>画面を消すと休憩の知らせが遅れることがある</th><td>残り時間は開始時刻から計算し、開き直しても正しく出します。記録中は画面を点けておきます。画面を消した状態での振動は約束しません。</td></tr>
+<tr><th>共有メニューがJSONを受け付けないことがある</th><td>控えは .txt の形で渡し、取り込むときに中身を確かめます。</td></tr>
+</tbody></table></section>
+
+<section class="band soft" id="order"><h2>記録から先に作る。予想の材料は、使い始めた日からしかたまらない</h2>
+<ol class="steps"><li><h3>1. 記録</h3>記録画面、休憩、前回の値、次回の目標、体重と栄養、控え。3D側の範囲の修正もここで行います。<br><b>完成の目安:</b> 電波なしのジムで、1回分を最後まで記録できる。</li>
+<li><h3>2. 成長予想</h3>推定最大重量、幅つきのグラフ、目標の見込み。自己ベストの入力で初日から目安を出します。<br><b>完成の目安:</b> 模擬データで、この資料と同じ的中率になる。</li>
+<li><h3>3. アドバイス</h3>部位別のセット数、8つの条件、理由の表示。<br><b>完成の目安:</b> 条件ごとの自動テストがすべて通る。</li>
+<li><h3>4. 振り返りと3D</h3>週のまとめ、予想の答え合わせ、3Dのフォームへの行き来。<br><b>完成の目安:</b> 記録中の種目から3Dへ飛び、戻れる。</li></ol></section>
+
+<section class="band" id="ask"><h2>次に決めてほしいこと</h2>
+<div class="ask"><div><h3>予想したい種目と、今の自己ベスト、目標</h3><p>決まっていなければ、ベンチプレス、ラットプルダウン、ショルダープレスの3種目で始めます。</p></div>
+<div><h3>今のメニュー</h3><p>種目とセット数がわかれば、最初から登録しておきます。なければ、初回に記録した種目をそのままメニューにします。</p></div>
+<div><h3>体重を増やす時期か、保つ時期か</h3><p>決まっていなければ、週+0.1〜0.25%のゆっくりした増量で始めます。</p></div></div></section>
+
+<section class="band soft" id="src"><h2>出典と、確かめた範囲</h2>
+<p><span>この環境から論文のページを直接開けなかったため、要旨と検索結果の抜粋で確認しました。本文は読めていません。アプリに載せる前に、本文でもう一度確かめます。</span></p>
+<ul id="refs"></ul></section>
+
+<script>{
+const $=i=>document.getElementById(i),R={
+pel:['Pelland 2025','https://doi.org/10.1007/s40279-025-02344-w','週のセット数と筋肥大。67研究。手伝いのセットを0.5と数える方法も使用'],
+rob:['Robinson 2024','https://pubmed.ncbi.nlm.nih.gov/38393985/','限界に近いほど筋肥大が大きい傾向。筋力では差が小さい'],
+hal:['Halperin 2022','https://pubmed.ncbi.nlm.nih.gov/34542869/','残り回数を平均0.95回少なく見積もる'],
+sin:['Singer 2024','https://pubmed.ncbi.nlm.nih.gov/39205815/','休憩は60秒より長いほうがわずかに有利。90秒を超えても差は見えない'],
+mor:['Morton 2018','https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/','たんぱく質は体重1kgあたり1.62g(95%の範囲 1.03〜2.20)で頭打ち'],
+ira:['Iraki 2019','https://pubmed.ncbi.nlm.nih.gov/31247944/','増量は初中級で週0.25〜0.5%、上級者はもっと控えめに'],
+hel:['増量幅の比較試験 2023','https://pubmed.ncbi.nlm.nih.gov/37914977/','速い増量は、おもに脂肪を増やす。8週、21人'],
+col:['Coleman 2024','https://pubmed.ncbi.nlm.nih.gov/38274324/','9週の途中で1週間休んでも筋肥大は同じ、筋力はやや劣る。39人、下半身を測定'],
+lat:['Latella 2023','https://pubmed.ncbi.nlm.nih.gov/38060089/','パワーリフティング選手の伸びは最初の1年で約7.5〜12.5%、10年で約20%まで。予想の初めの見込みの参考'],
+grg:['Grgic 2020','https://pubmed.ncbi.nlm.nih.gov/32681399/','最大重量の測定は、測るたびに4.2%(中央値)ほどばらつく'],
+pwa:['web.dev','https://web.dev/articles/building-multiple-pwas-on-the-same-domain','同じサイトに複数のアプリを置くときの注意'],
+mdn:['MDN','https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share','共有できるファイルの種類']};
+const a=k=>`<a href="${R[k][1]}">${R[k][0]}</a>`;
+$('adv').innerHTML=[
+['痛み','痛みの印が付いた','その種目の重さを上げず、別の種目を提案','安全のための設計値'],
+['全体の落ち込み','2部位以上が「停滞の疑い」で、直近2週の余力も減った','1週間、セット数を半分にする',`設計値。完全に休む週に筋肥大の利点は見えない(${a('col')})`],
+['体重','3週の傾向が目安から外れた','カロリーを1日100〜150kcal調整',`${a('ira')}、${a('hel')}。週+0.1〜0.25%は設計値`],
+['たんぱく質','7日平均が体重1kgあたり1.6g未満','足りないグラム数を伝える',`${a('mor')}`],
+['セット数の不足','優先部位が7日間の目標に届かない','どの日に何セット足すかを伝える',`${a('pel')}。増やすほど1セットの効果は小さくなる`],
+['セット数の追加','4週続けて目標に届き、「停滞の疑い」で、余力は保てている','その部位を週2セット増やす。20で一度止める','設計値。上限を示した研究ではない'],
+['追い込み','余力3以上のセットが半分を超えた','最後のセットは余力0〜2まで行う',`${a('rob')}、${a('hal')}`],
+['休憩','休憩が60秒未満で、後半の回数が大きく落ちる','60秒より長く休む。初期値は90〜120秒',`${a('sin')}`]
+].map(r=>`<tr><th>${r[0]}</th><td data-l="条件">${r[1]}</td><td data-l="伝えること">${r[2]}</td><td data-l="根拠">${r[3]}</td></tr>`).join('');
+$('refs').innerHTML=Object.keys(R).map(k=>`<li>${a(k)}: ${R[k][2]}</li>`).join('');
+const bar=(n,w,t)=>`<div class="m"><span>${n}</span><u><i style="width:${w}%"></i></u><span>${t}</span></div>`;
+$('vol').innerHTML=[['胸',13,16],['背中',8,16],['肩',12,14],['腕',9,12],['脚',6,6]].map(([n,x,y])=>bar(n,x/y*100,x+' / '+y)).join('');
+$('goal').innerHTML=[['3か月',8],['半年',39],['1年',69]].map(([n,p])=>bar(n,p,p+'%')).join('');$('goal').querySelectorAll('.m').forEach(e=>e.style.gridTemplateColumns='46px 1fr 36px');
+// 成長予想のグラフ。模擬データを設計の計算式に通した値
+const P=[[0,96.3],[.5,104.5],[1,101.8],[1.5,99],[2,104.5],[2.5,107.2],[3,104.5],[3.5,106.7],[4,104],[4.5,101.3],[5,103.3],[5.5,104],[6,104],[6.5,98.7],[7,100.8],[7.5,107.2],[8,99.2],[8.5,104],[9,104],[9.5,101.8],[10,99],[10.5,106.7],[11,107.2],[11.5,107.2],[12,107.7],[12.5,106.7],[13,101.3],[13.5,101.8],[14,101.8],[14.5,104],[15,104],[15.5,109.3]],
+F=[[0,104.7,103.5,105.9],[4,105.3,103.7,107.1],[8,106,103.8,108.2],[13,106.8,104,109.7],[17,107.5,104.1,110.9],[21,108.1,104.2,112.1],[26,108.9,104.4,113.7]],E=15.5,g=$('fc');let X,Yy,W,sel=null;
+const at=h=>{let i=F.findIndex(f=>f[0]>=h);if(i<1)i=1;const p=F[i-1],q=F[i],k=(h-p[0])/(q[0]-p[0]);return p.map((v,j)=>v+(q[j]-v)*k)};
+const draw=()=>{W=g.clientWidth;const H=g.clientHeight,l=30,b=22;if(!W)return;X=w=>l+w/(E+26)*(W-l-4);Yy=v=>8+(115-v)/20*(H-b-8);
+const up=F.map(f=>`${X(E+f[0])},${Yy(f[3])}`),dn=F.map(f=>`${X(E+f[0])},${Yy(f[2])}`).reverse();
+let s=[95,100,105,110,115].map(v=>`<line x1="${l}" x2="${W-4}" y1="${Yy(v)}" y2="${Yy(v)}" stroke="${v===110?'#f8eff2':'#4b3a4c'}" ${v===110?'stroke-dasharray="4 4"':''}/><text x="${l-6}" y="${Yy(v)+4}" text-anchor="end">${v}</text>`).join('');
+s+=`<polygon points="${up.concat(dn).join(' ')}" fill="#ffd166" opacity=".28"/><polyline points="${F.map(f=>`${X(E+f[0])},${Yy(f[1])}`).join(' ')}" fill="none" stroke="#ffd166" stroke-width="2"/>`;
+s+=P.map(p=>`<circle cx="${X(p[0])}" cy="${Yy(p[1])}" r="2.6" fill="#c9b6c3"/>`).join('');
+s+=`<text x="${l+4}" y="${Yy(110)-6}" style="fill:#f8eff2">目標 110</text><text x="${X(0)}" y="${H-4}">16週前</text><text x="${X(E)}" y="${H-4}" text-anchor="middle">今</text><text x="${W-4}" y="${H-4}" text-anchor="end">半年後</text>`;
+if(sel!==null)s+=`<line x1="${X(sel)}" x2="${X(sel)}" y1="8" y2="${H-b}" stroke="#f8eff2"/>`;g.innerHTML=s};
+g.addEventListener('pointermove',e=>{const w=(e.clientX-g.getBoundingClientRect().left-30)/(W-34)*(E+26);if(w<0||w>E+26)return;
+if(w>=E){sel=w;const h=w-E,v=at(h);$('rd').textContent=`${Math.round(h)}週後 ${v[2].toFixed(1)}〜${v[3].toFixed(1)} kg(8割の見込み)`}else{const p=P.reduce((m,q)=>Math.abs(q[0]-w)<Math.abs(m[0]-w)?q:m);sel=p[0];$('rd').textContent=`${Math.max(1,Math.round(E-p[0]))}週前の記録 ${p[1].toFixed(1)} kg`}draw()});
+g.addEventListener('pointerleave',()=>{sel=null;$('rd').textContent='26週後 104.4〜113.7 kg(8割の見込み)';draw()});
+const ro=new ResizeObserver(draw);ro.observe(g);
+}</script></body></html>
