@@ -1,0 +1,2 @@
+{"name":"筋肥大ログ","short_name":"筋肥大ログ","description":"筋トレの重さと回数を記録し、次回の目標を出す","lang":"ja","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#1a121a","theme_color":"#1a121a",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

@@ -55,9 +55,9 @@ figure.wide{margin:18px auto}figure.wide svg{min-width:660px;width:100%;height:a
 <div class="b">トレーニングを始める</div></div>
 <figcaption><b>今日</b>助言は、いちばん効きそうなものを1つだけ出します。残りは「理由を見る」の先に置きます。</figcaption></figure>
 <figure><div class="ph"><div class="r"><span class="t">ラットプルダウン</span><span class="s">2 / 5種目</span></div>
-<div class="c g"><div class="r"><span class="s">今日の目標</span><span class="s">前回 8・8・7回</span></div><div class="n">65<small>kg</small> × 9・8・8<small>回</small></div></div>
+<div class="c g"><div class="r"><span class="s">今日の目標</span><span class="s">前回 8・8・7回</span></div><div class="n">65<small>kg</small> × 9・8・7<small>回</small></div></div>
 <div><div class="set"><span class="s">1</span><span>65 kg × 9回</span><span class="s">余力1</span><span>✓</span></div><div class="set"><span class="s">2</span><span>65 kg × 8回</span><span class="s">余力1</span><span>✓</span></div></div>
-<div class="c" style="display:grid;gap:9px"><b>3セット目</b><div class="st"><i>−</i><span>65 <small>kg</small></span><i>+</i></div><div class="st"><i>−</i><span>8 <small>回</small></span><i>+</i></div><div class="s">あと何回できた?(余力)</div><div class="sg"><i>0</i><i class="on">1</i><i>2</i><i>3</i><i>4+</i></div></div>
+<div class="c" style="display:grid;gap:9px"><b>3セット目</b><div class="st"><i>−</i><span>65 <small>kg</small></span><i>+</i></div><div class="st"><i>−</i><span>7 <small>回</small></span><i>+</i></div><div class="s">あと何回できた?(余力)</div><div class="sg"><i>0</i><i class="on">1</i><i>2</i><i>3</i><i>4+</i></div></div>
 <div class="r"><span class="s">休憩</span><b>1:24 / 2:00</b></div><div class="r s"><u>フォームを3Dで見る</u><u>メモ・痛み</u></div>
 <div class="b">3セット目を記録</div></div>
 <figcaption><b>記録</b>重さと回数は、目標の値を最初から入れておきます。目標どおりなら、余力を選んで記録するだけです。休憩は自動で始まります。</figcaption></figure>
@@ -146,19 +146,20 @@ figure.wide{margin:18px auto}figure.wide svg{min-width:660px;width:100%;height:a
 <div class="two"><div><h3>保存するデータ</h3><pre>exercise { id, name, tool, parts:{胸:1, 三頭:.5},
            reps:[6,10], step:2.5, rest:120,
            form:"latpull"|null, bodyweight }
-session  { id, date, start, end, plan, note }
-set      { id, session, ex, order, kg, reps,
-           rir, kind:"本番"|"準備", at, pain }
+session  { id, date, start, end, plan, name,
+           items:[{ex, sets, note, pain}] }
+set      { id, session, ex, kg, reps, rir,
+           kind:"本番"|"準備", at }
 body     { date, kg, protein, kcal }
 goal     { ex, kg, made }
-plan     { order:[…], items:[{ex, sets}] }</pre>
+plan     { id, name, order, items:[{ex, sets}] }</pre>
 <p class="fine" style="margin-top:8px">推定値や判定は保存せず、毎回計算し直します。計算式を直せば、過去の記録にもすぐ反映されます。</p></div>
 <div><h3>ファイルの分け方</h3><pre>log/index.html   画面の土台
 log/ui.js        4つの画面
 log/db.js        保存・控え・取り込み
 log/model.js     推定最大重量と予想
 log/advice.js    助言の条件
-log/moves.js     胸・三頭・脚などの追加種目
+log/moves.js     種目ごとの回数・刻み・休憩、追加種目
 log/sw.js        電波なしで開く仕組み</pre>
 <p class="fine" style="margin-top:8px">今のアプリと同じく、組み立て作業なしのJavaScriptにします。model.js と advice.js は画面から切り離し、自動テストを付けます。</p></div></div>
 <h3 style="margin-top:28px">先に片づける技術的な問題</h3>
@@ -166,7 +167,7 @@ log/sw.js        電波なしで開く仕組み</pre>
 <tr><th>3Dアプリの範囲が log/ まで覆っている</th><td>このままだと、3Dアプリを入れた端末で、記録アプリのインストール案内が出ません。3D側の scope・start_url・共有の受け口を <code>./index.html</code> に狭めます。Chromiumで試し、両方がインストール条件を満たすことを確認しました。インストール済みの端末での動きは、実機で確かめます。</td></tr>
 <tr><th>3Dアプリに種目を指定して開く方法がない</th><td><code>index.html?ex=latpull</code> を読む処理を viewer.js に足します。</td></tr>
 <tr><th>胸・三頭・脚の種目データがない</th><td>約20種目を moves.js に足します。最初は3Dなしです。自分の種目も登録できるようにします。</td></tr>
-<tr><th>sw.js の指紋を作る道具がリポジトリにない</th><td>3D側を直すと指紋の更新が要ります。指紋はSHA-256の先頭12文字と確認できたので、作り直す小さな道具を足します。</td></tr>
+<tr><th>sw.js の指紋を作る道具がリポジトリにない</th><td>指紋はSHA-256の先頭12文字と確認できました。作り直す道具 <code>tools/stamp.js</code> を足し、ずれたままなら自動テストが失敗するようにします。</td></tr>
 <tr><th>画面を消すと休憩の知らせが遅れることがある</th><td>残り時間は開始時刻から計算し、開き直しても正しく出します。記録中は画面を点けておきます。画面を消した状態での振動は約束しません。</td></tr>
 <tr><th>共有メニューがJSONを受け付けないことがある</th><td>控えは .txt の形で渡し、取り込むときに中身を確かめます。</td></tr>
 </tbody></table></section>
