@@ -1,6 +1,6 @@
 // 記録アプリの計算と控えのテスト。 node --test
 const test=require('node:test'),assert=require('node:assert/strict');
-const M=require('../log/model.js'),DB=require('../log/db.js'),V=require('../log/moves.js'),DATA=require('../exercises.js');
+const M=require('../model.js'),DB=require('../db.js'),V=require('../moves.js');
 const ex={reps:[6,10],step:2.5},S=(kg,reps,rir=[])=>reps.map((r,i)=>({kg,reps:r,rir:rir[i]??null})),h=(...a)=>a.map(s=>({sets:s})),reps=t=>t.sets.map(s=>s.reps).join();
 test('記録が無ければ目標は出さない',()=>assert.equal(M.next([],ex),null));
 test('上限に届くまでは同じ重さで合計を1回だけ増やす',()=>{const t=M.next(h(S(65,[8,8,7],[2,1,1])),ex);assert.equal(t.why,'rep');assert.equal(reps(t),'9,8,7');assert.ok(t.sets.every(s=>s.kg===65));
@@ -23,7 +23,7 @@ test('体重の平均と傾向',()=>{const b=[];for(let i=0;i<21;i++)b.push({dat
 test('日付は月と年をまたげる',()=>{assert.equal(M.shift('2026-12-31',1),'2027-01-01');assert.equal(M.shift('2028-03-01',-1),'2028-02-29')});
 test('メニューは順番で回り、別のメニューを消しても続く',()=>{const p=[{id:'a'},{id:'b'},{id:'c'}],s=[{plan:'b',start:2,end:3},{plan:'a',start:1,end:2},{plan:'x',start:9,end:10},{plan:'c',start:11}];assert.equal(M.turn(p,s).id,'c');assert.equal(M.turn(p,[]).id,'a');assert.equal(M.turn([p[0],p[1]],s).id,'a');assert.equal(M.turn([],s),null)});
 test('胸の種目にダンベルフライ2種がある',()=>{for(const n of ['ダンベルフライ','インクラインダンベルフライ']){const m=V.MOVES.find(m=>m.name===n);assert.equal(m.main,'胸');assert.equal(m.tool,'ダンベル');assert.deepEqual(m.parts,{胸:1});assert.deepEqual(m.reps,[10,15])}});
-test('種目の値がそろっている',()=>{const ids=V.MOVES.map(m=>m.id);assert.equal(new Set(ids).size,ids.length);assert.deepEqual(V.MOVES.filter(m=>m.form).map(m=>m.id).sort(),Object.keys(DATA.EX).sort());
+test('種目の値がそろっている',()=>{const ids=V.MOVES.map(m=>m.id);assert.equal(new Set(ids).size,ids.length);assert.equal(V.MOVES.filter(m=>m.form).length,32);assert.ok(V.MOVES.every(m=>!m.form||m.form===m.id));
   for(const m of V.MOVES){assert.ok(m.name&&V.MAIN.includes(m.main)&&V.TOOLS.includes(m.tool),m.id);assert.ok(m.reps[0]<m.reps[1]&&m.rest>=60&&m.step>=0&&Object.keys(m.parts).length,m.id)}});
 const all=()=>({exercise:[],session:[{id:'s1',date:'2026-12-27',start:1,end:2,items:[{ex:'bench',sets:3}],u:5}],set:[{id:'t1',session:'s1',ex:'bench',kg:80,reps:8,rir:1,at:3,u:5},{id:'t2',session:'s1',ex:'bench',kg:80,reps:7,rir:null,at:4,u:9,del:1}],body:[{date:'2026-12-27',kg:70,u:5}],plan:[]});
 const none=()=>({exercise:[],session:[],set:[],body:[],plan:[]});

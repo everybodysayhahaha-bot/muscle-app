@@ -46,7 +46,7 @@ figure.wide{margin:18px auto}figure.wide svg{min-width:660px;width:100%;height:a
 </style></head><body>
 <header class="band dark">
 <h1>筋肥大ログの設計図</h1>
-<p class="lead"><span>ジムで数タップで記録でき、伸びの見通しを幅つきで示し、次にやることを1つだけ伝えるAndroid向けアプリです。今の3Dアプリの隣に置き、電波がなくても動きます。</span></p>
+<p class="lead"><span>ジムで数タップで記録でき、伸びの見通しを幅つきで示し、次にやることを1つだけ伝えるAndroid向けアプリです。3Dアプリとは別の、独立したアプリです。電波がなくても動きます。</span></p>
 <div class="phones" tabindex="0" role="group" aria-label="4つの画面の見本。横に動かせます">
 <figure><div class="ph"><div class="r"><span class="t">今日</span><span class="s">背中・二頭</span></div>
 <div class="c g"><div class="s">次にやること</div><b style="font-size:17px">胸をあと3セット</b><div>今日の最後にケーブルフライを3セット足すと、7日間の目標に届きます。</div><div class="s" style="margin-top:4px;text-decoration:underline">理由を見る</div></div>
@@ -88,7 +88,7 @@ figure.wide{margin:18px auto}figure.wide svg{min-width:660px;width:100%;height:a
 <tr><th>最大重量と、目標に届く日を知りたい</th><td>種目ごとの推定最大重量を予想し、目標には3か月・半年・1年の見込みを出します。</td></tr>
 <tr><th>余力・体重・栄養も記録できる</th><td>余力は1タップ、栄養は1日の合計だけにします。どれも空欄のまま進めます。</td></tr>
 <tr><th>Androidで使う</th><td>ホーム画面に置くWebアプリにします。休憩が終わると振動で知らせ、記録中は画面を消えないようにします。</td></tr>
-<tr><th>3Dアプリとは同じサイトの別アプリ</th><td>記録側は3Dの約15MBを読み込みません。種目データを共有し、種目名から3Dのフォームへ飛べます。</td></tr>
+<tr><th>3Dアプリとは完全に別のアプリ</th><td>最初は同じサイトの中に置きましたが、専用のリポジトリとアドレスに分けました。ファイルも共有せず、片方を直してももう片方は変わりません。</td></tr>
 </tbody></table></section>
 
 <section class="band dark" id="forecast"><h2>成長予想は「幅」で出し、停滞は種目をまとめて判定する</h2>
@@ -136,13 +136,13 @@ figure.wide{margin:18px auto}figure.wide svg{min-width:660px;width:100%;height:a
 <li><b>予定に組み込んだ完全休養週:</b> 9週の途中で1週間休んだ研究では、筋肥大に差がなく、筋力の伸びはやや劣りました。落ち込みが見えたときだけすすめます。</li>
 <li><b>睡眠と疲れの入力:</b> 選ばれなかったので外し、記録の落ち込みから判断します。</li></ul></div></div></section>
 
-<section class="band" id="data"><h2>同じサイトに、軽い記録アプリを並べて置く</h2>
-<figure class="wide"><div class="scroll"><svg viewBox="0 0 860 250" role="img" aria-label="記録アプリと3Dアプリは種目データを共有し、記録は端末の中に保存され、控えだけが共有メニューから外へ出る" fill="none" stroke="currentColor" font-size="15" font-family="Zen Kaku Gothic New,sans-serif"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="currentColor" stroke="none"/></marker></defs>
-<rect x="10" y="20" width="230" height="78" rx="10" fill="#ffd166" stroke="none"/><g stroke="none" fill="#241a24"><text x="125" y="54" text-anchor="middle" font-weight="700">記録アプリ log/</text><text x="125" y="78" text-anchor="middle" font-size="14">新しく作る</text></g>
+<section class="band" id="data"><h2>1つで完結する、軽いアプリにする</h2>
+<figure class="wide"><div class="scroll"><svg viewBox="0 0 860 250" role="img" aria-label="記録アプリは専用のアドレスにあり、記録は端末の中に保存され、控えだけが共有メニューから外へ出る。3Dアプリへはリンクだけでつながる" fill="none" stroke="currentColor" font-size="15" font-family="Zen Kaku Gothic New,sans-serif"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="currentColor" stroke="none"/></marker></defs>
+<rect x="10" y="20" width="230" height="78" rx="10" fill="#ffd166" stroke="none"/><g stroke="none" fill="#241a24"><text x="125" y="54" text-anchor="middle" font-weight="700">記録アプリ kinlog</text><text x="125" y="78" text-anchor="middle" font-size="14">専用のアドレス</text></g>
 <rect x="10" y="156" width="230" height="78" rx="10"/><rect x="380" y="20" width="200" height="78" rx="10"/><rect x="380" y="156" width="200" height="78" rx="10"/><rect x="700" y="20" width="150" height="78" rx="10" stroke-dasharray="5 5"/>
-<g stroke="none" fill="currentColor"><text x="125" y="190" text-anchor="middle" font-weight="700">端末の中の記録</text><text x="125" y="214" text-anchor="middle" font-size="14">IndexedDB「kinlog」</text><text x="480" y="54" text-anchor="middle" font-weight="700">種目データ</text><text x="480" y="78" text-anchor="middle" font-size="14">exercises.js(今ある32種目)</text><text x="480" y="190" text-anchor="middle" font-weight="700">3Dアプリ</text><text x="480" y="214" text-anchor="middle" font-size="14">小さな修正だけ</text><text x="775" y="54" text-anchor="middle" font-weight="700">控え</text><text x="775" y="78" text-anchor="middle" font-size="14">ドライブなど</text>
-<text x="136" y="132" font-size="14">保存・読み出し</text><text x="310" y="49" text-anchor="middle" font-size="14">読む</text><text x="492" y="132" font-size="14">読む</text><text x="246" y="180" font-size="14" text-anchor="start">フォームを見る</text></g>
-<path d="M125 98V154" marker-end="url(#a)" marker-start="url(#a)"/><path d="M240 59H378" marker-end="url(#a)"/><path d="M480 154V100" marker-end="url(#a)"/><path d="M240 86L378 178" marker-end="url(#a)"/><path d="M200 20V8H775V18" marker-end="url(#a)" stroke-dasharray="5 5"/></svg></div><figcaption>点線は、本人が共有メニューから送ったときだけ外へ出ます。</figcaption></figure>
+<g stroke="none" fill="currentColor"><text x="125" y="190" text-anchor="middle" font-weight="700">端末の中の記録</text><text x="125" y="214" text-anchor="middle" font-size="14">IndexedDB「kinlog」</text><text x="480" y="54" text-anchor="middle" font-weight="700">アプリの中身</text><text x="480" y="78" text-anchor="middle" font-size="14">種目データも含む</text><text x="480" y="190" text-anchor="middle" font-weight="700">3Dアプリ</text><text x="480" y="214" text-anchor="middle" font-size="14">別のアドレス</text><text x="775" y="54" text-anchor="middle" font-weight="700">控え</text><text x="775" y="78" text-anchor="middle" font-size="14">ドライブなど</text>
+<text x="136" y="132" font-size="14">保存・読み出し</text><text x="310" y="49" text-anchor="middle" font-size="14">読む</text><text x="246" y="180" font-size="14" text-anchor="start">リンクだけ</text></g>
+<path d="M125 98V154" marker-end="url(#a)" marker-start="url(#a)"/><path d="M240 59H378" marker-end="url(#a)"/><path d="M240 86L378 178" marker-end="url(#a)"/><path d="M200 20V8H775V18" marker-end="url(#a)" stroke-dasharray="5 5"/></svg></div><figcaption>点線は、本人が共有メニューから送ったときだけ外へ出ます。</figcaption></figure>
 <div class="two"><div><h3>保存するデータ</h3><pre>exercise { id, name, tool, parts:{胸:1, 三頭:.5},
            reps:[6,10], step:2.5, rest:120,
            form:"latpull"|null, bodyweight }
@@ -154,29 +154,29 @@ body     { date, kg, protein, kcal }
 goal     { ex, kg, made }
 plan     { id, name, order, items:[{ex, sets}] }</pre>
 <p class="fine" style="margin-top:8px">推定値や判定は保存せず、毎回計算し直します。計算式を直せば、過去の記録にもすぐ反映されます。</p></div>
-<div><h3>ファイルの分け方</h3><pre>log/index.html   画面の土台
-log/ui.js        4つの画面
-log/db.js        保存・控え・取り込み
-log/model.js     推定最大重量と予想
-log/advice.js    助言の条件
-log/moves.js     種目ごとの回数・刻み・休憩、追加種目
-log/sw.js        電波なしで開く仕組み</pre>
+<div><h3>ファイルの分け方</h3><pre>index.html   画面の土台
+ui.js        4つの画面
+db.js        保存・控え・取り込み
+model.js     次回の目標、体重の傾向、予想
+advice.js    助言の条件
+moves.js     種目の名前・回数・刻み・休憩
+sw.js        電波なしで開く仕組み</pre>
 <p class="fine" style="margin-top:8px">今のアプリと同じく、組み立て作業なしのJavaScriptにします。model.js と advice.js は画面から切り離し、自動テストを付けます。</p></div></div>
 <h3 style="margin-top:28px">先に片づける技術的な問題</h3>
 <table class="stack"><thead><tr><th style="width:30%">問題</th><th>対処</th></tr></thead><tbody>
-<tr><th>3Dアプリの範囲が log/ まで覆っている</th><td>このままだと、3Dアプリを入れた端末で、記録アプリのインストール案内が出ません。3D側の scope・start_url・共有の受け口を <code>./index.html</code> に狭めます。Chromiumで試し、両方がインストール条件を満たすことを確認しました。インストール済みの端末での動きは、実機で確かめます。</td></tr>
+<tr><th>3Dアプリのアドレスの中に置くと、同じアプリとして扱われる</th><td>専用のアドレスに分けます。どちらも同じ github.io の中なので、同じ端末の同じブラウザなら、今までの記録はそのまま使えます。電波なし用の保存場所は、名前を分けて混ざらないようにします。</td></tr>
 <tr><th>3Dアプリに種目を指定して開く方法がない</th><td><code>index.html?ex=latpull</code> を読む処理を viewer.js に足します。</td></tr>
-<tr><th>胸・三頭・脚の種目データがない</th><td>約20種目を moves.js に足します。最初は3Dなしです。自分の種目も登録できるようにします。</td></tr>
+<tr><th>胸・三頭・脚の種目データがない</th><td>26種目を moves.js に足し、全部で58種目にしました。自分の種目も登録できます。</td></tr>
 <tr><th>sw.js の指紋を作る道具がリポジトリにない</th><td>指紋はSHA-256の先頭12文字と確認できました。作り直す道具 <code>tools/stamp.js</code> を足し、ずれたままなら自動テストが失敗するようにします。</td></tr>
 <tr><th>画面を消すと休憩の知らせが遅れることがある</th><td>残り時間は開始時刻から計算し、開き直しても正しく出します。記録中は画面を点けておきます。画面を消した状態での振動は約束しません。</td></tr>
 <tr><th>共有メニューがJSONを受け付けないことがある</th><td>控えは .txt の形で渡し、取り込むときに中身を確かめます。</td></tr>
 </tbody></table></section>
 
 <section class="band soft" id="order"><h2>記録から先に作る。予想の材料は、使い始めた日からしかたまらない</h2>
-<ol class="steps"><li><h3>1. 記録</h3>記録画面、休憩、前回の値、次回の目標、体重と栄養、控え。3D側の範囲の修正もここで行います。<br><b>完成の目安:</b> 電波なしのジムで、1回分を最後まで記録できる。</li>
+<ol class="steps"><li><h3>1. 記録</h3>記録画面、休憩、前回の値、次回の目標、体重と栄養、控え。<br><b>完成の目安:</b> 電波なしのジムで、1回分を最後まで記録できる。</li>
 <li><h3>2. 成長予想</h3>推定最大重量、幅つきのグラフ、目標の見込み。自己ベストの入力で初日から目安を出します。<br><b>完成の目安:</b> 模擬データで、この資料と同じ的中率になる。</li>
 <li><h3>3. アドバイス</h3>部位別のセット数、8つの条件、理由の表示。<br><b>完成の目安:</b> 条件ごとの自動テストがすべて通る。</li>
-<li><h3>4. 振り返りと3D</h3>週のまとめ、予想の答え合わせ、3Dのフォームへの行き来。<br><b>完成の目安:</b> 記録中の種目から3Dへ飛び、戻れる。</li></ol></section>
+<li><h3>4. 振り返りと3D</h3>週のまとめ、予想の答え合わせ、3Dアプリの同じ種目を開くリンク。<br><b>完成の目安:</b> 記録中の種目から3Dアプリを開き、戻れる。</li></ol></section>
 
 <section class="band" id="ask"><h2>次に決めてほしいこと</h2>
 <div class="ask"><div><h3>予想したい種目と、今の自己ベスト、目標</h3><p>決まっていなければ、ベンチプレス、ラットプルダウン、ショルダープレスの3種目で始めます。</p></div>

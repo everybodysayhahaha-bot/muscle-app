@@ -181,7 +181,7 @@ new MutationObserver(store).observe($('view'),{childList:true});
 
 /* ---- 始まり ---- */
 let waiting=null;
-if('serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL.includes('/log/');
+if('serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL===new URL('sw.js',location.href).href;
   navigator.serviceWorker.register('sw.js').then(r=>{const see=w=>{if(w&&had){waiting=w;if(view==='today')render()}};see(r.waiting);r.onupdatefound=()=>{const w=r.installing;w.onstatechange=()=>{if(w.state==='installed')see(w)}}}).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&waiting)location.reload();had=true})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();fresh();awake()}});

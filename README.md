@@ -11,10 +11,10 @@
 
 アプリ: https://everybodysayhahaha-bot.github.io/muscle-app/log/
 
-記録は端末の中だけに保存し、外へは送りません。設計は `docs/log-app-design.html`。
+記録は端末の中だけに保存し、外へは送りません。設計は `log/docs/design.html`。専用のリポジトリへ移す準備中で、`log/` だけで動きます。
 
 ## 直すとき
-- `node tools/stamp.js`: ファイルを変えたら実行します。使っている端末に新しい中身が届くようになります。
+- `node tools/stamp.js`(記録アプリは `node log/tools/stamp.js`): ファイルを変えたら実行します。使っている端末に新しい中身が届くようになります。
 - `node --test`: 計算、控え、指紋のテスト。
 
 ## ライセンス
