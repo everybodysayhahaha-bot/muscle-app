@@ -19,12 +19,12 @@ sideraise:light('肩',{肩横:1},{step:1}),shoulderpress:press(),militarypress:p
 const chest=(o={})=>p('胸',{胸:1,三頭:.5,肩前:.5},B,120,o),fly=()=>p('胸',{胸:1},C,90),tri=(o={})=>p('三頭',{三頭:1},C,90,o),leg=(reps,rest,o)=>p('脚',{脚:1},reps,rest,o);
 // 3Dアプリに無い種目 [id, 名前, 器具, 値]
 const MORE=[
-['bench','ベンチプレス','バーベル',chest({reps:A,rest:150})],['inclinebench','インクラインベンチプレス','バーベル',chest({reps:A,rest:150})],['dbbench','ダンベルベンチプレス','ダンベル',chest()],['inclinedb','インクラインダンベルプレス','ダンベル',chest()],['smithbench','スミスマシンベンチプレス','マシン',chest({step:2.5})],['chestpress','チェストプレス','マシン',chest()],['dips','ディップス','自重',chest({bw:1})],['cablefly','ケーブルフライ','ケーブル',fly()],['pecdeck','ペックデック','マシン',fly()],
+['bench','ベンチプレス','バーベル',chest({reps:A,rest:150})],['inclinebench','インクラインベンチプレス','バーベル',chest({reps:A,rest:150})],['dbbench','ダンベルベンチプレス','ダンベル',chest()],['inclinedb','インクラインダンベルプレス','ダンベル',chest()],['smithbench','スミスマシンベンチプレス','マシン',chest({step:2.5})],['chestpress','チェストプレス','マシン',chest()],['dips','ディップス','自重',chest({bw:1})],['dbfly','ダンベルフライ','ダンベル',fly()],['inclinedbfly','インクラインダンベルフライ','ダンベル',fly()],['cablefly','ケーブルフライ','ケーブル',fly()],['pecdeck','ペックデック','マシン',fly()],
 ['pushdown','プレスダウン','ケーブル',tri()],['overheadext','オーバーヘッドエクステンション','ケーブル',tri()],['lyingext','ライイングエクステンション','EZバー',tri()],['closebench','ナローベンチプレス','バーベル',p('三頭',{三頭:1,胸:.5,肩前:.5},A,150)],
 ['barcurl','バーベルカール','バーベル',curl({reps:B})],['dbcurl','ダンベルカール','ダンベル',curl()],['hammercurl','ハンマーカール','ダンベル',curl()],['cablecurl','ケーブルカール','ケーブル',curl()],
 ['squat','スクワット','バーベル',leg(A,180)],['legpress','レッグプレス','マシン',leg(B,150,{step:10})],['bulgarian','ブルガリアンスクワット','ダンベル',leg(B,120)],['rdl','ルーマニアンデッドリフト','バーベル',leg(A,150)],['legext','レッグエクステンション','マシン',leg(C,90)],['legcurl','レッグカール','マシン',leg(C,90)],['calf','カーフレイズ','マシン',leg(C,90)]];
 const fill=(id,name,tool,v)=>({id,name,tool,step:STEP[tool],...v});
-const MOVES=[...MORE.slice(0,9),...Object.keys(FORM).map(id=>[id,MOTIONS.find(m=>m.id===id).ja,DATA.EX[id].tool,{...FORM[id],form:id}]),...MORE.slice(9)].map(a=>fill(...a));
+const chestOf=m=>m[3].main==='胸',MOVES=[...MORE.filter(chestOf),...Object.keys(FORM).map(id=>[id,MOTIONS.find(m=>m.id===id).ja,DATA.EX[id].tool,{...FORM[id],form:id}]),...MORE.filter(m=>!chestOf(m))].map(a=>fill(...a));
 const api={MAIN,TOOLS:Object.keys(STEP),STEP,MOVES,fill,own:(id,name,tool,main)=>fill(id,name,tool,{...p(main,{[main]:1},B,120),own:1,...(tool==='自重'?{bw:1}:{})})};
 if(node)module.exports=api;else root.MOVES=api;
 })(typeof self!=='undefined'?self:this);

@@ -19,7 +19,8 @@ const took=put=>{for(const s in put){const k=DB.STORES[s];for(const r of put[s])
 const once=f=>async(...a)=>{if(busy)return;busy=true;try{await f(...a)}finally{busy=false}};
 const BASE=new Map(V.MOVES.map(m=>[m.id,m]));
 const exOf=id=>{const o=A.exercise.find(e=>e.id===id),b=BASE.get(id)||V.own(id,o?.name||'名前のない種目',V.TOOLS.includes(o?.tool)?o.tool:'マシン',V.MAIN.includes(o?.main)?o.main:'胸');return o?{...b,reps:o.reps||b.reps,step:o.step??b.step,rest:o.rest??b.rest}:b};
-const every=()=>[...V.MOVES.map(m=>exOf(m.id)),...live('exercise').filter(e=>!BASE.has(e.id)).map(e=>exOf(e.id))];
+// 同じ名前の「自分の種目」があれば、記録がたまっているそちらだけを出す
+const every=()=>{const own=live('exercise').filter(e=>!BASE.has(e.id)),names=new Set(own.map(e=>e.name));return[...V.MOVES.filter(m=>!names.has(m.name)).map(m=>exOf(m.id)),...own.map(e=>exOf(e.id))]};
 const active=()=>live('session').filter(s=>!s.end).sort((a,b)=>b.start-a.start)[0]||null;
 const setsOf=(sid,ex)=>live('set').filter(t=>t.session===sid&&(!ex||t.ex===ex)).sort((a,b)=>a.at-b.at),work=a=>a.filter(t=>t.kind!=='準備');
 // その種目の過去の記録(新しい順)
