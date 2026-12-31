@@ -1,6 +1,6 @@
 /* 選手の動画: YouTubeを公式の埋め込みプレーヤーで見て、使う範囲を決め、体の動きの数字だけを読み取る。
    動画のファイルは取り出さない。パソコン(Chrome/Edge)では、利用者が許可したこのタブの画面のうち、プレーヤーの部分だけを見て読み取り、画像は1コマごとに捨てる。
-   画面を読み取れない端末では、利用者が用意した動画(画面録画など)を record.js の「使う範囲」の画面へ渡す */
+   画面を読み取れないスマホでは、動画のまわりに緑の枠を出して流し、利用者が画面を録画する。録画は record.js へ渡し、film.js が枠から動画の部分と範囲を見つける */
 (()=>{
 const $=id=>document.getElementById(id),HOST='https://www.youtube-nocookie.com',MAX=30;
 const canRead=()=>!!(self.CropTarget&&navigator.mediaDevices?.getDisplayMedia);
@@ -14,12 +14,14 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #crng{display:grid;grid-template-columns:auto auto minmax(64px,auto) auto 1fr;gap:6px 8px;align-items:center}#crng b{text-align:center;font-variant-numeric:tabular-nums}#crng button{white-space:nowrap}#crng .st{width:44px;padding:0;font-size:20px}
 #coach .err{color:#ffb3a8}#coach progress{width:100%}#cwho{position:relative;overflow:hidden;background:#000;border-radius:8px}#cwho canvas{position:static;display:block;width:100%;height:auto;touch-action:auto}
 body.away #c{display:none}
-#coach.busy .in>:not(#cbox,#cgo2){display:none}
+#coach.busy .in>:not(#cbox,#cgo2){display:none!important}
+#coach.film .in>:not(#cbox,#cerr,#cfilm){display:none!important}#coach.film #cbox{margin-top:8px;margin-bottom:8px;box-shadow:0 0 0 9px #5d4d5b}#coach.film.run #cbox{box-shadow:0 0 0 9px ${FILM.GREEN}}
+#cfilm:not([hidden]){display:grid;gap:14px}#cfilm button{width:100%}#cfilm ol{display:grid;gap:8px;font-size:17px}#cfilm #cfs{font-size:18px;font-weight:700}
 @media(max-width:480px){#crng{grid-template-columns:auto auto 1fr auto}#crng .now{grid-column:2/-1}}
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<dialog id="coach" aria-label="選手の動きを分析する"><div class="in">
 <header><h2>選手の動きを分析する</h2><button id="cxx">閉じる</button></header>
-<div id="chead"><p>分析したい動画のリンクを貼って、使う所を選びます。</p></div>
+<div id="chead"><p>分析したい動画のリンクを貼って、使う所を選びます。読み取りが終わると、3Dの骨と筋肉が同じ動きをします。</p></div>
 <form class="url" id="cform"><input type="url" id="curl" inputmode="url" placeholder="YouTubeのリンク" aria-label="YouTubeのリンク" autocomplete="off"><button class="main">開く</button></form>
 <div class="row" id="cfind"><a class="btn" id="cs1" target="_blank" rel="noopener">YouTubeで探す</a></div>
 <p class="err" id="cerr" role="alert" hidden></p>
@@ -29,6 +31,8 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="coach" aria-label="選
 <div class="two"><label>映っている向き<select id="cface"><option value="back">背中側</option><option value="front">前側</option><option value="">横・斜め</option></select></label><label>種目の形<select id="ckind"><option value="">立つ・座る・寝る</option><option value="bar">バーを両手で持つ</option><option value="hang">バーにぶら下がる</option></select></label></div>
 <label>名前<input type="text" id="cname" maxlength="30"></label></div>
 <div id="cpc" hidden><button class="main" id="cgo" style="width:100%">この範囲の動きを読み取る</button><p class="fine" style="margin-top:8px">次に出る確認では「このタブ」を選んで共有してください。プレーヤーの部分だけを読み取ります。</p></div>
+<div id="cfl" hidden><button class="main" id="cfgo" style="width:100%">この範囲の動きを読み取る</button><p class="fine" style="margin-top:8px">スマホの画面録画を使います。動画の部分と範囲は自動で合わせます。終わると、3Dの骨と筋肉が同じ動きをします。</p></div>
+<div id="cfilm" hidden><ol id="cfst"></ol><p id="cfs" aria-live="polite"></p><progress id="cfp" max="1" value="0"></progress><button class="main" id="cfa"></button><button id="cfb">もう一度流す</button><button id="cfx">やめる</button></div>
 <div id="cwhob" hidden><p>読み取る選手のまわりを、ななめになぞって囲んでください。ひとりしか映っていなければ、そのまま始められます。</p><div id="cwho" style="margin:8px 0"><canvas id="cstill"></canvas></div><button class="main" id="cgo3" style="width:100%">読み取りを始める</button></div>
 <div id="cgo2" hidden><p id="cmsg" aria-live="polite"></p><progress id="cpg" max="1" value="0"></progress><button id="cstop">やめる</button></div>
 <div id="cph"><h3 id="cpht"></h3><div id="cphb"></div><button id="cfile" style="margin-top:10px">用意した動画を選ぶ</button><input type="file" id="cfin" accept="video/*" hidden></div>
@@ -74,11 +78,32 @@ $('curl').onpaste=()=>setTimeout(()=>{if(parse($('curl').value))$('cform').reque
 
 // ---- 端末に合わせた案内 ----
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,phone=ios||/Android/.test(navigator.userAgent);
-function foot(){const pc=canRead()&&!!P;$('cpc').hidden=!pc;const L=[];$('cpht').textContent=pc?'YouTube以外の動画は':'動きを読み取るには';
-  if(pc)L.push('手元にある動画のファイルを選ぶと、同じように分析できます。');else if(phone)L.push(...(P?['上の画面で使う範囲を決め、「くり返す」で流します。']:[]),ios?'コントロールセンターの「画面収録」を始めて、分析したい所を2〜3回ぶん録画します。':'クイック設定の「スクリーンレコード」を始めて、分析したい所を2〜3回ぶん録画します。','録画を止めて、下のボタンからその動画を選びます。Instagramなど、ほかのサイトの動画も同じです。');else L.push('画面の動きを直接読み取れるのは、パソコンの Chrome か Edge です。','ほかのブラウザでは、画面録画などで用意した動画を選んでください。');
-  const b=$('cphb');b.innerHTML='';const o=document.createElement(L.length>1?'ol':'p');if(L.length>1)for(const x of L){const l=document.createElement('li');l.textContent=x;o.append(l)}else o.textContent=L[0];b.append(o);if(phone){const p=document.createElement('p');p.className='fine';p.textContent='スマホでは、アプリから動画の画面を直接読み取ることができないためです。';b.append(p)}}
+function foot(){const pc=canRead()&&!!P;$('cpc').hidden=!pc;const L=[];const fl=phone&&!!P&&!pc;$('cfl').hidden=!fl;$('cpht').textContent=pc?'YouTube以外の動画は':fl?'もう録画してあるときは':'動きを読み取るには';
+  if(pc)L.push('手元にある動画のファイルを選ぶと、同じように分析できます。');else if(fl)L.push('その動画を選びます。Instagramなど、ほかのサイトの動画も同じです。');else if(phone)L.push('YouTubeは、上にリンクを貼って「開く」を押します。',ios?'ほかのサイトの動画は、コントロールセンターの「画面収録」で、分析したい所を2〜3回ぶん録画します。':'ほかのサイトの動画は、クイック設定の「スクリーンレコード」で、分析したい所を2〜3回ぶん録画します。','録画を止めて、下のボタンからその動画を選びます。');else L.push('画面の動きを直接読み取れるのは、パソコンの Chrome か Edge です。','ほかのブラウザでは、画面録画などで用意した動画を選んでください。');
+  const b=$('cphb');b.innerHTML='';const o=document.createElement(L.length>1?'ol':'p');if(L.length>1)for(const x of L){const l=document.createElement('li');l.textContent=x;o.append(l)}else o.textContent=L[0];b.append(o);if(phone&&!fl){const p=document.createElement('p');p.className='fine';p.textContent='スマホでは、アプリから動画の画面を直接読み取ることができないためです。';b.append(p)}}
 $('cfile').onclick=()=>$('cfin').click();
-$('cfin').onchange=()=>{const f=$('cfin').files[0];$('cfin').value='';if(!f)return;if(P)P.cmd('pauseVideo');C.close();REC.show({file:f,ja:$('cname').value.trim()||'選手の動画 '+(REC.mine().filter(c=>c.pro).length+1),facing:$('cface').value,kind:$('ckind').value,speed:P?sp:1,...(P?{yt:{id:P.y.id,a:A,b:B,tall:P.y.tall,rec:1}}:{})})};
+$('cfin').onchange=()=>{const f=$('cfin').files[0];$('cfin').value='';if(!f)return;const w=kept(),film=P&&w&&w.y.id===P.y.id?1:0;if(P)P.cmd('pauseVideo');C.close();REC.show({file:f,film,ja:$('cname').value.trim()||'選手の動画 '+(REC.mine().filter(c=>c.pro).length+1),facing:$('cface').value,kind:$('ckind').value,speed:P&&!film?sp:1,...(P?{yt:{id:P.y.id,a:A,b:B,tall:P.y.tall,rec:1}}:{})})};
+
+// ---- スマホ: 緑の枠で囲んで流し、利用者が画面を録画する ----
+/* 録画のあいだにアプリが閉じられても続けられるように、選んだ動画と範囲を覚えておく(2時間) */
+const KEEP='sebone-film',kept=()=>{try{const w=JSON.parse(localStorage.getItem(KEEP));return w&&Date.now()-w.at<72e5?w:null}catch{return null}},keep=()=>{try{localStorage.setItem(KEEP,JSON.stringify({y:{id:P.y.id,tall:P.y.tall},a:A,b:B,ja:$('cname').value.trim(),facing:$('cface').value,kind:$('ckind').value,at:Date.now()}))}catch{}};
+let fm=0;const green=v=>C.classList.toggle('run',v),REC_BTN=ios?'画面の右上から下へなぞり、「画面収録」(◉)を押す':'画面の上から下へなぞり、「スクリーンレコード」を押す';
+function stage(k){C.classList.toggle('film',!!k);$('cfilm').hidden=!k;green(false);if(!k)return;const S=k===1?[REC_BTN,'録画が始まって、この画面に戻ったら、下の「流す」を押す']:k===3?['録画を止める','下のボタンから、いま録画した動画を選ぶ']:[];$('cfst').hidden=!S.length;$('cfst').replaceChildren(...S.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));
+  $('cfs').textContent=k===1?'':k===2?'準備しています':'流し終わりました';$('cfs').hidden=k===1;$('cfp').hidden=k!==2;$('cfp').value=0;$('cfa').hidden=k===2;$('cfa').textContent=k===3?'録画した動画を選ぶ':`流す(約${Math.ceil(B-A+2)}秒)`;$('cfa').onclick=k===3?()=>$('cfin').click():roll;$('cfb').hidden=k!==3;C.scrollTop=0}
+function unfilm(){fm++;if(C.classList.contains('film'))stage(0)}
+$('cfgo').onclick=()=>{msg();loop=false;sp=1;speeds();P.cmd('pauseVideo');stage(1)};$('cfb').onclick=()=>{msg();stage(1)};$('cfx').onclick=()=>{P&&P.cmd('pauseVideo');msg();unfilm()};
+async function roll(){const my=++fm,gone=()=>my!==fm;msg();keep();stage(2);let lock;try{lock=await navigator.wakeLock?.request('screen')}catch{}
+  try{let ok=false;for(let n=0;n<4&&!ok;n++){ok=await once(gone);if(gone())return;if(!ok)$('cfs').textContent='動画が途中で止まったので、始めから流し直します。録画はそのままで大丈夫です'}
+    if(!ok)throw Error('動画が何度も止まりました。通信の良い所で、もう一度お試しください');P.cmd('pauseVideo');stage(3)}
+  catch(e){if(gone())return;P&&P.cmd('pauseVideo');stage(1);msg(e.message)}finally{lock?.release?.().catch(()=>{})}}
+/* 範囲を1回流す。枠を緑にするのは、使う範囲が実際に動いているあいだだけ。途中で止まったら false */
+async function once(gone){const T0=performance.now();green(false);P.cmd('mute');P.speed(1);P.seek(Math.max(0,A-1.5));P.cmd('playVideo');if(!await until(()=>gone()||P.state===1,10000))throw Error('動画の再生が始まりませんでした。プレーヤーの再生ボタンを一度押してから、もう一度お試しください');
+  let run=false,idle=performance.now(),far=0;for(;;){await wait(30);if(gone())return false;const t=P.now(),w=performance.now();
+    if(P.state===0&&run){green(false);return true}
+    if(P.state!==1||Math.abs(P.rate-1)>.01){if(run){green(false);return false}if(w-idle>15000)throw Error('動画が止まってしまいました。通信の良い所で、もう一度お試しください');continue}idle=w;
+    if(!run){if(t>B+.5){if(!far)far=w;else if(w-far>2000)return false;continue}far=0;if(t>=A&&w-T0>500){run=true;green(true)}else continue}
+    if(t>=B){green(false);await wait(400);return true}if(t<A-1){green(false);return false}
+    $('cfs').textContent=`流しています。あと${Math.max(1,Math.ceil(B-t))}秒。この画面のままお待ちください`;$('cfp').value=(t-A)/(B-A)}}
 
 // ---- パソコン: このタブの、プレーヤーの部分だけを見て読み取る ----
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),until=async(f,ms)=>{const e=performance.now()+ms;while(!f()){if(performance.now()>e)return false;await wait(40)}return true};
@@ -114,9 +139,12 @@ async function live(lm,a,b,crop,say){const[x0,y0,x1,y1]=crop||[0,0,1,1],[X,Y,W,H
 
 // ---- 開く・閉じる ----
 function open(c){viewer.stop();redo=c&&c.yt?c:null;msg();if(!C.open)C.showModal();document.body.classList.add('away');C.scrollTop=0;const m=viewer.motion(viewer.now().id),n=m&&!m.my&&DATA.EX[m.id]?m.ja:'懸垂';$('cs1').href='https://www.youtube.com/results?search_query='+encodeURIComponent(n+' フォーム 選手');$('cs1').textContent=`「${n}」の動画をYouTubeで探す`;
-  if(redo){$('curl').value='https://youtu.be/'+c.yt.id;$('cname').value=c.ja;$('cface').value=c.facing||'';$('ckind').value=c.hang?'hang':c.bar?'bar':'';show({...c.yt})}else{if(!P){$('cbox').hidden=$('cset').hidden=true;$('cfind').hidden=$('chead').hidden=false;$('cname').value='';$('curl').value=''}foot()}$('cwhob').hidden=true}
-C.addEventListener('close',()=>{document.body.classList.remove('away');close();REC.stop(true);if(P){P.cmd('pauseVideo')}$('cwhob').hidden=true});C.addEventListener('cancel',e=>{if(busy)e.preventDefault()});$('cxx').onclick=()=>C.close();
-self.COACH={open,back:()=>{if(!C.open)C.showModal();document.body.classList.add('away');foot()},player,parse,live,state:()=>({A,B,sp,P,cap}),link:s=>{const y=parse(s);if(!y)return false;open();$('curl').value=s;show(y);return true}};
+  if(redo){$('curl').value='https://youtu.be/'+c.yt.id;$('cname').value=c.ja;$('cface').value=c.facing||'';$('ckind').value=c.hang?'hang':c.bar?'bar':'';show({...c.yt})}else{const w=phone&&!P&&kept();if(w){$('curl').value='https://youtu.be/'+w.y.id;$('cname').value=w.ja;$('cface').value=w.facing;$('ckind').value=w.kind;show({...w.y,a:w.a,b:w.b})}else if(!P){$('cbox').hidden=$('cset').hidden=true;$('cfind').hidden=$('chead').hidden=false;$('cname').value='';$('curl').value=''}foot()}$('cwhob').hidden=true}
+C.addEventListener('close',()=>{document.body.classList.remove('away');unfilm();close();REC.stop(true);if(P){P.cmd('pauseVideo')}$('cwhob').hidden=true});C.addEventListener('cancel',e=>{if(busy)e.preventDefault()});$('cxx').onclick=()=>C.close();
+self.COACH={open,done:()=>{try{localStorage.removeItem(KEEP)}catch{}},back:()=>{if(!C.open)C.showModal();document.body.classList.add('away');foot()},player,parse,live,state:()=>({A,B,sp,P,cap}),link:s=>{const y=parse(s);if(!y)return false;open();$('curl').value=s;show(y);return true}};
+// Android の「共有」から動画を受け取る(sw.js が端末の中に置いたもの)。録画の続きなら、選んでおいた動画と範囲を使う
+const got=async()=>{const c=await caches.open('sebone-share'),r=await c.match('video');if(!r)return;const b=await r.blob(),n=decodeURIComponent(r.headers.get('x-name')||'');await c.delete('video');const w=kept();viewer.tab('my');
+  if(w)REC.show({file:b,name:n,film:1,share:1,ja:w.ja||'選手の動画',facing:w.facing,kind:w.kind,speed:1,yt:{...w.y,a:w.a,b:w.b,rec:1}});else REC.mineFile(b,n)};
 // Android の「共有」からリンクを受け取る
-const q=new URLSearchParams(location.search),sh=[q.get('url'),q.get('text'),q.get('title')].find(x=>x&&parse(x));if(sh){history.replaceState(null,'',location.pathname);const w=setInterval(()=>{if(self.viewer&&self.REC){clearInterval(w);viewer.tab('my');COACH.link(sh)}},200)}
+const q=new URLSearchParams(location.search),sh=[q.get('url'),q.get('text'),q.get('title')].find(x=>x&&parse(x));if(q.has('shared')){history.replaceState(null,'',location.pathname);const w=setInterval(()=>{if(self.viewer&&self.REC){clearInterval(w);got().catch(()=>{})}},200)}else if(sh){history.replaceState(null,'',location.pathname);const w=setInterval(()=>{if(self.viewer&&self.REC){clearInterval(w);viewer.tab('my');COACH.link(sh)}},200)}
 })();

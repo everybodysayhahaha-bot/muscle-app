@@ -119,7 +119,7 @@ details p,details li{font-size:15px;color:var(--sub);max-width:42em}details ul{p
 <script src="OrbitControls.js"></script>
 <script src="rig.js"></script><script src="motions.js"></script><script src="exercises.js"></script><script>// 最初に取った立体データをそのまま端末に保存し、2回取らないようにする
 let saved=0;if('caches'in window){const f=window.fetch;window.fetch=async(u,o)=>{const r=await f(u,o);if(u==='body.bin'&&r.ok&&!navigator.serviceWorker?.controller){const c=r.clone();saved=caches.open('sebone').then(k=>k.put(new URL('body.bin?b2fc3db43eae',location).href,c)).catch(()=>{})}return r}}</script>
-<script src="viewer.js"></script><script src="capture.js"></script><script src="record.js"></script><script src="analyze.js"></script><script src="forms.js"></script><script src="coach.js"></script><script src="report.js"></script>
+<script src="viewer.js"></script><script src="capture.js"></script><script src="record.js"></script><script src="analyze.js"></script><script src="forms.js"></script><script src="film.js"></script><script src="coach.js"></script><script src="report.js"></script>
 <script>// 立体の読み込みが終わってから、端末への保存を始める
 if('serviceWorker'in navigator){const w=setInterval(()=>{if(window.viewer){clearInterval(w);Promise.resolve(saved).then(()=>navigator.serviceWorker.register('sw.js')).catch(()=>{});navigator.storage?.persist?.()}},500)}</script>
 </body></html>
